@@ -13129,3 +13129,547 @@ java.util.zip.ZipException: zip file is empty
 12:31:37 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
 12:31:37 [INFO] Closing IO threads
 12:31:39 [INFO] Thank you and goodbye
+12:35:32 [INFO] Using mbed TLS based native cipher.
+12:35:32 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+12:35:32 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+12:35:32 [INFO] Epoll is working, utilising it!
+12:35:32 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+12:35:32 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+12:35:32 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+12:35:32 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+12:35:32 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+12:35:32 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+12:35:32 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+12:35:32 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+12:35:32 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:32 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:32 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+12:35:33 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+12:35:33 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+12:35:33 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:35:33 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [WARNING] Forced host server pvp is not defined
+12:35:33 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+12:35:33 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:33 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+12:35:33 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:35:33 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+12:35:34 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:35:34 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:34 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:34 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:35:34 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x4e0e230b, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+12:35:34 [INFO] Listening on /0.0.0.0:8081
+12:35:35 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+12:36:05 [INFO] [/[0:0:0:0:0:0:0:1]:54780] <-> InitialHandler has connected
+12:36:05 [INFO] [luong] <-> ServerConnector [lobby] has connected
+12:38:29 [INFO] Closing listener [id: 0x4e0e230b, L:/[0:0:0:0:0:0:0:0]:8081]
+12:38:29 [INFO] Closing pending connections
+12:38:29 [INFO] Disconnecting 1 connections
+12:38:29 [INFO] [luong] disconnected with: §f§cThe proxy server is restarting
+12:38:29 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+12:38:29 [INFO] [luong] -> UpstreamBridge has disconnected
+12:38:29 [INFO] Saving reconnect locations
+12:38:29 [INFO] Disabling plugins
+12:38:29 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+12:38:29 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:38:29 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+12:38:29 [INFO] Closing IO threads
+12:38:38 [INFO] Using mbed TLS based native cipher.
+12:38:38 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+12:38:38 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+12:38:38 [INFO] Epoll is working, utilising it!
+12:38:38 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+12:38:38 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+12:38:38 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+12:38:38 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+12:38:38 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+12:38:38 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+12:38:39 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+12:38:39 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+12:38:39 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+12:38:39 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+12:38:39 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+12:38:39 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:38:39 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [WARNING] Forced host server pvp is not defined
+12:38:39 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+12:38:39 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:39 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+12:38:39 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:38:40 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+12:38:40 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:38:40 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:40 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:40 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:38:40 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x4df8bf63, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+12:38:40 [INFO] Listening on /0.0.0.0:8081
+12:38:41 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+12:39:43 [INFO] [/[0:0:0:0:0:0:0:1]:59780] <-> InitialHandler has connected
+12:39:43 [INFO] [luong] <-> ServerConnector [lobby] has connected
+12:45:53 [INFO] Closing listener [id: 0x4df8bf63, L:/[0:0:0:0:0:0:0:0]:8081]
+12:45:53 [INFO] Closing pending connections
+12:45:53 [INFO] Disconnecting 1 connections
+12:45:53 [INFO] [luong] disconnected with: §f§cThe proxy server is restarting
+12:45:53 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+12:45:53 [INFO] [luong] -> UpstreamBridge has disconnected
+12:45:53 [INFO] Saving reconnect locations
+12:45:53 [INFO] Disabling plugins
+12:45:53 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+12:45:53 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:45:53 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+12:45:53 [INFO] Closing IO threads
+12:46:02 [INFO] Using mbed TLS based native cipher.
+12:46:02 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+12:46:02 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+12:46:02 [INFO] Epoll is working, utilising it!
+12:46:02 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+12:46:02 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+12:46:02 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+12:46:02 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+12:46:02 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+12:46:02 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+12:46:02 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+12:46:02 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+12:46:02 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:02 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:02 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+12:46:03 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+12:46:03 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+12:46:03 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:46:03 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [WARNING] Forced host server pvp is not defined
+12:46:03 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+12:46:03 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+12:46:03 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:46:03 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+12:46:03 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:46:03 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:46:03 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x9c7eae14, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+12:46:03 [INFO] Listening on /0.0.0.0:8081
+12:46:05 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+12:46:36 [INFO] [/[0:0:0:0:0:0:0:1]:36620] <-> InitialHandler has connected
+12:46:37 [INFO] [luong] <-> ServerConnector [lobby] has connected
+12:49:34 [INFO] Closing listener [id: 0x9c7eae14, L:/[0:0:0:0:0:0:0:0]:8081]
+12:49:34 [INFO] Closing pending connections
+12:49:34 [INFO] Disconnecting 1 connections
+12:49:34 [INFO] [luong] disconnected with: §f§cThe proxy server is restarting
+12:49:34 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+12:49:34 [INFO] [luong] -> UpstreamBridge has disconnected
+12:49:34 [INFO] Saving reconnect locations
+12:49:34 [INFO] Disabling plugins
+12:49:34 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+12:49:34 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:49:34 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+12:49:34 [INFO] Closing IO threads
+12:49:44 [INFO] Using mbed TLS based native cipher.
+12:49:44 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+12:49:44 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+12:49:44 [INFO] Epoll is working, utilising it!
+12:49:44 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+12:49:44 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+12:49:44 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+12:49:44 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+12:49:44 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+12:49:44 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+12:49:44 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+12:49:44 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+12:49:44 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:44 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:44 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:44 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+12:49:44 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+12:49:44 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+12:49:45 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:49:45 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [WARNING] Forced host server pvp is not defined
+12:49:45 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+12:49:45 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+12:49:45 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:49:45 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+12:49:45 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:49:45 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:49:45 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x96e0052f, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+12:49:45 [INFO] Listening on /0.0.0.0:8081
+12:49:46 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+12:50:15 [INFO] [/[0:0:0:0:0:0:0:1]:57054] <-> InitialHandler has connected
+12:50:15 [INFO] [luong] <-> ServerConnector [lobby] has connected
+12:55:16 [INFO] Closing listener [id: 0x96e0052f, L:/[0:0:0:0:0:0:0:0]:8081]
+12:55:16 [INFO] Closing pending connections
+12:55:16 [INFO] Disconnecting 1 connections
+12:55:16 [INFO] [luong] disconnected with: §f§cThe proxy server is restarting
+12:55:16 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+12:55:16 [INFO] [luong] -> UpstreamBridge has disconnected
+12:55:16 [INFO] Saving reconnect locations
+12:55:16 [INFO] Disabling plugins
+12:55:16 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+12:55:16 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:55:16 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+12:55:17 [INFO] Closing IO threads
+12:55:18 [INFO] Thank you and goodbye
+12:55:26 [INFO] Using mbed TLS based native cipher.
+12:55:26 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+12:55:26 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+12:55:26 [INFO] Epoll is working, utilising it!
+12:55:26 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+12:55:26 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+12:55:26 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+12:55:26 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+12:55:26 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+12:55:26 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+12:55:26 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+12:55:26 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+12:55:26 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:26 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:26 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:26 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+12:55:26 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+12:55:26 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+12:55:27 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:55:27 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [WARNING] Forced host server pvp is not defined
+12:55:27 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+12:55:27 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+12:55:27 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+12:55:27 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+12:55:27 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+12:55:27 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+12:55:27 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x852b4813, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+12:55:27 [INFO] Listening on /0.0.0.0:8081
+12:55:28 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+12:56:28 [INFO] [/[0:0:0:0:0:0:0:1]:33764] <-> InitialHandler has connected
+12:56:28 [INFO] [luong] <-> ServerConnector [lobby] has connected
+13:16:45 [INFO] Closing listener [id: 0x852b4813, L:/[0:0:0:0:0:0:0:0]:8081]
+13:16:45 [INFO] Closing pending connections
+13:16:45 [INFO] Disconnecting 1 connections
+13:16:45 [INFO] [luong] disconnected with: §f§cThe proxy server is restarting
+13:16:45 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+13:16:45 [INFO] [luong] -> UpstreamBridge has disconnected
+13:16:46 [INFO] Saving reconnect locations
+13:16:46 [INFO] Disabling plugins
+13:16:46 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+13:16:46 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:16:46 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+13:16:46 [INFO] Closing IO threads
+13:16:55 [INFO] Using mbed TLS based native cipher.
+13:16:55 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+13:16:55 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+13:16:55 [INFO] Epoll is working, utilising it!
+13:16:55 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+13:16:55 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+13:16:55 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+13:16:55 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+13:16:55 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+13:16:55 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+13:16:56 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+13:16:56 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+13:16:56 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+13:16:56 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+13:16:56 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+13:16:56 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+13:16:56 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [WARNING] Forced host server pvp is not defined
+13:16:56 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+13:16:56 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:56 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+13:16:56 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:16:56 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+13:16:57 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+13:16:57 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:57 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:57 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:16:57 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0xb5188553, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+13:16:57 [INFO] Listening on /0.0.0.0:8081
+13:16:58 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+13:17:32 [INFO] [/[0:0:0:0:0:0:0:1]:55004] <-> InitialHandler has connected
+13:17:32 [INFO] [luong] <-> ServerConnector [lobby] has connected
+13:21:08 [INFO] Closing listener [id: 0xb5188553, L:/[0:0:0:0:0:0:0:0]:8081]
+13:21:08 [INFO] Closing pending connections
+13:21:08 [INFO] Disconnecting 1 connections
+13:21:08 [INFO] [luong] disconnected with: §f§cThe proxy server is restarting
+13:21:08 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+13:21:08 [INFO] [luong] -> UpstreamBridge has disconnected
+13:21:08 [INFO] Saving reconnect locations
+13:21:08 [INFO] Disabling plugins
+13:21:08 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+13:21:08 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:21:08 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+13:21:08 [INFO] Closing IO threads
+13:21:18 [INFO] Using mbed TLS based native cipher.
+13:21:18 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+13:21:18 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+13:21:18 [INFO] Epoll is working, utilising it!
+13:21:18 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+13:21:18 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+13:21:18 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+13:21:18 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+13:21:18 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+13:21:18 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+13:21:18 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+13:21:18 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+13:21:18 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:18 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:18 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:18 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+13:21:18 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+13:21:18 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+13:21:19 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+13:21:19 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [WARNING] Forced host server pvp is not defined
+13:21:19 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+13:21:19 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+13:21:19 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:21:19 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+13:21:19 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+13:21:19 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:21:19 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x8b65155b, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+13:21:19 [INFO] Listening on /0.0.0.0:8081
+13:21:20 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+13:22:01 [INFO] Closing listener [id: 0x8b65155b, L:/[0:0:0:0:0:0:0:0]:8081]
+13:22:01 [INFO] Closing pending connections
+13:22:01 [INFO] Disconnecting 0 connections
+13:22:02 [INFO] Saving reconnect locations
+13:22:02 [INFO] Disabling plugins
+13:22:02 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+13:22:02 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:22:02 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+13:22:02 [INFO] Closing IO threads
+13:22:11 [INFO] Using mbed TLS based native cipher.
+13:22:11 [INFO] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+13:22:11 [INFO] Not on Windows, attempting to use enhanced EpollEventLoop
+13:22:11 [INFO] Epoll is working, utilising it!
+13:22:11 [INFO] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+13:22:11 [INFO] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+13:22:11 [INFO] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+13:22:11 [INFO] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+13:22:11 [INFO] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+13:22:11 [INFO] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+13:22:12 [WARNING] Could not load plugin from file plugins/ver.jar
+java.util.zip.ZipException: zip file is empty
+	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
+	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
+	at java.base/java.util.zip.ZipFile$Source.initCEN(ZipFile.java:1701)
+	at java.base/java.util.zip.ZipFile$Source.<init>(ZipFile.java:1542)
+	at java.base/java.util.zip.ZipFile$Source.get(ZipFile.java:1506)
+	at java.base/java.util.zip.ZipFile$CleanableResource.<init>(ZipFile.java:704)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:204)
+	at java.base/java.util.zip.ZipFile.<init>(ZipFile.java:150)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:333)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:306)
+	at java.base/java.util.jar.JarFile.<init>(JarFile.java:276)
+	at net.md_5.bungee.api.plugin.PluginManager.detectPlugins(PluginManager.java:392)
+	at net.md_5.bungee.BungeeCord.start(BungeeCord.java:279)
+	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
+	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+13:22:12 [INFO] Loaded plugin BuffBan1K version 1.0 by ChillMC
+13:22:12 [INFO] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+13:22:12 [INFO] [EaglercraftXServer] (Platform: BungeeCord)
+13:22:12 [INFO] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+13:22:12 [INFO] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+13:22:12 [INFO] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [WARNING] Forced host server pvp is not defined
+13:22:12 [INFO] Enabled plugin BuffBan1K version 1.0 by ChillMC
+13:22:12 [INFO] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:12 [INFO] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+13:22:12 [INFO] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:22:12 [INFO] [EaglercraftXServer] Connected to skin cache database successfully!
+13:22:13 [INFO] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+13:22:13 [INFO] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:13 [INFO] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:13 [INFO] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+13:22:13 [INFO] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x21780eab, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
+13:22:13 [INFO] Listening on /0.0.0.0:8081
+13:22:14 [INFO] [EaglercraftXServer] You are running the latest version of EaglerXServer
+13:22:35 [INFO] [luong,/[0:0:0:0:0:0:0:1]:59128] <-> InitialHandler has connected
+13:22:35 [INFO] [luong] <-> ServerConnector [lobby] has connected
+13:22:44 [INFO] [luong] -> UpstreamBridge has disconnected
+13:22:47 [INFO] [luong,/[0:0:0:0:0:0:0:1]:52878] <-> InitialHandler has connected
+13:22:48 [INFO] [luong] <-> ServerConnector [lobby] has connected
+13:22:49 [WARNING] [luong] No client connected for pending server!
+13:22:49 [INFO] [luong] <-> ServerConnector [lobby] has disconnected
+13:23:27 [INFO] [luong] -> UpstreamBridge has disconnected
+13:23:27 [INFO] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
+13:23:35 [INFO] Closing listener [id: 0x21780eab, L:/[0:0:0:0:0:0:0:0]:8081]
+13:23:35 [INFO] Closing pending connections
+13:23:35 [INFO] Disconnecting 0 connections
+13:23:36 [INFO] Saving reconnect locations
+13:23:36 [INFO] Disabling plugins
+13:23:36 [INFO] [EaglercraftXServer] Disabling EaglercraftXServer 1.1.1...
+13:23:36 [INFO] [EaglercraftXServer] Disconnecting from skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+13:23:36 [INFO] [EaglercraftXServer] Disconnected from skin cache database successfully!
+13:23:36 [INFO] Closing IO threads

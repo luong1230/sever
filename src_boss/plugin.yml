@@ -19,3 +19,7 @@ commands:
     description: Cap quyen sua spawn
   xoadcsuaspawn:
     description: Xoa quyen sua spawn
+  xaytuonggame:
+    description: Xay tuong game tren cao
+  xoatuonggame:
+    description: Xoa tuong game

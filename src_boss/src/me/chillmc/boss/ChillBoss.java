@@ -30,6 +30,7 @@ public class ChillBoss extends JavaPlugin implements Listener {
     private boolean isAnimating = false, battleLocked = false;
     private final Set<String> spawnBuilders = new HashSet<>();
     private final Set<UUID> participants = new HashSet<>();
+    private final List<ArmorStand> clones = new ArrayList<>();
     private final Map<UUID, Location> animLock = new HashMap<>(), lastLoc = new HashMap<>();
     private final Map<UUID, Double> dmgMap = new HashMap<>();
     private final Map<UUID, Long> skillCd = new HashMap<>();
@@ -232,6 +233,19 @@ public class ChillBoss extends JavaPlugin implements Listener {
     }
 
     @EventHandler
+    public void onClickClone(PlayerInteractAtEntityEvent e) {
+        if (e.getRightClicked() instanceof ArmorStand && (clones.contains((ArmorStand) e.getRightClicked()) || (e.getRightClicked().getCustomName() != null && e.getRightClicked().getCustomName().contains("luong")))) {
+            e.setCancelled(true); Player p = e.getPlayer();
+            p.sendMessage("§6§l========================================");
+            p.sendMessage("§e§l[ADMIN CHILL MC] §fXin chào §a" + p.getName() + "§f!");
+            p.sendMessage("§fTôi là §6§lluong §f- Admin của server §b§lCHILL MC§f!");
+            p.sendMessage("§7Cần hỗ trợ hoặc xem lệnh, hãy gõ §e/helpchillmc§7!");
+            p.sendMessage("§6§l========================================");
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_YES, 1.0f, 1.1f);
+        }
+    }
+
+    @EventHandler
     public void onBossHit(EntityDamageByEntityEvent e) {
         if (isAnimating && (animLock.containsKey(e.getDamager().getUniqueId()) || animLock.containsKey(e.getEntity().getUniqueId()))) { e.setCancelled(true); return; }
         if (bossEntity != null && e.getEntity().equals(bossEntity) && e.getDamager() instanceof Player) {
@@ -264,15 +278,13 @@ public class ChillBoss extends JavaPlugin implements Listener {
         ItemMeta m = e.getItemInHand().getItemMeta();
         if (m != null && m.hasDisplayName() && (m.getDisplayName().contains("Bí Ngô") || m.getDisplayName().contains("Pumpkin Head"))) { e.setCancelled(true); return; }
         Location l = e.getBlock().getLocation(); String pn = e.getPlayer().getName().toLowerCase();
-        if (isLobby(l)) { e.setCancelled(true); e.getPlayer().sendMessage("§cKhu vực Lobby không thể đặt hay phá block!"); }
-        else if (isSpawn(l)) { if (spawnBuilders.contains(pn)) e.setCancelled(false); else { e.setCancelled(true); e.getPlayer().sendMessage("§cBạn chưa được cấp quyền sửa khu vực Spawn!"); } }
+        if (isLobby(l) || isSpawn(l)) { if (spawnBuilders.contains(pn)) e.setCancelled(false); else { e.setCancelled(true); e.getPlayer().sendMessage("§cBạn chưa được cấp quyền sửa khu vực Spawn!"); } }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     public void onBreak(BlockBreakEvent e) {
         Location l = e.getBlock().getLocation(); String pn = e.getPlayer().getName().toLowerCase();
-        if (isLobby(l)) { e.setCancelled(true); e.getPlayer().sendMessage("§cKhu vực Lobby không thể đặt hay phá block!"); }
-        else if (isSpawn(l)) { if (spawnBuilders.contains(pn)) e.setCancelled(false); else { e.setCancelled(true); e.getPlayer().sendMessage("§cBạn chưa được cấp quyền sửa khu vực Spawn!"); } }
+        if (isLobby(l) || isSpawn(l)) { if (spawnBuilders.contains(pn)) e.setCancelled(false); else { e.setCancelled(true); e.getPlayer().sendMessage("§cBạn chưa được cấp quyền sửa khu vực Spawn!"); } }
     }
 
     @EventHandler
@@ -321,6 +333,7 @@ public class ChillBoss extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         String n = c.getName().toLowerCase();
+        if (!s.isOp() && Arrays.asList("taohoathan","xoahoathan","setbingo","xoasetbingo","xaytuonggame","xoatuonggame","givebingo","givekiembingo","capdcsuaspawn","xoadcsuaspawn").contains(n)) { s.sendMessage("§cUnknown command."); return true; }
         if (n.equals("givebingo") && s.isOp()) {
             if (a.length < 1) { s.sendMessage("§cDùng: §e/givebingo <tên> <số_lượng>"); return true; }
             Player t = Bukkit.getPlayer(a[0]); if (t == null) { s.sendMessage("§cKhông tìm thấy người chơi!"); return true; }
@@ -330,9 +343,98 @@ public class ChillBoss extends JavaPlugin implements Listener {
         }
         if (!(s instanceof Player)) return true;
         Player p = (Player) s; boolean vi = isVi(p);
+        if (n.equals("taohoathan") && p.isOp()) {
+            ArmorStand as = (ArmorStand) p.getWorld().spawnEntity(p.getLocation(), EntityType.ARMOR_STAND);
+            as.setCustomName("§6§l[ADMIN] §fluong");
+            as.setCustomNameVisible(true);
+            as.setBasePlate(false);
+            as.setArms(true);
+            as.setGravity(false);
+            as.setInvulnerable(true);
+            as.setCanPickupItems(false);
+            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+            org.bukkit.inventory.meta.SkullMeta sm = (org.bukkit.inventory.meta.SkullMeta) head.getItemMeta();
+            sm.setOwningPlayer(Bukkit.getOfflinePlayer("luong"));
+            head.setItemMeta(sm);
+            EntityEquipment eq = as.getEquipment();
+            if (eq != null) {
+                eq.setHelmet(p.getInventory().getHelmet() != null ? p.getInventory().getHelmet().clone() : head);
+                eq.setChestplate(p.getInventory().getChestplate() != null ? p.getInventory().getChestplate().clone() : new ItemStack(Material.NETHERITE_CHESTPLATE));
+                eq.setLeggings(p.getInventory().getLeggings() != null ? p.getInventory().getLeggings().clone() : new ItemStack(Material.NETHERITE_LEGGINGS));
+                eq.setBoots(p.getInventory().getBoots() != null ? p.getInventory().getBoots().clone() : new ItemStack(Material.NETHERITE_BOOTS));
+                eq.setItemInMainHand(p.getInventory().getItemInMainHand().clone());
+            }
+            clones.add(as);
+            p.sendMessage("§6§l[CHILL MC] §aĐã tạo Hóa Thân Admin §fluong §atại vị trí của bạn!");
+            return true;
+        }
+        if (n.equals("xoahoathan") && p.isOp()) {
+            ArmorStand tc = null; double best = 10.0;
+            Location eye = p.getEyeLocation(); Vector dir = eye.getDirection().normalize();
+            for (Entity ent : p.getNearbyEntities(10, 10, 10)) {
+                if (ent instanceof ArmorStand && (clones.contains((ArmorStand) ent) || (ent.getCustomName() != null && ent.getCustomName().contains("luong")))) {
+                    Vector to = ent.getLocation().add(0, 1.0, 0).toVector().subtract(eye.toVector());
+                    if (to.length() < best && to.normalize().dot(dir) > 0.92) { best = to.length(); tc = (ArmorStand) ent; }
+                }
+            }
+            if (tc != null) { clones.remove(tc); tc.remove(); p.sendMessage("§c§l[CHILL MC] §fĐã xóa Hóa Thân trong tâm ngắm!"); }
+            else p.sendMessage("§e[CHILL MC] §cHãy nhìn thẳng trỏ chuột vào Hóa Thân muốn xóa!");
+            return true;
+        }
         if ((n.equals("capdcsuaspawn") || n.equals("xoadcsuaspawn")) && !p.isOp()) { p.sendMessage("§cChỉ OP mới được dùng lệnh này!"); return true; }
         if (n.equals("capdcsuaspawn")) { if (a.length < 1) return true; spawnBuilders.add(a[0].toLowerCase()); getConfig().set("builders", new ArrayList<>(spawnBuilders)); saveConfig(); p.sendMessage("§aĐã cấp quyền sửa Spawn cho §e" + a[0]); return true; }
         if (n.equals("xoadcsuaspawn")) { if (a.length < 1) return true; spawnBuilders.remove(a[0].toLowerCase()); getConfig().set("builders", new ArrayList<>(spawnBuilders)); saveConfig(); p.sendMessage("§cĐã xóa quyền sửa Spawn của §e" + a[0]); return true; }
+        if (n.equals("xaytuonggame") && p.isOp()) {
+            World w = p.getWorld();
+            for (int x = -18; x <= 18; x++) for (int y = -2; y <= 18; y++) for (int z = -6; z <= 6; z++) w.getBlockAt(x, 82 + y, 19 + z).setType(Material.AIR);
+            String[] chill = {
+                "CCC.H..H.III.L...L..",
+                "C...H..H..I..L...L..",
+                "C...HHHH..I..L...L..",
+                "C...H..H..I..L...L..",
+                "CCC.H..H.III.LLL.LLL"
+            };
+            String[] mc = {
+                "M...M..CCC",
+                "MM.MM.C...",
+                "M.M.M.C...",
+                "M...M.C...",
+                "M...M..CCC"
+            };
+            int topY = 95, bz = 19;
+            // Xay chu CHILL (Dao chieu X de nhin tu phia Z < 19 doc xuoi chieu)
+            for (int r = 0; r < chill.length; r++) {
+                String line = chill[r];
+                for (int cIdx = 0; cIdx < line.length(); cIdx++) {
+                    if (line.charAt(cIdx) != '.') {
+                        int x = 10 - cIdx, y = topY - r;
+                        w.getBlockAt(x, y, bz - 1).setType(Material.GOLD_BLOCK);
+                        w.getBlockAt(x, y, bz).setType(Material.QUARTZ_BLOCK);
+                        w.getBlockAt(x - 1, y - 1, bz + 1).setType(Material.SEA_LANTERN);
+                    }
+                }
+            }
+            // Xay chu MC ben duoi
+            for (int r = 0; r < mc.length; r++) {
+                String line = mc[r];
+                for (int cIdx = 0; cIdx < line.length(); cIdx++) {
+                    if (line.charAt(cIdx) != '.') {
+                        int x = 5 - cIdx, y = (topY - 7) - r;
+                        w.getBlockAt(x, y, bz - 1).setType(Material.EMERALD_BLOCK);
+                        w.getBlockAt(x, y, bz).setType(Material.QUARTZ_BLOCK);
+                        w.getBlockAt(x - 1, y - 1, bz + 1).setType(Material.SEA_LANTERN);
+                    }
+                }
+            }
+            p.sendMessage("§6§l[CHILL MC] §aĐã dựng xong chữ nổi 3D §eCHILL MC §ađúng chiều trên bầu trời!");
+            return true;
+        }
+        if (n.equals("xoatuonggame") && p.isOp()) {
+            World w = p.getWorld();
+            for (int x = -18; x <= 18; x++) for (int y = -2; y <= 18; y++) for (int z = -6; z <= 6; z++) w.getBlockAt(x, 82 + y, 19 + z).setType(Material.AIR);
+            p.sendMessage("§c§l[CHILL MC] §fĐã xóa sạch chữ 3D CHILL MC!");
+            return true;
+        }
         if (n.equals("setbingo") && p.isOp()) { statueLoc = p.getLocation().getBlock().getLocation(); statueLoc.getBlock().setType(Material.JACK_O_LANTERN); getConfig().set("statue.world", statueLoc.getWorld().getName()); getConfig().set("statue.x", statueLoc.getBlockX()); getConfig().set("statue.y", statueLoc.getBlockY()); getConfig().set("statue.z", statueLoc.getBlockZ()); saveConfig(); p.sendMessage("§aĐã đặt tượng quay thưởng Bí Ngô!"); return true; }
         if (n.equals("xoasetbingo") && p.isOp()) { if (statueLoc != null) { statueLoc.getBlock().setType(Material.AIR); statueLoc = null; } getConfig().set("statue", null); saveConfig(); p.sendMessage("§cĐã xóa tượng quay thưởng!"); return true; }
         if (n.equals("back")) { UUID id = p.getUniqueId(); LocalDate td = LocalDate.now(); if (!td.equals(backDay.get(id))) { backDay.put(id, td); backUse.put(id, 0); } int u = backUse.getOrDefault(id, 0); if (u >= 5) { p.sendMessage("§cHết 5/5 lượt /back hôm nay!"); return true; } Location t = lastLoc.get(id); if (t == null) return true; backUse.put(id, u + 1); p.teleport(t); p.sendMessage("§aĐã quay lại! Còn §e" + (4 - u) + "/5 §alượt."); return true; }
