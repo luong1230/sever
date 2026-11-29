@@ -1,5 +1,5 @@
 name: ChillBoss
-version: 4.0
+version: 5.0
 main: me.chillmc.boss.ChillBoss
 api-version: 1.20
 commands:
@@ -11,10 +11,10 @@ commands:
     description: Quay lai
   setbingo:
     description: Dat tuong bi ngo
-  givekeybingo:
-    description: Lay chia khoa TV
-  givepumpkinkey:
-    description: Get key EN
+  xoasetbingo:
+    description: Xoa tuong bi ngo
+  givebingo:
+    description: Trao chia khoa bi ngo
   capdcsuaspawn:
     description: Cap quyen sua spawn
   xoadcsuaspawn:

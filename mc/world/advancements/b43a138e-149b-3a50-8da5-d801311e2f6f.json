@@ -21,6 +21,7 @@
       "minecraft:snowy_taiga": "2026-11-25 10:39:41 +0000",
       "minecraft:forest": "2026-11-15 11:21:05 +0000",
       "minecraft:ocean": "2026-11-15 14:18:04 +0000",
+      "minecraft:old_growth_birch_forest": "2026-11-29 12:13:13 +0000",
       "minecraft:savanna": "2026-11-15 12:08:56 +0000",
       "minecraft:plains": "2026-11-16 08:17:15 +0000"
     },
@@ -1471,6 +1472,18 @@
   "minecraft:recipes/misc/nether_brick": {
     "criteria": {
       "has_netherrack": "2026-11-29 10:15:20 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/jack_o_lantern": {
+    "criteria": {
+      "has_carved_pumpkin": "2026-11-29 11:50:01 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/pumpkin_pie": {
+    "criteria": {
+      "has_carved_pumpkin": "2026-11-29 11:50:01 +0000"
     },
     "done": true
   },

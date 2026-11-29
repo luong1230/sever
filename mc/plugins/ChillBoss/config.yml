@@ -1,0 +1,7 @@
+builders:
+- luong
+statue:
+  world: world
+  x: -193
+  y: 63
+  z: 24
