@@ -1,1 +1,26 @@
-count: 0
+count: 1
+seller:
+  '0': luong
+price:
+  '0': 1000
+item:
+  '0':
+    ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: SUNFLOWER
+    meta:
+      ==: ItemMeta
+      meta-type: UNSPECIFIC
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Key
+        Reward"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gray","text":"Bấm
+        "},{"italic":false,"color":"yellow","text":"Chuột Phải "},{"italic":false,"color":"gray","text":"vào
+        Rương ở Spawn để quay!"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gray","text":"Bấm
+        "},{"italic":false,"color":"green","text":"Chuột Trái "},{"italic":false,"color":"gray","text":"vào
+        Rương để xem tỷ lệ."}],"text":""}'
+      enchants:
+        MENDING: 1
+      ItemFlags:
+      - HIDE_ENCHANTS

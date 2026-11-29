@@ -14,6 +14,7 @@
       "minecraft:windswept_hills": "2026-11-24 12:54:46 +0000",
       "minecraft:badlands": "2026-11-15 12:09:06 +0000",
       "minecraft:beach": "2026-11-15 14:08:25 +0000",
+      "minecraft:mangrove_swamp": "2026-11-28 01:13:48 +0000",
       "minecraft:sparse_jungle": "2026-11-25 11:05:24 +0000",
       "minecraft:river": "2026-11-16 08:17:11 +0000",
       "minecraft:snowy_plains": "2026-11-15 12:09:42 +0000",
@@ -298,6 +299,7 @@
   "minecraft:adventure/kill_all_mobs": {
     "criteria": {
       "minecraft:pillager": "2026-11-16 05:38:19 +0000",
+      "minecraft:skeleton": "2026-11-28 01:06:18 +0000",
       "minecraft:spider": "2026-11-25 12:25:12 +0000",
       "minecraft:creeper": "2026-11-16 06:25:25 +0000",
       "minecraft:zombie": "2026-11-16 08:07:40 +0000"
@@ -444,6 +446,7 @@
   },
   "minecraft:husbandry/balanced_diet": {
     "criteria": {
+      "porkchop": "2026-11-28 01:09:19 +0000",
       "golden_apple": "2026-11-25 14:37:50 +0000",
       "rotten_flesh": "2026-11-25 10:39:21 +0000",
       "enchanted_golden_apple": "2026-11-22 04:04:27 +0000",
@@ -1378,6 +1381,96 @@
   "minecraft:recipes/redstone/trapped_chest": {
     "criteria": {
       "has_tripwire_hook": "2026-11-26 04:32:11 +0000"
+    },
+    "done": true
+  },
+  "minecraft:adventure/totem_of_undying": {
+    "criteria": {
+      "used_totem": "2026-11-28 00:40:43 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/gray_bed": {
+    "criteria": {
+      "has_gray_wool": "2026-11-28 00:51:43 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/gray_banner": {
+    "criteria": {
+      "has_gray_wool": "2026-11-28 00:51:43 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/gray_carpet": {
+    "criteria": {
+      "has_gray_wool": "2026-11-28 00:51:43 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_mutton_from_smoking": {
+    "criteria": {
+      "has_mutton": "2026-11-28 00:51:44 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_mutton": {
+    "criteria": {
+      "has_mutton": "2026-11-28 00:51:44 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_mutton_from_campfire_cooking": {
+    "criteria": {
+      "has_mutton": "2026-11-28 00:51:44 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_porkchop": {
+    "criteria": {
+      "has_porkchop": "2026-11-28 01:09:17 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_porkchop_from_campfire_cooking": {
+    "criteria": {
+      "has_porkchop": "2026-11-28 01:09:17 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/food/cooked_porkchop_from_smoking": {
+    "criteria": {
+      "has_porkchop": "2026-11-28 01:09:17 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/orange_bed": {
+    "criteria": {
+      "has_orange_wool": "2026-11-28 01:14:24 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/orange_banner": {
+    "criteria": {
+      "has_orange_wool": "2026-11-28 01:14:24 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/orange_carpet": {
+    "criteria": {
+      "has_orange_wool": "2026-11-28 01:14:24 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/wheat": {
+    "criteria": {
+      "has_hay_block": "2026-11-29 10:08:11 +0000"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/nether_brick": {
+    "criteria": {
+      "has_netherrack": "2026-11-29 10:15:20 +0000"
     },
     "done": true
   },

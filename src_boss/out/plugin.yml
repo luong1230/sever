@@ -1,0 +1,21 @@
+name: ChillBoss
+version: 4.0
+main: me.chillmc.boss.ChillBoss
+api-version: 1.20
+commands:
+  quaivat:
+    description: Vao khu quai vat
+  boss:
+    description: Join boss arena
+  back:
+    description: Quay lai
+  setbingo:
+    description: Dat tuong bi ngo
+  givekeybingo:
+    description: Lay chia khoa TV
+  givepumpkinkey:
+    description: Get key EN
+  capdcsuaspawn:
+    description: Cap quyen sua spawn
+  xoadcsuaspawn:
+    description: Xoa quyen sua spawn

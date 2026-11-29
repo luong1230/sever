@@ -1,5 +1,4 @@
 package chill.spawn;
-
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
@@ -23,7 +22,26 @@ public class Main extends JavaPlugin implements Listener {
     private final Map<UUID, Integer> buyAmt = new HashMap<>();
     private final Map<UUID, String> lastPage = new HashMap<>();
     private final List<String> ahSellers = new ArrayList<>();
-    private final List<Integer> ahPrices = new ArrayList<>();
+python3 -c '
+p = "/tmp/cb/src/me/chillmc/boss/ChillBoss.java"
+s = open(p, encoding="utf-8").read()
+hook = """    @EventHandler
+    public void onJoinCenter(PlayerJoinEvent e) {
+        Location l = e.getPlayer().getLocation();
+        if (l.getWorld() != null && l.getWorld().getName().toLowerCase().contains("lobby")) {
+            e.getPlayer().teleport(new Location(l.getWorld(), l.getBlockX() + 0.5, l.getY(), l.getBlockZ() + 0.5, l.getYaw(), l.getPitch()));
+        }
+    }
+
+    @EventHandler
+    public void onDeath(PlayerDeathEvent e)"""
+s = s.replace("    @EventHandler public void onDeath(PlayerDeathEvent e)", hook)
+s = s.replace("        if (e.getFrom()!=null && e.getTo()!=null && (!e.getFrom().getWorld().equals(e.getTo().getWorld()) || e.getFrom().distanceSquared(e.getTo())>9)) lastLoc.put(e.getPlayer().getUniqueId(), e.getFrom().clone());",
+              "        if (e.getFrom()!=null && e.getTo()!=null) { if (!e.getFrom().getWorld().equals(e.getTo().getWorld()) || e.getFrom().distanceSquared(e.getTo())>9) lastLoc.put(e.getPlayer().getUniqueId(), e.getFrom().clone()); if (e.getTo().getWorld()!=null && e.getTo().getWorld().getName().toLowerCase().contains(\"lobby\")) e.setTo(new Location(e.getTo().getWorld(), e.getTo().getBlockX()+0.5, e.getTo().getY(), e.getTo().getBlockZ()+0.5, e.getTo().getYaw(), e.getTo().getPitch())); }")
+open(p, "w", encoding="utf-8").write(s)
+print("=== BUOC 1 CAN GIUA LOBBY XONG ===")
+'
+a    private final List<Integer> ahPrices = new ArrayList<>();
     private final List<ItemStack> ahItems = new ArrayList<>();
     private File ahFile;
     private final Set<UUID> unlogged = new HashSet<>();
