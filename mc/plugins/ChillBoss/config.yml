@@ -1,6 +1,4 @@
-builders:
-- luong
-statue:
+chest:
   world: world
   x: -199
   y: 63

@@ -1,5 +1,5 @@
 listener0:
-  address: 0.0.0.0:8081
+  address: 0.0.0.0:8082
 # Defines the list of listeners to enable Eaglercraft support on, each listener's
 # address must be the address of a listener you've also configured in the base
 # proxy server.
@@ -9,7 +9,7 @@ listener_list:
   # The address of the listener to inject into, note that if no listeners with this
   # address are configured on the underlying proxy, then this entry will not do
   # anything
-  inject_address: '0.0.0.0:8081'
+  inject_address: '0.0.0.0:8082'
   # Default value is true, sets if this listener should accept both Eaglercraft
   # WebSockets and regular Minecraft Java Edition TCP connections. The connection
   # type is determined from the first packet, where an HTTP/1.1 request will be

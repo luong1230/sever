@@ -39,7 +39,7 @@ permissions:
   - bungeecord.command.find
   - bungeecord.command.perms
 listeners:
-- query_port: 8081
+- query_port: 8082
   motd: '&1Another Bungee server'
   tab_list: GLOBAL_PING
   query_enabled: false
@@ -50,7 +50,7 @@ listeners:
   priorities:
   - lobby
   bind_local_address: true
-  host: 0.0.0.0:8081
+  host: 0.0.0.0:8082
   max_players: 2000
   tab_size: 60
   force_default_server: false

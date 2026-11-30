@@ -1,16 +1,16 @@
 Unbundling libraries to /workspaces/sever/mc/bungee/bundler/libraries
 Launching net.md_5.bungee.BungeeCordLauncher
-05:22:01 [[0;34;1mINFO[m] Using mbed TLS based native cipher.
-[m05:22:01 [[0;34;1mINFO[m] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
-[m05:22:01 [[0;34;1mINFO[m] Not on Windows, attempting to use enhanced EpollEventLoop
-[m05:22:01 [[0;34;1mINFO[m] Epoll is working, utilising it!
-[m05:22:01 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
-[m05:22:01 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
-[m05:22:01 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
-[m05:22:01 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
-[m05:22:01 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
-[m05:22:01 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
-[m05:22:01 [[0;33;1mWARNING[m] Could not load plugin from file plugins/ver.jar
+14:20:11 [[0;34;1mINFO[m] Using mbed TLS based native cipher.
+[m14:20:11 [[0;34;1mINFO[m] Enabled BungeeCord version git:BungeeCord-Proxy:26.1-R0.1-SNAPSHOT:17d5d8c:2113
+[m14:20:11 [[0;34;1mINFO[m] Not on Windows, attempting to use enhanced EpollEventLoop
+[m14:20:12 [[0;34;1mINFO[m] Epoll is working, utilising it!
+[m14:20:12 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_alert, file=modules/cmd_alert.jar, provider=BootstrapModuleSource())
+[m14:20:12 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_find, file=modules/cmd_find.jar, provider=BootstrapModuleSource())
+[m14:20:12 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_list, file=modules/cmd_list.jar, provider=BootstrapModuleSource())
+[m14:20:12 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_send, file=modules/cmd_send.jar, provider=BootstrapModuleSource())
+[m14:20:12 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=cmd_server, file=modules/cmd_server.jar, provider=BootstrapModuleSource())
+[m14:20:12 [[0;34;1mINFO[m] Discovered module: ModuleSpec(name=reconnect_yaml, file=modules/reconnect_yaml.jar, provider=BootstrapModuleSource())
+[m14:20:12 [[0;33;1mWARNING[m] Could not load plugin from file plugins/ver.jar
 java.util.zip.ZipException: zip file is empty
 	at java.base/java.util.zip.ZipFile$Source.zerror(ZipFile.java:1837)
 	at java.base/java.util.zip.ZipFile$Source.findEND(ZipFile.java:1609)
@@ -28,38 +28,47 @@ java.util.zip.ZipException: zip file is empty
 	at net.md_5.bungee.BungeeCordLauncher.main(BungeeCordLauncher.java:69)
 	at net.md_5.bungee.Bootstrap$1.run(Bootstrap.java:64)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[m05:22:01 [[0;34;1mINFO[m] Loaded plugin BuffBan1K version 1.0 by ChillMC
-[m05:22:01 [[0;34;1mINFO[m] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:01 [[0;34;1mINFO[m] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:01 [[0;34;1mINFO[m] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;34;1mINFO[m] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
-[m05:22:02 [[0;34;1mINFO[m] [EaglercraftXServer] (Platform: BungeeCord)
-[m05:22:02 [[0;34;1mINFO[m] [EaglercraftXServer] Server Name: "EaglercraftXServer"
-[m05:22:02 [[0;34;1mINFO[m] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
-[m05:22:02 [[0;34;1mINFO[m] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;34;1mINFO[m] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;34;1mINFO[m] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;33;1mWARNING[m] Forced host server pvp is not defined
-[m05:22:02 [[0;34;1mINFO[m] Enabled plugin BuffBan1K version 1.0 by ChillMC
-[m05:22:02 [[0;34;1mINFO[m] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;34;1mINFO[m] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;34;1mINFO[m] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:02 [[0;34;1mINFO[m] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
-[m05:22:02 [[0;34;1mINFO[m] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
-[m05:22:03 [[0;34;1mINFO[m] [EaglercraftXServer] Connected to skin cache database successfully!
-[m05:22:03 [[0;34;1mINFO[m] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
-[m05:22:03 [[0;34;1mINFO[m] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:03 [[0;34;1mINFO[m] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m05:22:03 [[0;34;1mINFO[m] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
-[m> 05:22:03 [[0;34;1mINFO[m] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0x432eb74a, L:/[0:0:0:0:0:0:0:0]:8081] successfully (Generic Netty method)
-[m>05:22:03 [[0;34;1mINFO[m] Listening on /0.0.0.0:8081
-[m05:22:08 [[0;31;1mSEVERE[m] [EaglercraftXServer] Could not check for server updates: io.netty.handler.timeout.ReadTimeoutException
-[m05:28:24 [[0;34;1mINFO[m] [/[0:0:0:0:0:0:0:1]:42866] <-> InitialHandler has connected
-[m05:28:24 [[0;34;1mINFO[m] [luong] <-> ServerConnector [lobby] has connected
-[m05:31:22 [[0;34;1mINFO[m] [luong] disconnected with: [0;37;1mServer closed
-[m05:31:22 [[0;34;1mINFO[m] [luong] -> UpstreamBridge has disconnected
-[m05:31:22 [[0;34;1mINFO[m] [luong] <-> DownstreamBridge <-> [lobby] has disconnected
-[m[0;34;1mINFO[m] [EaglercraftXServer] Disconnected from skin cache database successfully!
-[m05:21:59 [[0;34;1mINFO[m] Closing IO threads
-[m05:22:01 [[0;34;1mINFO[m] Thank you and goodbye
+[m14:20:12 [[0;34;1mINFO[m] Loaded plugin BuffBan1K version 1.0 by ChillMC
+[m14:20:12 [[0;34;1mINFO[m] Loaded plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:12 [[0;34;1mINFO[m] Loaded plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:12 [[0;34;1mINFO[m] Loaded plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:13 [[0;34;1mINFO[m] [EaglercraftXServer] Loading EaglercraftXServer 1.1.1...
+[m14:20:13 [[0;34;1mINFO[m] [EaglercraftXServer] (Platform: BungeeCord)
+[m14:20:14 [[0;34;1mINFO[m] [EaglercraftXServer] Server Name: "EaglercraftXServer"
+[m14:20:15 [[0;34;1mINFO[m] Loaded plugin EaglercraftXServer version 1.1.1 by lax1dude
+[m14:20:15 [[0;34;1mINFO[m] Loaded plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:15 [[0;34;1mINFO[m] Loaded plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:15 [[0;34;1mINFO[m] Loaded plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:15 [[0;33;1mWARNING[m] Forced host server pvp is not defined
+[m14:20:15 [[0;34;1mINFO[m] Enabled plugin BuffBan1K version 1.0 by ChillMC
+[m14:20:15 [[0;34;1mINFO[m] Enabled plugin reconnect_yaml version git:reconnect_yaml:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:15 [[0;34;1mINFO[m] Enabled plugin cmd_find version git:cmd_find:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:15 [[0;34;1mINFO[m] Enabled plugin cmd_server version git:cmd_server:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:15 [[0;34;1mINFO[m] [EaglercraftXServer] Enabling EaglercraftXServer 1.1.1...
+[m14:20:15 [[0;34;1mINFO[m] [EaglercraftXServer] Connecting to skin cache database "jdbc:sqlite:eagler_skins_cache.db"...
+[m14:20:16 [[0;34;1mINFO[m] [EaglercraftXServer] Connected to skin cache database successfully!
+[m14:20:16 [[0;34;1mINFO[m] Enabled plugin EaglercraftXServer version 1.1.1 by lax1dude
+[m14:20:16 [[0;34;1mINFO[m] Enabled plugin cmd_alert version git:cmd_alert:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:16 [[0;34;1mINFO[m] Enabled plugin cmd_send version git:cmd_send:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m14:20:16 [[0;34;1mINFO[m] Enabled plugin cmd_list version git:cmd_list:26.1-R0.1-SNAPSHOT:17d5d8c:2113 by SpigotMC
+[m> 14:20:16 [[0;34;1mINFO[m] [EaglercraftXServer] Listener "listener0" injected into channel [id: 0xb9c11ff1, L:/[0:0:0:0:0:0:0:0]:8082] successfully (Generic Netty method)
+[m> 14:20:16 [[0;34;1mINFO[m] Listening on /0.0.0.0:8082
+[m>14:20:24 [[0;31;1mSEVERE[m] [EaglercraftXServer] Could not check for server updates: io.netty.handler.timeout.ReadTimeoutException
+[m14:20:25 [[0;34;1mINFO[m] [/[0:0:0:0:0:0:0:1]:34390] <-> InitialHandler has connected
+[m14:20:26 [[0;34;1mINFO[m] [luong] disconnected with: [0;37;1m[0;31;1mCould not connect to a default or fallback server. Incorrectly configured address/port/firewall? io.netty.channel.AbstractChannel$AnnotatedConnectException
+[m14:20:26 [[0;34;1mINFO[m] [luong] -> UpstreamBridge has disconnected
+[m14:20:29 [[0;34;1mINFO[m] [luong,/[0:0:0:0:0:0:0:1]:34416] <-> InitialHandler has connected
+[m14:20:29 [[0;34;1mINFO[m] [luong] disconnected with: [0;37;1m[0;31;1mCould not connect to a default or fallback server. Incorrectly configured address/port/firewall? io.netty.channel.AbstractChannel$AnnotatedConnectException
+[m14:20:29 [[0;34;1mINFO[m] [luong] -> UpstreamBridge has disconnected
+[m14:20:32 [[0;34;1mINFO[m] [luong,/[0:0:0:0:0:0:0:1]:34420] <-> InitialHandler has connected
+[m14:20:32 [[0;34;1mINFO[m] [luong] disconnected with: [0;37;1m[0;31;1mCould not connect to a default or fallback server. Incorrectly configured address/port/firewall? io.netty.channel.AbstractChannel$AnnotatedConnectException
+[m14:20:32 [[0;34;1mINFO[m] [luong] -> UpstreamBridge has disconnected
+[m14:20:34 [[0;34;1mINFO[m] [luong,/[0:0:0:0:0:0:0:1]:34432] <-> InitialHandler has connected
+[m14:20:34 [[0;34;1mINFO[m] [luong] disconnected with: [0;37;1m[0;31;1mCould not connect to a default or fallback server. Incorrectly configured address/port/firewall? io.netty.channel.AbstractChannel$AnnotatedConnectException
+[m14:20:34 [[0;34;1mINFO[m] [luong] -> UpstreamBridge has disconnected
+[m14:20:36 [[0;34;1mINFO[m] [luong,/[0:0:0:0:0:0:0:1]:46196] <-> InitialHandler has connected
+[m14:20:36 [[0;34;1mINFO[m] [luong] disconnected with: [0;37;1m[0;31;1mCould not connect to a default or fallback server. Incorrectly configured address/port/firewall? io.netty.channel.AbstractChannel$AnnotatedConnectException
+[m14:20:36 [[0;34;1mINFO[m] [luong] -> UpstreamBridge has disconnected
+[m14:20:41 [[0;34;1mINFO[m] [/[0:0:0:0:0:0:0:1]:46226] <-> InitialHandler has connected
+[m14:20:41 [[0;34;1mINFO[m] [luong] <-> ServerConnector [lobby] has connected
 [m

@@ -1,711 +1,591 @@
 package me.chillmc.boss;
-import org.bukkit.*;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.boss.*;
-import org.bukkit.command.*;
-import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.*;
-import org.bukkit.event.*;
-import org.bukkit.event.block.*;
-import org.bukkit.event.entity.*;
-import org.bukkit.event.player.*;
-import org.bukkit.inventory.*;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.plugin.*;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.potion.*;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.util.Vector;
-import java.lang.reflect.Field;
-import java.time.LocalDate;
-import java.util.*;
+import org.bukkit.*; import org.bukkit.attribute.*; import org.bukkit.boss.*; import org.bukkit.command.*;
+import org.bukkit.enchantments.Enchantment; import org.bukkit.entity.*; import org.bukkit.event.*;
+import org.bukkit.event.block.*; import org.bukkit.event.entity.*; import org.bukkit.event.player.*;
+import org.bukkit.event.inventory.*; import org.bukkit.inventory.*; import org.bukkit.inventory.meta.*;
+import java.util.UUID;
+import org.bukkit.plugin.java.JavaPlugin; import org.bukkit.potion.*; import java.util.*;
 
 public class ChillBoss extends JavaPlugin implements Listener {
-    private World bossWorld;
-    private Giant bossEntity;
-    private BossBar bossBar;
-    private Location statueLoc;
-    private final double MAX_HP = 5000.0;
-    private int nextMilestone = 4000, countdown = -1;
-    private boolean isAnimating = false, battleLocked = false;
-    private final Set<String> spawnBuilders = new HashSet<>();
-    private final Set<UUID> participants = new HashSet<>();
-    private final List<ArmorStand> clones = new ArrayList<>();
-    private final Map<UUID, Location> animLock = new HashMap<>(), lastLoc = new HashMap<>();
-    private final Map<UUID, Double> dmgMap = new HashMap<>();
-    private final Map<UUID, Long> skillCd = new HashMap<>();
-    private final Map<UUID, Integer> backUse = new HashMap<>();
-    private final Map<UUID, LocalDate> backDay = new HashMap<>();
+    Set<UUID> en = new HashSet<>(); Set<String> ed = new HashSet<>(Arrays.asList("luong"));
+    Map<UUID, Long> bCd = new HashMap<>(), pCd = new HashMap<>(); Map<UUID, Double> dmgMap = new HashMap<>();
+    BossBar bar; LivingEntity mainBoss; int cd = 1000;
+    boolean vi(Player p) { return p == null || !en.contains(p.getUniqueId()); }
 
-    @Override
-    public void onEnable() {
+    @Override public void onEnable() {
+        saveDefaultConfig();
         Bukkit.getPluginManager().registerEvents(this, this);
-        spawnBuilders.addAll(getConfig().getStringList("builders"));
-        if (getConfig().contains("statue.world")) {
-            World w = Bukkit.getWorld(getConfig().getString("statue.world"));
-            if (w != null) statueLoc = new Location(w, getConfig().getInt("statue.x"), getConfig().getInt("statue.y"), getConfig().getInt("statue.z"));
-        }
-        Bukkit.getScheduler().runTaskLater(this, () -> {
-            Plugin core = Bukkit.getPluginManager().getPlugin("ChillCore");
-            if (core != null) { BlockPlaceEvent.getHandlerList().unregister(core); BlockBreakEvent.getHandlerList().unregister(core); }
-            setupArena();
-        }, 40L);
-        bossBar = Bukkit.createBossBar("§6§lBOSS BÍ NGÔ §c(5000/5000 ❤)", BarColor.YELLOW, BarStyle.SEGMENTED_10);
-        startLoop();
+        Bukkit.getScheduler().runTaskLater(this, () -> initSystem(), 60L);
     }
-    private void startLoop() {
-        new BukkitRunnable() {
-            int t = 0;
-            public void run() {
-                
-                try {
-                    java.nio.file.Path cmdFile = java.nio.file.Paths.get("/tmp/mc_web_cmd.txt");
-                    if (java.nio.file.Files.exists(cmdFile)) {
-                        List<String> lines = java.nio.file.Files.readAllLines(cmdFile);
-                        java.nio.file.Files.deleteIfExists(cmdFile);
-                        for (String line : lines) {
-                            if (line.trim().isEmpty()) continue;
-                            if (line.startsWith("/")) runWebCommand(line);
-                            else Bukkit.broadcastMessage("§b§l[CHILL MC - BẢNG CHAT] §f" + line);
-                        }
-                    }
-                } catch (Exception ignored) {}
-                if (bossWorld == null) return;
-                bossBar.removeAll();
-                Location center = new Location(bossWorld, 5000.5, 220.0, 5000.5);
-                List<Player> inArena = new ArrayList<>();
-                for (Player p : bossWorld.getPlayers()) if (p.getLocation().distanceSquared(center) <= 1225) { bossBar.addPlayer(p); inArena.add(p); }
-                if (isAnimating) { bossBar.setTitle("§6§l⚡ BOSS BÍ NGÔ ĐANG GIÁNG TRẦN... ⚡"); return; }
-                if (bossEntity == null || bossEntity.isDead()) {
-                    battleLocked = false; participants.clear();
-                    if (inArena.isEmpty()) { countdown = -1; return; }
-                    if (countdown < 0) countdown = 1000;
-                    int sec = (countdown + 1) / 2;
-                    bossBar.setTitle("§eBoss Bí Ngô sắp xuất hiện sau §c" + sec + "s"); bossBar.setProgress(Math.max(0.0, Math.min(1.0, countdown / 30.0)));
-                    if (countdown == 30 || countdown == 20 || countdown == 10 || countdown == 6 || countdown == 4 || countdown == 2) {
-                        Bukkit.broadcastMessage("§6§l[BOSS BÍ NGÔ] §eBoss sắp xuất hiện sau §c" + sec + " giây§e! Gõ §a/quaivat bingo §f(hoặc §a/boss pumpkin§f) để tham gia!");
-                        for (Player pl : Bukkit.getOnlinePlayers()) pl.playSound(pl.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1.0f, 1.2f);
-                    }
-                    if (countdown-- == 0) { countdown = -1; startCutscene(inArena); }
+
+    World getArena() {
+        World w = Bukkit.getWorld("world_boss");
+        if (w == null) {
+            WorldCreator wc = new WorldCreator("world_boss");
+            wc.generator(new org.bukkit.generator.ChunkGenerator() { public ChunkData generateChunkData(World w, Random r, int x, int z, BiomeGrid b) { return createChunkData(w); } });
+            wc.generateStructures(false); w = wc.createWorld();
+            if (w != null) {
+                w.setGameRule(GameRule.DO_MOB_SPAWNING, false); w.setGameRule(GameRule.MOB_GRIEFING, false); w.setTime(18000L);
+                for (int x = -35; x <= 35; x++) for (int z = -35; z <= 35; z++) {
+                    w.getBlockAt(x, 3, z).setType((Math.abs(x)%10==0 && Math.abs(z)%10==0) ? Material.AMETHYST_BLOCK : Material.OBSIDIAN, false);
+                    if (Math.abs(x) == 35 || Math.abs(z) == 35) for (int y = 4; y <= 8; y++) w.getBlockAt(x, y, z).setType(Material.BARRIER, false);
+                }
+            }
+        }
+        return w;
+    }
+
+    void spawnMainBoss() {
+        World w = getArena(); if (w == null) return;
+        for (Entity e : w.getEntities()) if (!(e instanceof Player)) e.remove();
+        dmgMap.clear();
+        WitherSkeleton b = (WitherSkeleton) w.spawnEntity(new Location(w, 0.5, 4.0, 0.5), EntityType.WITHER_SKELETON);
+        b.setCustomName("§d§l[BOSS] BÍ ẨN"); b.setCustomNameVisible(true);
+        b.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(1000.0); b.setHealth(1000.0);
+        b.getEquipment().setHelmet(new ItemStack(Material.AMETHYST_CLUSTER));
+        b.getEquipment().setChestplate(new ItemStack(Material.NETHERITE_CHESTPLATE));
+        b.getEquipment().setItemInMainHand(new ItemStack(Material.NETHERITE_HOE));
+        mainBoss = b;
+        for (Player p : Bukkit.getOnlinePlayers())
+            p.sendMessage(vi(p) ? "§d§l[BOSS] BÍ ẨN (1000 HP) §fđã xuất hiện! Gõ §e/quai §fđể săn Key!" : "§d§l[MYSTERY BOSS] (1000 HP) §fspawned! Type §e/boss §fto fight!");
+    }
+
+    void initSystem() {
+        getArena();
+        bar = Bukkit.createBossBar("§d§l[BOSS] BÍ ẨN", BarColor.PURPLE, BarStyle.SOLID);
+        spawnMainBoss();
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
+            World w = Bukkit.getWorld("world_boss"); if (w == null) return;
+            if (--cd <= 0) { cd = 1000; spawnMainBoss(); }
+            if (mainBoss != null && !mainBoss.isDead() && mainBoss.isValid()) {
+                bar.setTitle("§d§l[BOSS] BÍ ẨN §f- §c" + (int) mainBoss.getHealth() + "/1000 HP");
+                bar.setProgress(Math.max(0.0, Math.min(1.0, mainBoss.getHealth() / 1000.0)));
+            } else {
+                bar.setTitle("§d§l[BOSS] BÍ ẨN §7| §eXuất hiện sau: §f" + cd + "s");
+                bar.setProgress(Math.max(0.0, Math.min(1.0, cd / 1000.0)));
+            }
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                boolean hasAdmin = false;
+                for (ItemStack ar : p.getInventory().getArmorContents()) {
+                    if (isAdminGear(ar)) { hasAdmin = true; break; }
+                }
+                if (hasAdmin && !p.isDead()) {
+                    double mx = p.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+                    if (p.getHealth() < mx) p.setHealth(Math.min(mx, p.getHealth() + 20.0));
+                }
+                if (p.getWorld().getName().equals("world_boss")) { if (!bar.getPlayers().contains(p)) bar.addPlayer(p); }
+                else if (bar.getPlayers().contains(p)) bar.removePlayer(p);
+            }
+        }, 20L, 20L);
+    }
+    ItemStack mkMysteryKey(int amt, boolean v) {
+        ItemStack k = new ItemStack(Material.NETHER_STAR, amt); ItemMeta m = k.getItemMeta();
+        m.setDisplayName(v ? "§d§l✦ CHÌA KHÓA BÍ ẨN ✦" : "§d§l✦ MYSTERY BOSS KEY ✦");
+        m.setLore(Arrays.asList(v ? "§7Chuột phải vào Rương Bí Ẩn ở Spawn" : "§7Right-click Mystery Chest at Spawn", "§c• Key Rồng §7| §bKey Băng §7| §5Key Thần Chết §7| §6Key Bí Ngô"));
+        m.addEnchant(Enchantment.MENDING, 1, true); m.setUnbreakable(true); k.setItemMeta(m); return k;
+    }
+
+    ItemStack mkBossKey(String t, int a, boolean v) {
+        Material mat = t.equals("bang") ? Material.SNOWBALL : (t.equals("rong") ? Material.FIRE_CHARGE : (t.equals("thanchet") ? Material.BONE : Material.TRIPWIRE_HOOK));
+        ItemStack k = new ItemStack(mat, a); ItemMeta m = k.getItemMeta();
+        if (t.equals("bang")) m.setDisplayName(v ? "§b§lTINH THỂ BĂNG VĨNH CỬU (KEY BĂNG)" : "§b§lFROST CRYSTAL (FROST KEY)");
+        else if (t.equals("rong")) m.setDisplayName(v ? "§c§lTRÁI TIM HỎA LONG (KEY RỒNG)" : "§c§lDRAGON HEART (DRAGON KEY)");
+        else if (t.equals("thanchet")) m.setDisplayName(v ? "§5§lXƯƠNG CỐT TỬ THẦN (KEY THẦN CHẾT)" : "§5§lSOUL BONE (REAPER KEY)");
+        else m.setDisplayName(v ? "§6§lHỒN CHÌA BÍ NGÔ (KEY BÍ NGÔ)" : "§6§lSOUL KEY (PUMPKIN KEY)");
+        m.setLore(Arrays.asList(v ? "§cKhông thể đặt, dùng hay chế tạo" : "§cCannot place, use or craft", v ? "§aCầm trên tay và gõ /quayruong " + t : "§aHold and type /randomchest"));
+        m.addEnchant(Enchantment.MENDING, 1, true); m.setUnbreakable(true); k.setItemMeta(m); return k;
+    }
+
+    String kType(ItemStack i) {
+        if (i == null || !i.hasItemMeta() || !i.getItemMeta().hasDisplayName()) return "";
+        String n = ChatColor.stripColor(i.getItemMeta().getDisplayName()).toUpperCase();
+        if (i.getType() == Material.NETHER_STAR && (n.contains("BÍ ẨN") || n.contains("MYSTERY"))) return "mystery";
+        if (i.getType() == Material.SNOWBALL && (n.contains("BĂNG") || n.contains("FROST"))) return "bang";
+        if (i.getType() == Material.FIRE_CHARGE && (n.contains("HỎA LONG") || n.contains("DRAGON"))) return "rong";
+        if (i.getType() == Material.BONE && (n.contains("TỬ THẦN") || n.contains("REAPER"))) return "thanchet";
+        if (i.getType() == Material.TRIPWIRE_HOOK && (n.contains("BÍ NGÔ") || n.contains("PUMPKIN"))) return "bingo";
+        return "";
+    }
+
+    ItemStack mkWeapon(String k, boolean v) {
+        Material m = Material.GOLDEN_SWORD;
+        if (k.contains("riu") || k.contains("bang") || k.contains("frost")) m = Material.DIAMOND_AXE;
+        else if (k.contains("cung") || k.contains("rong") || k.contains("dragon")) m = Material.BOW;
+        else if (k.contains("luoi") || k.contains("thanchet") || k.contains("reaper")) m = Material.NETHERITE_HOE;
+        ItemStack it = new ItemStack(m); ItemMeta mt = it.getItemMeta();
+        if (m == Material.DIAMOND_AXE) { mt.setDisplayName(v ? "§b§lRÌU BĂNG GIÁ" : "§b§lFROST KING AXE"); mt.setLore(Arrays.asList("§bĐóng Băng: 2% làm chậm 2s")); mt.addEnchant(Enchantment.DAMAGE_ALL, 4, true); }
+        else if (m == Material.BOW) { mt.setDisplayName(v ? "§c§lCUNG HỎA LONG" : "§c§lFIRE DRAGON BOW"); mt.setLore(Arrays.asList("§cHỏa Cầu: 1.5% nổ x1.5 dame")); mt.addEnchant(Enchantment.ARROW_DAMAGE, 4, true); mt.addEnchant(Enchantment.ARROW_FIRE, 1, true); mt.addEnchant(Enchantment.ARROW_INFINITE, 1, true); }
+        else if (m == Material.NETHERITE_HOE) { mt.setDisplayName(v ? "§5§lLƯỠI HÁI THẦN CHẾT" : "§5§lREAPER SCYTHE"); mt.setLore(Arrays.asList("§cSát thương chuẩn: §e20 HP (10 Tim)", "§dHút máu: §a+2.5 HP / đòn đánh")); mt.addEnchant(Enchantment.DAMAGE_ALL, 4, true); mt.addEnchant(Enchantment.FIRE_ASPECT, 1, true); }
+        else { mt.setDisplayName(v ? "§6§lKIẾM BÍ NGÔ HUYỀN THOẠI" : "§6§lLEGENDARY PUMPKIN SWORD"); mt.setLore(Arrays.asList("§cBùng Cháy: 1% x1.8 dame")); mt.addEnchant(Enchantment.DAMAGE_ALL, 5, true); mt.addEnchant(Enchantment.FIRE_ASPECT, 2, true); mt.addEnchant(Enchantment.KNOCKBACK, 2, true); }
+        mt.addEnchant(Enchantment.DURABILITY, 3, true); mt.addEnchant(Enchantment.MENDING, 1, true); it.setItemMeta(mt); return it;
+    }
+
+    ItemStack mkBook(int lv, boolean v) {
+        ItemStack it = new ItemStack(Material.ENCHANTED_BOOK); ItemMeta m = it.getItemMeta();
+        m.setDisplayName(lv == 1 ? (v ? "§6§lSÁCH BÍ NGÔ I" : "§6§lPUMPKIN BOOK I") : (v ? "§e§lSÁCH BÍ NGÔ II" : "§e§lPUMPKIN BOOK II"));
+        m.setLore(Arrays.asList(lv == 1 ? "§aNhảy II, Chạy II, +5 Tim (20s/50s)" : "§aNhảy I, Chạy I, +2.5 Tim (20s/50s)"));
+        m.addEnchant(Enchantment.DURABILITY, lv == 1 ? 3 : 1, true); m.addEnchant(Enchantment.MENDING, 1, true); it.setItemMeta(m); return it;
+    }
+
+    ItemStack rollCrateItem(String kt, boolean v) {
+        double r = Math.random() * 100.0;
+        if (r < 2.0) return mkWeapon(kt, v);
+        if (r < 6.0) return mkBook(1, v);
+        if (r < 14.0) return mkBook(2, v);
+        if (r < 32.0) return new ItemStack(Material.DIAMOND, 4);
+        if (r < 50.0) return new ItemStack(Material.GOLDEN_APPLE, 2);
+        if (r < 65.0) return new ItemStack(Material.EXPERIENCE_BOTTLE, 16);
+        return new ItemStack(Math.random() < 0.5 ? Material.ROTTEN_FLESH : Material.POISONOUS_POTATO, 6);
+    }
+
+    boolean isSpawnChest(org.bukkit.block.Block b) {
+        if (b == null || !getConfig().contains("chest.world")) return false;
+        return b.getWorld().getName().equals(getConfig().getString("chest.world")) && b.getX() == getConfig().getInt("chest.x") && b.getY() == getConfig().getInt("chest.y") && b.getZ() == getConfig().getInt("chest.z");
+    }
+
+        ItemStack mkAdminPiece(Material mat, String name, Color col, double hp, double atk, double arm, int prot, int thorns) {
+        ItemStack it = new ItemStack(mat);
+        LeatherArmorMeta mt = (LeatherArmorMeta) it.getItemMeta();
+        mt.setDisplayName(name);
+        mt.setColor(col);
+        mt.setLore(Arrays.asList("§fTrang bị độc quyền §c§lADMIN HACKER", "§c+ " + (int) hp + " Máu tối đa §7| §e+ " + (int) atk + " Sức mạnh", "§6Kháng Lửa 100% §7(Không chắn tầm nhìn)"));
+        EquipmentSlot slot = mat == Material.LEATHER_HELMET ? EquipmentSlot.HEAD : (mat == Material.LEATHER_CHESTPLATE ? EquipmentSlot.CHEST : (mat == Material.LEATHER_LEGGINGS ? EquipmentSlot.LEGS : EquipmentSlot.FEET));
+        mt.addAttributeModifier(Attribute.GENERIC_MAX_HEALTH, new AttributeModifier(UUID.randomUUID(), "adm_hp", hp, AttributeModifier.Operation.ADD_NUMBER, slot));
+        mt.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, new AttributeModifier(UUID.randomUUID(), "adm_atk", atk, AttributeModifier.Operation.ADD_NUMBER, slot));
+        mt.addAttributeModifier(Attribute.GENERIC_ARMOR, new AttributeModifier(UUID.randomUUID(), "adm_arm", arm, AttributeModifier.Operation.ADD_NUMBER, slot));
+        mt.addEnchant(Enchantment.PROTECTION_ENVIRONMENTAL, prot, true);
+        if (thorns > 0) mt.addEnchant(Enchantment.THORNS, thorns, true);
+        mt.setUnbreakable(true);
+        mt.addItemFlags(ItemFlag.HIDE_UNBREAKABLE);
+        it.setItemMeta(mt);
+        return it;
+    }
+
+    ItemStack mkAdminBow() {
+        ItemStack bw = new ItemStack(Material.BOW);
+        ItemMeta mt = bw.getItemMeta();
+        mt.setDisplayName("§c§l[ADMIN] §e§lTHẦN CUNG THIÊN LÔI HỎA NGỤC");
+        mt.setLore(Arrays.asList(
+            "§fThần binh tối thượng của §c§lADMIN HACKER",
+            "§e✦ Phù phép: §cSức Mạnh 1000 §7| §6Lửa 100 §7| §bBật Lùi 50 §7| §aVô Hạn",
+            "§e✦ Tuyệt kỹ: §eGiáng 3 Tia Sét §7+ §cThiêu Đốt Lửa Địa Ngục",
+            "§f✦ Độ bền: §aKhông Thể Phá Hủy (Vĩnh Viễn)"
+        ));
+        mt.addEnchant(Enchantment.ARROW_DAMAGE, 1000, true);
+        mt.addEnchant(Enchantment.ARROW_FIRE, 100, true);
+        mt.addEnchant(Enchantment.ARROW_KNOCKBACK, 50, true);
+        mt.addEnchant(Enchantment.ARROW_INFINITE, 1, true);
+        mt.addEnchant(Enchantment.DURABILITY, 100, true);
+        mt.addEnchant(Enchantment.MENDING, 1, true);
+        mt.setUnbreakable(true);
+        bw.setItemMeta(mt);
+        return bw;
+    }
+
+    boolean isAdminBow(ItemStack it) {
+        return it != null && it.getType() == Material.BOW && it.hasItemMeta() && it.getItemMeta().hasDisplayName()
+            && ChatColor.stripColor(it.getItemMeta().getDisplayName()).contains("THẦN CUNG THIÊN LÔI");
+    }
+
+    void syncAdminArrow(Player p, ItemStack held) {
+        if (isAdminBow(held)) {
+            if (!p.getInventory().contains(Material.ARROW)) {
+                ItemStack dm = new ItemStack(Material.ARROW, 1);
+                ItemMeta dmt = dm.getItemMeta();
+                dmt.setDisplayName("§8[ADMIN] Mũi Tên Vô Tận");
+                dm.setItemMeta(dmt);
+                if (p.getInventory().getItem(9) == null) p.getInventory().setItem(9, dm);
+                else p.getInventory().addItem(dm);
+                p.updateInventory();
+            }
+        } else {
+            ItemStack[] inv = p.getInventory().getContents();
+            for (int i = 0; i != inv.length; i++) {
+                ItemStack x = inv[i];
+                if (x != null && x.getType() == Material.ARROW && x.hasItemMeta() && x.getItemMeta().hasDisplayName() && x.getItemMeta().getDisplayName().contains("Mũi Tên Vô Tận")) {
+                    p.getInventory().setItem(i, null);
+                }
+            }
+            p.updateInventory();
+        }
+    }
+
+    @EventHandler public void onAdminSwapSlot(PlayerItemHeldEvent e) {
+        Player p = e.getPlayer();
+        syncAdminArrow(p, p.getInventory().getItem(e.getNewSlot()));
+    }
+
+    @EventHandler public void onAdminDropArrow(PlayerDropItemEvent e) {
+        ItemStack x = e.getItemDrop().getItemStack();
+        if (x.getType() == Material.ARROW && x.hasItemMeta() && x.getItemMeta().hasDisplayName() && x.getItemMeta().getDisplayName().contains("Mũi Tên Vô Tận")) {
+            e.getItemDrop().remove();
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST) public void onAdminBowHit(org.bukkit.event.entity.ProjectileHitEvent e) {
+        if (!(e.getEntity() instanceof Arrow)) return;
+        Arrow ar = (Arrow) e.getEntity();
+        if (!(ar.getShooter() instanceof Player)) return;
+        Player p = (Player) ar.getShooter();
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        if (hand != null && hand.hasItemMeta() && hand.getItemMeta().hasDisplayName()
+            && ChatColor.stripColor(hand.getItemMeta().getDisplayName()).contains("THẦN CUNG THIÊN LÔI")) {
+            Location loc = ar.getLocation();
+            World w = loc.getWorld();
+            for (int i = 0; i < 3; i++) w.strikeLightning(loc);
+            w.spawnParticle(Particle.FLAME, loc, 60, 2.0, 1.0, 2.0, 0.1);
+            for (Entity ent : w.getNearbyEntities(loc, 4.0, 4.0, 4.0)) {
+                if (ent instanceof LivingEntity && !ent.equals(p)) {
+                    ent.setFireTicks(400);
+                    ((LivingEntity) ent).damage(99999.0, p);
+                }
+            }
+            ar.remove();
+        }
+    }
+
+    ItemStack mkAdminSword(boolean weak) {
+        ItemStack sw = new ItemStack(Material.WOODEN_SWORD);
+        ItemMeta mt = sw.getItemMeta();
+        if (!weak) {
+            mt.setDisplayName("§6§l[ADMIN] §c§lKIẾM GỖ MẠNH NHẤT LỊCH SỬ");
+            mt.setLore(Arrays.asList(
+                "§fTuyệt tác tối thượng của §c§lADMIN HACKER",
+                "§e✦ Phù phép: §cSắc Bén 1000 §7| §cHại Thây Ma 1000 §7| §cHại Chân Đốt 1000",
+                "§e✦ Uy lực: §6Lửa 100 §7| §bBật Lùi 50 §7| §aNhặt 100 §7| §dQuét Cạnh 100",
+                "§e✦ Thuộc tính: §c+1000 Sức Mạnh §7| §bChém Liên Thanh Không Độ Trễ",
+                "§e✦ Tuyệt kỹ: §eGiáng Sét Thiên Lôi mỗi đòn đánh",
+                "§f✦ Độ bền: §aKhông Thể Phá Hủy (Vĩnh Viễn)"
+            ));
+            mt.addEnchant(Enchantment.DAMAGE_ALL, 1000, true);
+            mt.addEnchant(Enchantment.DAMAGE_UNDEAD, 1000, true);
+            mt.addEnchant(Enchantment.DAMAGE_ARTHROPODS, 1000, true);
+            mt.addEnchant(Enchantment.FIRE_ASPECT, 100, true);
+            mt.addEnchant(Enchantment.KNOCKBACK, 50, true);
+            mt.addEnchant(Enchantment.LOOT_BONUS_MOBS, 100, true);
+            mt.addEnchant(Enchantment.SWEEPING_EDGE, 100, true);
+            mt.addEnchant(Enchantment.DURABILITY, 100, true);
+            mt.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, new AttributeModifier(UUID.randomUUID(), "god_atk", 1000.0, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlot.HAND));
+            mt.addAttributeModifier(Attribute.GENERIC_ATTACK_SPEED, new AttributeModifier(UUID.randomUUID(), "god_spd", 4.0, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlot.HAND));
+        } else {
+            mt.setDisplayName("§b§l[ADMIN] KIẾM GỖ GIAO LƯU HUYỀN THOẠI");
+            mt.setLore(Arrays.asList(
+                "§fVũ khí giao lưu của §c§lADMIN HACKER",
+                "§e✦ Phù phép: §aSắc Bén VI §7| §6Lửa II §7| §bBật Lùi I §7| §dQuét Cạnh III",
+                "§e✦ Tuyệt kỹ: §bTia Sét Biểu Diễn §7(Không gây sát thương sét)",
+                "§f✦ Độ bền: §aKhông Thể Phá Hủy §7(Cân bằng PvP vui với người chơi)"
+            ));
+            mt.addEnchant(Enchantment.DAMAGE_ALL, 6, true);
+            mt.addEnchant(Enchantment.FIRE_ASPECT, 2, true);
+            mt.addEnchant(Enchantment.KNOCKBACK, 1, true);
+            mt.addEnchant(Enchantment.SWEEPING_EDGE, 3, true);
+            mt.addEnchant(Enchantment.DURABILITY, 10, true);
+        }
+        mt.addEnchant(Enchantment.MENDING, 1, true);
+        mt.setUnbreakable(true);
+        sw.setItemMeta(mt);
+        return sw;
+    }
+
+    void giveFullAdminArmor(Player t) {
+        Color whiteMask = Color.fromRGB(255, 255, 255);
+        Color blackSuit = Color.fromRGB(12, 12, 15);
+        t.getInventory().addItem(
+            mkAdminPiece(Material.LEATHER_HELMET, "§f§l[ADMIN] MŨ MẶT NẠ HACKER", whiteMask, 50.0, 15.0, 5.0, 10, 100),
+            mkAdminPiece(Material.LEATHER_CHESTPLATE, "§8§l[ADMIN] ÁO VEST HACKER", blackSuit, 50.0, 20.0, 8.0, 10, 100),
+            mkAdminPiece(Material.LEATHER_LEGGINGS, "§8§l[ADMIN] QUẦN VEST HACKER", blackSuit, 50.0, 10.0, 6.0, 10, 100),
+            mkAdminPiece(Material.LEATHER_BOOTS, "§8§l[ADMIN] GIÀY VEST HACKER", blackSuit, 50.0, 5.0, 4.0, 10, 100)
+        );
+    }
+
+    void giveWeakAdminArmor(Player t) {
+        Color whiteMask = Color.fromRGB(230, 230, 230);
+        Color blackSuit = Color.fromRGB(35, 35, 42);
+        t.getInventory().addItem(
+            mkAdminPiece(Material.LEATHER_HELMET, "§f§l[ADMIN] MŨ HACKER (GIAO LƯU)", whiteMask, 10.0, 2.0, 3.0, 4, 2),
+            mkAdminPiece(Material.LEATHER_CHESTPLATE, "§7§l[ADMIN] ÁO HACKER (GIAO LƯU)", blackSuit, 10.0, 3.0, 6.0, 4, 2),
+            mkAdminPiece(Material.LEATHER_LEGGINGS, "§7§l[ADMIN] QUẦN HACKER (GIAO LƯU)", blackSuit, 10.0, 2.0, 5.0, 4, 2),
+            mkAdminPiece(Material.LEATHER_BOOTS, "§7§l[ADMIN] GIÀY HACKER (GIAO LƯU)", blackSuit, 10.0, 1.0, 3.0, 4, 2)
+        );
+    }
+
+    boolean isAdminGear(ItemStack it) {
+        return it != null && it.hasItemMeta() && it.getItemMeta().hasDisplayName()
+            && ChatColor.stripColor(it.getItemMeta().getDisplayName()).contains("[ADMIN]");
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST) public void onAdminNoHunger(FoodLevelChangeEvent e) {
+        if (!(e.getEntity() instanceof Player)) return;
+        Player p = (Player) e.getEntity();
+        for (ItemStack ar : p.getInventory().getArmorContents()) {
+            if (isAdminGear(ar)) {
+                e.setCancelled(true);
+                p.setFoodLevel(20);
+                p.setSaturation(20.0f);
+                return;
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST) public void onAdminCombust(EntityCombustEvent e) {
+        if (!(e.getEntity() instanceof Player)) return;
+        Player p = (Player) e.getEntity();
+        for (ItemStack ar : p.getInventory().getArmorContents()) {
+            if (isAdminGear(ar)) {
+                e.setCancelled(true);
+                p.setFireTicks(-20);
+                return;
+            }
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST) public void onAdminFireImmune(EntityDamageEvent e) {
+        if (!(e.getEntity() instanceof Player)) return;
+        EntityDamageEvent.DamageCause c = e.getCause();
+        if (c == EntityDamageEvent.DamageCause.FIRE || c == EntityDamageEvent.DamageCause.FIRE_TICK || c == EntityDamageEvent.DamageCause.LAVA || c == EntityDamageEvent.DamageCause.HOT_FLOOR || c == EntityDamageEvent.DamageCause.LIGHTNING) {
+            Player p = (Player) e.getEntity();
+            for (ItemStack ar : p.getInventory().getArmorContents()) {
+                if (isAdminGear(ar)) {
+                    e.setCancelled(true);
+                    p.setFireTicks(-20);
                     return;
                 }
-                double hp = Math.max(0, bossEntity.getHealth());
-                bossBar.setProgress(Math.min(1.0, hp / MAX_HP)); bossBar.setTitle("§6§lBOSS BÍ NGÔ §c(" + (int)hp + "/5000 ❤)");
-                bossWorld.spawnParticle(Particle.FLAME, bossEntity.getLocation().add(0, 3.5, 0), 30, 1.5, 2.5, 1.5, 0.04);
-                bossWorld.spawnParticle(Particle.LAVA, bossEntity.getLocation().add(0, 2.5, 0), 8, 1.2, 2.0, 1.2, 0.05);
-                Player target = null; double minDist = 1225.0;
-                for (Player p : inArena) if (p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE) {
-                    double d = p.getLocation().distanceSquared(bossEntity.getLocation()); if (d < minDist) { minDist = d; target = p; }
-                }
-                if (target != null) {
-                    Vector dir = target.getLocation().toVector().subtract(bossEntity.getLocation().toVector()).setY(0).normalize();
-                    double yVel = bossEntity.getVelocity().getY();
-                    if (bossEntity.isOnGround() && (bossEntity.getLocation().add(dir.clone().multiply(1.5)).getBlock().getType().isSolid() || target.getLocation().getY() > bossEntity.getLocation().getY() + 1.0)) yVel = 0.52;
-                    bossEntity.setVelocity(minDist > 12.0 ? dir.multiply(0.32).setY(yVel) : new Vector(0, yVel, 0));
-                    Location look = bossEntity.getLocation(); look.setDirection(target.getLocation().toVector().subtract(bossEntity.getLocation().toVector())); bossEntity.setRotation(look.getYaw(), look.getPitch());
-                    if (minDist <= 20.0 && t % 2 == 0) { bossEntity.swingMainHand(); target.damage(1.0, bossEntity); target.setFireTicks(40); bossWorld.playSound(bossEntity.getLocation(), Sound.ENTITY_ZOMBIE_ATTACK_IRON_DOOR, 1.0f, 0.5f); }
-                }
-                if (t % 16 == 0) {
-                    bossWorld.spawnParticle(Particle.EXPLOSION_LARGE, bossEntity.getLocation().add(0, 1, 0), 5);
-                    bossWorld.spawnParticle(Particle.FLAME, bossEntity.getLocation().add(0, 0.5, 0), 50, 4.0, 0.5, 4.0, 0.1);
-                    bossWorld.playSound(bossEntity.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 1.0f, 0.7f);
-                    for (Player p : inArena) if (p.getLocation().distanceSquared(bossEntity.getLocation()) <= 49.0) {
-                        p.setVelocity(p.getLocation().toVector().subtract(bossEntity.getLocation().toVector()).normalize().multiply(0.9).setY(0.45)); p.setFireTicks(60);
-                    }
-                }
-                if (hp <= nextMilestone && nextMilestone >= 1000) {
-                    nextMilestone -= 1000;
-                    for (Player p : inArena) p.sendMessage("§6§l[BOSS BÍ NGÔ] §cTriệu hồi §e5 Đàn Em Bí Ngô§c!");
-                    for (int i = 0; i < 5; i++) {
-                        double ang = (2 * Math.PI * i) / 5;
-                        Zombie m = (Zombie) bossWorld.spawnEntity(bossEntity.getLocation().add(Math.cos(ang)*3, 0, Math.sin(ang)*3), EntityType.ZOMBIE);
-                        m.setAdult(); m.setCustomName("§eĐàn Em Bí Ngô"); m.setCustomNameVisible(true);
-                        m.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(40.0); m.setHealth(40.0);
-                        m.getEquipment().setHelmet(new ItemStack(Material.CARVED_PUMPKIN)); m.getEquipment().setChestplate(new ItemStack(Material.IRON_CHESTPLATE)); m.getEquipment().setItemInMainHand(new ItemStack(Material.STONE_SWORD));
-                    }
-                }
-                t++;
             }
-        }.runTaskTimer(this, 10L, 10L);
-    }
-    private void startCutscene(List<Player> viewers) {
-        battleLocked = true; participants.clear(); animLock.clear();
-        for (Player v : viewers) { participants.add(v.getUniqueId()); animLock.put(v.getUniqueId(), v.getLocation().clone()); v.sendTitle("§c§l⚠ CẢNH BÁO ⚠", "§6Đàn quạ địa ngục đang triệu hồi Boss!", 5, 40, 10); }
-        Bukkit.broadcastMessage("§6§l[BOSS BÍ NGÔ] §cTrận chiến BẮT ĐẦU! Tổng số người tham gia: §e" + participants.size() + " người§c. Đã khóa cửa đấu trường!");
-        isAnimating = true; Location spot = new Location(bossWorld, 5000.5, 221.0, 5008.5); List<Bat> crows = new ArrayList<>();
-        for (int i = 0; i < 6; i++) {
-            double ang = (2 * Math.PI * i) / 6; Bat b = (Bat) bossWorld.spawnEntity(spot.clone().add(Math.cos(ang)*10, 10, Math.sin(ang)*10), EntityType.BAT);
-            b.setAwake(true); b.setSilent(true); b.setInvulnerable(true); b.setCustomName("§8§lQuạ Địa Ngục"); b.setCustomNameVisible(true); crows.add(b);
-        }
-        new BukkitRunnable() {
-            int step = 0;
-            public void run() {
-                Location focus = spot.clone().add(0, 2.0, 0);
-                if (step <= 35) {
-                    double pr = step / 35.0, rad = 10.0 * (1.0 - pr), h = 10.0 * (1.0 - pr); focus = spot.clone().add(0, h + 1.0, 0);
-                    for (int i = 0; i < crows.size(); i++) {
-                        Bat b = crows.get(i); if (b == null || b.isDead()) continue;
-                        double ang = (2 * Math.PI * i) / 6 + (step * 0.25); Location cl = spot.clone().add(Math.cos(ang)*rad, h, Math.sin(ang)*rad); b.teleport(cl);
-                        bossWorld.spawnParticle(Particle.SQUID_INK, cl, 6, 0.2, 0.2, 0.2, 0.01); bossWorld.spawnParticle(Particle.FLAME, cl, 8, 0.25, 0.25, 0.25, 0.02);
-                    }
-                    if (step % 6 == 0) bossWorld.playSound(focus, Sound.ENTITY_ENDER_DRAGON_FLAP, 1.0f, 0.7f);
-                } else if (step == 36) {
-                    bossWorld.spawnParticle(Particle.EXPLOSION_HUGE, spot.clone().add(0, 1.5, 0), 2); bossWorld.spawnParticle(Particle.FLAME, spot.clone().add(0, 1.5, 0), 80, 2.5, 3.0, 2.5, 0.12);
-                    bossWorld.playSound(spot, Sound.ENTITY_GENERIC_EXPLODE, 1.5f, 0.6f); bossWorld.playSound(spot, Sound.ENTITY_WITHER_SPAWN, 1.2f, 0.8f); spawnBossEntity();
-                } else if (step <= 55) {
-                    double out = (step - 36) / 19.0;
-                    for (int i = 0; i < crows.size(); i++) {
-                        Bat b = crows.get(i); if (b == null || b.isDead()) continue;
-                        double ang = (2 * Math.PI * i) / 6 + (step * 0.15); Location cl = spot.clone().add(Math.cos(ang)*out*16, out*12, Math.sin(ang)*out*16); b.teleport(cl);
-                        bossWorld.spawnParticle(Particle.FLAME, cl, 6, 0.2, 0.2, 0.2, 0.02);
-                    }
-                } else {
-                    for (Bat b : crows) if (b != null && !b.isDead()) b.remove();
-                    isAnimating = false; for (UUID id : animLock.keySet()) { Player p = Bukkit.getPlayer(id); if (p != null) p.sendTitle("§6§lBOSS BÍ NGÔ", "§eĐã xuất hiện! Chiến đấu ngay!", 5, 30, 10); }
-                    animLock.clear(); cancel(); return;
-                }
-                for (Map.Entry<UUID, Location> en : animLock.entrySet()) {
-                    Player p = Bukkit.getPlayer(en.getKey()); if (p != null && p.isOnline() && p.getWorld().equals(bossWorld)) {
-                        Location lk = en.getValue().clone(); lk.setDirection(focus.toVector().subtract(lk.clone().add(0, 1.6, 0).toVector())); p.teleport(lk);
-                    }
-                }
-                step++;
-            }
-        }.runTaskTimer(this, 0L, 2L);
-    }
-
-    private void setupArena() {
-        bossWorld = Bukkit.getWorlds().get(0); 
-                if (bossWorld == null) return;
-        int y = 220;
-        for (int dx = -22; dx <= 22; dx++) for (int dz = -22; dz <= 22; dz++) {
-            int x = 5000 + dx, z = 5000 + dz; double d = Math.sqrt(dx*dx + dz*dz);
-            if (d <= 20) { bossWorld.getBlockAt(x, y, z).setType((dx+dz)%2==0 ? Material.SMOOTH_STONE : Material.COBBLESTONE); for (int h = 1; h <= 6; h++) bossWorld.getBlockAt(x, y+h, z).setType(Material.AIR); }
-            else if (d <= 21.5) { bossWorld.getBlockAt(x, y+1, z).setType(Material.NETHER_BRICK_FENCE); bossWorld.getBlockAt(x, y+2, z).setType(Math.abs(dx)%4==0 ? Material.JACK_O_LANTERN : Material.AIR); }
         }
     }
 
-    private void spawnBossEntity() {
-        
-                if (bossWorld == null) return; if (bossEntity != null && !bossEntity.isDead()) bossEntity.remove();
-        Location center = new Location(bossWorld, 5000.5, 220.0, 5000.5);
-        for (Zombie z : bossWorld.getEntitiesByClass(Zombie.class)) if (z.getLocation().distanceSquared(center) <= 1600) z.remove();
-        dmgMap.clear(); nextMilestone = 4000;
-        bossEntity = (Giant) bossWorld.spawnEntity(new Location(bossWorld, 5000.5, 221.0, 5008.5), EntityType.GIANT);
-        bossEntity.setCustomName("§6§lBOSS BÍ NGÔ"); bossEntity.setCustomNameVisible(true); bossEntity.setRemoveWhenFarAway(false);
-        bossEntity.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(MAX_HP); bossEntity.getAttribute(Attribute.GENERIC_ARMOR).setBaseValue(0.0); bossEntity.setHealth(MAX_HP);
-        bossEntity.getEquipment().setHelmet(new ItemStack(Material.JACK_O_LANTERN)); bossEntity.getEquipment().setChestplate(new ItemStack(Material.LEATHER_CHESTPLATE));
-        bossEntity.getEquipment().setLeggings(new ItemStack(Material.GOLDEN_LEGGINGS)); bossEntity.getEquipment().setBoots(new ItemStack(Material.LEATHER_BOOTS));
-        bossEntity.getEquipment().setItemInMainHand(new ItemStack(Material.GOLDEN_AXE));
-    }
-    private String getRankTag(Player p) {
-        try {
-            Plugin c = Bukkit.getPluginManager().getPlugin("ChillCore");
-            if (c != null) {
-                for (Field f : c.getClass().getDeclaredFields()) {
-                    f.setAccessible(true); Object v = f.get(c);
-                    if (v instanceof Map) {
-                        Object val = ((Map<?,?>)v).get(p.getUniqueId());
-                        if (val != null) {
-                            String str = val.toString().trim();
-                            if (str.length() <= 24 && (str.startsWith("[") || str.startsWith("§")) && !str.contains("Bảo Mật")) {
-                                return str.endsWith(" ") ? str : str + " ";
-                            }
-                        }
-                    }
-                }
+    @EventHandler(priority = EventPriority.HIGHEST) public void onDmgBoss(EntityDamageByEntityEvent e) {
+        Player p = (e.getDamager() instanceof Player) ? (Player) e.getDamager() : ((e.getDamager() instanceof Arrow && ((Arrow) e.getDamager()).getShooter() instanceof Player) ? (Player) ((Arrow) e.getDamager()).getShooter() : null);
+        if (p != null) {
+            ItemStack h = p.getInventory().getItemInMainHand();
+            if (h != null && h.hasItemMeta() && h.getItemMeta().hasDisplayName()) {
+                String n = ChatColor.stripColor(h.getItemMeta().getDisplayName()).toUpperCase();
+                if (n.contains("KIẾM GỖ MẠNH NHẤT LỊCH SỬ")) { e.getEntity().getWorld().strikeLightningEffect(e.getEntity().getLocation()); e.setDamage(99999.0); }
+                else if (n.contains("KIẾM GỖ GIAO LƯU")) { e.getEntity().getWorld().strikeLightningEffect(e.getEntity().getLocation()); }
+                else if (n.contains("LƯỠI HÁI") || n.contains("REAPER SCYTHE")) { e.setDamage(20.0); p.setHealth(Math.min(p.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue(), p.getHealth() + 2.5)); }
+                else if ((n.contains("KIẾM BÍ NGÔ") || n.contains("PUMPKIN SWORD")) && Math.random() < 0.01) e.setDamage(e.getDamage() * 1.8);
+                else if ((n.contains("RÌU BĂNG") || n.contains("FROST")) && Math.random() < 0.02 && e.getEntity() instanceof LivingEntity) ((LivingEntity) e.getEntity()).addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 40, 2));
             }
-        } catch (Exception ignored) {}
-        return p.isOp() ? "§c§l[ADMIN] " : "§a[Người Mới] ";
+            if (mainBoss != null && e.getEntity().getUniqueId().equals(mainBoss.getUniqueId())) dmgMap.put(p.getUniqueId(), dmgMap.getOrDefault(p.getUniqueId(), 0.0) + e.getFinalDamage());
+        }
     }
 
-    private void applyHeadTag(Player p) {
-        String tag = getRankTag(p);
-        org.bukkit.scoreboard.Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
-        String tName = "chill_" + p.getName();
-        if (tName.length() > 16) tName = tName.substring(0, 16);
-        org.bukkit.scoreboard.Team team = sb.getTeam(tName);
-        if (team == null) team = sb.registerNewTeam(tName);
-        team.setPrefix(tag);
-        if (!team.hasEntry(p.getName())) team.addEntry(p.getName());
-        p.setPlayerListName(tag + "§f" + p.getName());
+    @EventHandler public void onBossKill(EntityDeathEvent e) {
+        if (mainBoss == null || !e.getEntity().getUniqueId().equals(mainBoss.getUniqueId())) return;
+        e.getDrops().clear(); e.setDroppedExp(1000);
+        List<Map.Entry<UUID, Double>> top = new ArrayList<>(dmgMap.entrySet());
+        top.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
+        Bukkit.broadcastMessage("§d§l====== [ TOP SÁT THƯƠNG BOSS BÍ ẨN ] ======");
+        for (int i = 0; i < Math.min(10, top.size()); i++) {
+            UUID id = top.get(i).getKey(); int keys = 10 - i; Player pl = Bukkit.getPlayer(id);
+            String name = pl != null ? pl.getName() : Bukkit.getOfflinePlayer(id).getName();
+            Bukkit.broadcastMessage("§e#" + (i + 1) + " §f" + name + " §7- §c" + top.get(i).getValue().intValue() + " dame §a(+" + keys + " Chìa Khóa Bí Ẩn)");
+            if (pl != null && pl.isOnline()) for (ItemStack left : pl.getInventory().addItem(mkMysteryKey(keys, vi(pl))).values()) pl.getWorld().dropItemNaturally(pl.getLocation(), left);
+        }
+        Bukkit.broadcastMessage("§d§l=========================================="); dmgMap.clear();
+    }
+    @EventHandler(priority = EventPriority.HIGHEST) public void onBrk(BlockBreakEvent e) { if (isSpawnChest(e.getBlock()) && !ed.contains(e.getPlayer().getName().toLowerCase())) { e.setCancelled(true); return; } String w = e.getBlock().getWorld().getName(); if ((w.equals("world_boss") || e.getBlock().getLocation().distance(e.getBlock().getWorld().getSpawnLocation()) < 300) && !ed.contains(e.getPlayer().getName().toLowerCase())) e.setCancelled(true); }
+    @EventHandler(priority = EventPriority.HIGHEST) public void onPlc(BlockPlaceEvent e) {
+        if (!kType(e.getItemInHand()).isEmpty()) { e.setCancelled(true); return; }
+        String w = e.getBlock().getWorld().getName();
+        if (w.equals("world_boss") && e.getPlayer().getGameMode() != GameMode.CREATIVE) { e.setCancelled(true); return; }
+        if (e.getBlock().getLocation().distance(e.getBlock().getWorld().getSpawnLocation()) < 300 && !ed.contains(e.getPlayer().getName().toLowerCase())) e.setCancelled(true);
+    }
+    @EventHandler(priority = EventPriority.HIGHEST) public void onBossArenaPvP(EntityDamageByEntityEvent e) {
+        if (e.getEntity() instanceof Player && e.getEntity().getWorld().getName().equals("world_boss")) {
+            Player att = (e.getDamager() instanceof Player) ? (Player) e.getDamager() : ((e.getDamager() instanceof Arrow && ((Arrow) e.getDamager()).getShooter() instanceof Player) ? (Player) ((Arrow) e.getDamager()).getShooter() : null);
+            if (att != null) e.setCancelled(true);
+        }
+    }
+    @EventHandler(priority = EventPriority.HIGHEST) public void onCrK(PrepareItemCraftEvent e) { for (ItemStack i : e.getInventory().getMatrix()) if (!kType(i).isEmpty()) { e.getInventory().setResult(null); return; } }
+    @EventHandler(priority = EventPriority.HIGHEST) public void onThK(ProjectileLaunchEvent e) { if (e.getEntity() instanceof Snowball && e.getEntity().getShooter() instanceof Player && !kType(((Player) e.getEntity().getShooter()).getInventory().getItemInMainHand()).isEmpty()) e.setCancelled(true); }
+        void usePumpkinSkill(Player p) {
+        long now = System.currentTimeMillis(), rem = (pCd.getOrDefault(p.getUniqueId(), 0L) + 30000L - now) / 1000L;
+        if (rem > 0) { p.sendMessage(vi(p) ? "§c§l[BÍ NGÔ] §fChờ §e" + rem + "s§f!" : "§c§l[PUMPKIN] §fWait §e" + rem + "s§f!"); return; }
+        pCd.put(p.getUniqueId(), now);
+        p.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, 300, 1));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.INCREASE_DAMAGE, 300, 1));
+        p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 300, 1));
+        p.sendMessage(vi(p) ? "§6§l[BÍ NGÔ] §aKích hoạt Nhảy II, Sức Mạnh II, Tốc Độ II (15s)!" : "§6§l[PUMPKIN] §aSkill active 15s!");
+    }
+    @EventHandler public void onSwapPumpkin(PlayerSwapHandItemsEvent e) {
+        Player p = e.getPlayer(); ItemStack hm = p.getInventory().getHelmet(), mn = p.getInventory().getItemInMainHand();
+        if ((hm != null && hm.getType().name().contains("PUMPKIN")) || (mn != null && mn.getType().name().contains("PUMPKIN"))) { e.setCancelled(true); usePumpkinSkill(p); }
+    }
+        ItemStack guiBtn(Material m, String name, String lore) {
+        ItemStack it = new ItemStack(m); ItemMeta mt = it.getItemMeta();
+        mt.setDisplayName(name); mt.setLore(Arrays.asList(lore)); it.setItemMeta(mt); return it;
     }
 
-    private boolean isVi(Player p) {
-        try {
-            Plugin c = Bukkit.getPluginManager().getPlugin("ChillCore");
-            if (c != null) for (Field f : c.getClass().getDeclaredFields()) {
-                f.setAccessible(true); Object v = f.get(c); if (v instanceof Map) { Object l = ((Map<?,?>)v).get(p.getUniqueId()); if (l != null) return !l.toString().toLowerCase().contains("en"); }
+    void openQuickMenu(Player p) {
+        boolean v = vi(p);
+        Inventory inv = Bukkit.createInventory(null, 27, v ? "§6§l* CHỌN SỐ LƯỢNG QUAY NHANH *" : "§6§l* SELECT QUICK SPIN AMOUNT *");
+        for (int i = 0; i < 27; i++) inv.setItem(i, new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
+        inv.setItem(10, guiBtn(Material.EMERALD, v ? "§a§lQUAY NHANH x1 KEY" : "§a§lQUICK SPIN x1 KEY", v ? "§7Trừ 1 Key và nhận ngay quà" : "§7Use 1 Key for instant reward"));
+        inv.setItem(12, guiBtn(Material.EMERALD_BLOCK, v ? "§a§lQUAY NHANH x5 KEYS" : "§a§lQUICK SPIN x5 KEYS", v ? "§7Trừ 5 Keys và nhận ngay 5 quà" : "§7Use 5 Keys for 5 rewards"));
+        inv.setItem(14, guiBtn(Material.DIAMOND_BLOCK, v ? "§b§lQUAY NHANH x10 KEYS" : "§b§lQUICK SPIN x10 KEYS", v ? "§7Trừ 10 Keys và nhận ngay 10 quà" : "§7Use 10 Keys for 10 rewards"));
+        inv.setItem(16, guiBtn(Material.NETHER_STAR, v ? "§d§lQUAY NHANH TẤT CẢ KEYS" : "§d§lQUICK SPIN ALL KEYS", v ? "§7Quay toàn bộ Key cùng loại trong túi" : "§7Spin all matching Keys in inventory"));
+        p.openInventory(inv);
+    }
+
+    int takeKeys(Player p, String type, int want) {
+        int took = 0;
+        for (int i = 0; i < p.getInventory().getSize() && took < want; i++) {
+            ItemStack it = p.getInventory().getItem(i);
+            if (kType(it).equals(type)) {
+                int tk = Math.min(it.getAmount(), want - took);
+                it.setAmount(it.getAmount() - tk);
+                took += tk;
             }
-        } catch (Exception ignored) {}
-        return !p.getLocale().toLowerCase().startsWith("en");
+        }
+        return took;
     }
 
-    private ItemStack makeItem(Material mat, String name, List<String> lore, boolean glow) {
-        ItemStack it = new ItemStack(mat); ItemMeta m = it.getItemMeta(); m.setDisplayName(name); m.setLore(lore);
-        if (glow) m.addEnchant(Enchantment.MENDING, 1, true);
-        it.setItemMeta(m); return it;
+    void runBulkSpin(Player p, String kt, int want) {
+        boolean v = vi(p);
+        int used = takeKeys(p, kt, want);
+        if (used <= 0) { p.sendMessage(v ? "§cKhông đủ Key trong túi!" : "§cNot enough Keys!"); return; }
+        int wp = 0, b1 = 0, b2 = 0, dia = 0, gap = 0, xp = 0, trash = 0;
+        for (int i = 0; i < used; i++) {
+            ItemStack rw = rollCrateItem(kt, v);
+            String dn = (rw.hasItemMeta() && rw.getItemMeta().hasDisplayName()) ? ChatColor.stripColor(rw.getItemMeta().getDisplayName()) : "";
+            if (dn.contains("KIẾM") || dn.contains("RÌU") || dn.contains("CUNG") || dn.contains("LƯỠI HÁI") || dn.contains("SWORD") || dn.contains("AXE") || dn.contains("BOW") || dn.contains("SCYTHE")) wp++;
+            else if (dn.contains("I") && !dn.contains("II")) b1++;
+            else if (dn.contains("II")) b2++;
+            else if (rw.getType() == Material.DIAMOND) dia += rw.getAmount();
+            else if (rw.getType() == Material.GOLDEN_APPLE) gap += rw.getAmount();
+            else if (rw.getType() == Material.EXPERIENCE_BOTTLE) xp += rw.getAmount();
+            else trash += rw.getAmount();
+            for (ItemStack left : p.getInventory().addItem(rw).values()) p.getWorld().dropItemNaturally(p.getLocation(), left);
+        }
+        p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
+        p.sendMessage(v ? "§6§l[QUAY NHANH x" + used + "] §aTrúng: §c" + wp + " Vũ Khí§7, §6" + b1 + " Sách I§7, §e" + b2 + " Sách II§7, §b" + dia + " KC§7, §6" + gap + " Táo Vàng§7, §a" + xp + " XP§7, §7" + trash + " Đồ Xui"
+                        : "§6§l[QUICK SPIN x" + used + "] §aWon: §c" + wp + " Weapons§7, §6" + b1 + " Book I§7, §e" + b2 + " Book II§7, §b" + dia + " Dia§7, §6" + gap + " GApple§7, §a" + xp + " XP§7, §7" + trash + " Trash");
     }
 
-    private ItemStack getKeyItem(boolean vi) {
-        return makeItem(Material.JACK_O_LANTERN, vi ? "§6§lĐầu Bí Ngô Quay Thưởng" : "§6§lLucky Pumpkin Head",
-            Arrays.asList(vi ? "§7Chuột phải vào tượng Bí Ngô để quay thưởng" : "§7Right-click Pumpkin Statue to spin", vi ? "§cKhông thể đặt xuống đất" : "§cCannot be placed"), true);
+    @EventHandler public void onMenuClick(InventoryClickEvent e) {
+        String t = e.getView().getTitle();
+        if (!t.contains("CHỌN SỐ LƯỢNG QUAY NHANH") && !t.contains("SELECT QUICK SPIN AMOUNT")) return;
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player)) return;
+        Player p = (Player) e.getWhoClicked();
+        String kt = kType(p.getInventory().getItemInMainHand());
+        if (kt.isEmpty() || kt.equals("mystery")) { p.closeInventory(); return; }
+        int sl = e.getRawSlot();
+        if (sl == 10) { p.closeInventory(); runBulkSpin(p, kt, 1); }
+        else if (sl == 12) { p.closeInventory(); runBulkSpin(p, kt, 5); }
+        else if (sl == 14) { p.closeInventory(); runBulkSpin(p, kt, 10); }
+        else if (sl == 16) { p.closeInventory(); runBulkSpin(p, kt, 64); }
     }
-
-    private void spinCrate(Player p) {
-        boolean vi = isVi(p); int r = new Random().nextInt(100);
-        if (r < 1) {
-            p.getInventory().addItem(makeItem(Material.CARVED_PUMPKIN, vi ? "§d§lĐầu Bí Ngô Kĩ Năng §7[1%]" : "§d§lSkill Pumpkin Head §7[1%]",
-                Arrays.asList(vi ? "§aChuột phải: Nhảy 3 block + Chạy nhanh II + 5 Tim (20s)" : "§aRight-click: Jump 3 blocks + Speed II + 5 Hearts (20s)",
-                              vi ? "§eHồi chiêu: 30s | Dùng vô hạn" : "§eCooldown: 30s | Unlimited uses", vi ? "§cKhông thể đặt xuống đất" : "§cCannot be placed"), true));
-            p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 1%] §dNỔ HŨ! Trúng §dĐầu Bí Ngô Kĩ Năng§d!" : "§6§l[SPIN - 1%] §dJACKPOT! Won §dSkill Pumpkin Head§d!");
-        } else if (r < 3) {
-            ItemStack sw = makeItem(Material.IRON_SWORD, vi ? "§b§lKiếm Săn Bí Ngô §7[2%]" : "§b§lPumpkin Hunter Sword §7[2%]", Collections.singletonList(vi ? "§eThần kiếm săn Boss Bí Ngô" : "§ePumpkin Hunter Sword"), true);
-            sw.addUnsafeEnchantment(Enchantment.DAMAGE_ALL, 5); sw.addUnsafeEnchantment(Enchantment.DURABILITY, 3);
-            sw.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2); sw.addUnsafeEnchantment(Enchantment.KNOCKBACK, 2); sw.addUnsafeEnchantment(Enchantment.LOOT_BONUS_MOBS, 3);
-            p.getInventory().addItem(sw);
-            p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 2%] §bCỰC HIẾM! Trúng §bKiếm Săn Bí Ngô§b!" : "§6§l[SPIN - 2%] §bRARE! Won §bPumpkin Hunter Sword§b!");
-        } else if (r < 15) {
-            p.getInventory().addItem(makeItem(Material.PAPER, vi ? "§a§lGiấy Tiền 1000$ §7[12%]" : "§a§l1000$ Banknote §7[12%]", Collections.singletonList(vi ? "§7Chuột phải nhận 1000$" : "§7Right-click for 1000$"), true));
-            p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 12%] §aTrúng §aGiấy Tiền 1000$§a!" : "§6§l[SPIN - 12%] §aWon §a1000$ Banknote§a!");
-        } else if (r < 30) {
-            p.getInventory().addItem(makeItem(Material.PAPER, vi ? "§e§lGiấy Tiền 600$ §7[15%]" : "§e§l600$ Banknote §7[15%]", Collections.singletonList(vi ? "§7Chuột phải nhận 600$" : "§7Right-click for 600$"), true));
-            p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 15%] §eTrúng §eGiấy Tiền 600$§e!" : "§6§l[SPIN - 15%] §eWon §e600$ Banknote§e!");
-        } else if (r < 50) {
-            if (new Random().nextBoolean()) { p.getInventory().addItem(makeItem(Material.WOODEN_SHOVEL, vi ? "§6§lXẻng Đào Mộ §7[20%]" : "§6§lGrave Digger Shovel §7[20%]", Collections.singletonList(vi ? "§7Xẻng gỗ cổ xưa" : "§7Ancient shovel"), true)); p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 20%] §6Trúng §6Xẻng Đào Mộ§6!" : "§6§l[SPIN - 20%] §6Won §6Grave Digger Shovel§6!"); }
-            else { p.getInventory().addItem(new ItemStack(Material.GOLDEN_APPLE, 4)); p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 20%] §6Trúng §e4 Táo Vàng§6!" : "§6§l[SPIN - 20%] §6Won §e4 Golden Apples§6!"); }
-        } else if (r < 75) {
-            if (new Random().nextBoolean()) { p.getInventory().addItem(makeItem(Material.ROTTEN_FLESH, vi ? "§4Thịt Thối Độc Hại §7[25%]" : "§4Cursed Rotten Flesh §7[25%]", Collections.singletonList(vi ? "§7Đồ hơi xui" : "§7Unlucky item"), false)); p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 25%] §cHơi xui! Trúng §4Thịt Thối§c!" : "§6§l[SPIN - 25%] §cUnlucky! Got §4Rotten Flesh§c!"); }
-            else { p.getInventory().addItem(new ItemStack(Material.DIRT, 1)); p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 25%] §cHơi xui! Trúng §71 Cục Đất§c!" : "§6§l[SPIN - 25%] §cUnlucky! Got §71 Dirt Block§c!"); }
-        } else p.sendMessage(vi ? "§6§l[QUAY THƯỞNG - 25%] §7Xui nhất rồi! §cChúc may mắn lần sau!" : "§6§l[SPIN - 25%] §7Worst luck! §cBetter luck next time!");
-    }
-
-    @EventHandler
-    public void onClickClone(PlayerInteractEntityEvent e) {
-        Entity ent = e.getRightClicked();
-        if (ent.getCustomName() != null && ent.getCustomName().contains("luong")) {
+    @EventHandler public void onInt(PlayerInteractEvent e) {
+        if (e.getHand() != EquipmentSlot.HAND) return;
+        Player p = e.getPlayer(); boolean v = vi(p);
+        if (e.getClickedBlock() != null && isSpawnChest(e.getClickedBlock())) {
             e.setCancelled(true);
-            Player p = e.getPlayer();
-            if (isVi(p)) {
-                p.sendMessage("§6§l========================================");
-                p.sendMessage("§e§l[ADMIN CHILL MC] §fXin chào §a" + p.getName() + "§f!");
-                p.sendMessage("§fTôi là §6§lluong §f- Admin của server §b§lCHILL MC§f!");
-                p.sendMessage("§7Cần hỗ trợ hoặc xem lệnh, hãy gõ §e/helpchillmc§7!");
-                p.sendMessage("§6§l========================================");
-            } else {
-                p.sendMessage("§6§l========================================");
-                p.sendMessage("§e§l[ADMIN CHILL MC] §fHello §a" + p.getName() + "§f!");
-                p.sendMessage("§fI am §6§lluong §f- Admin of §b§lCHILL MC §fserver!");
-                p.sendMessage("§7Need help or commands? Type §e/helpchillmc§7!");
-                p.sendMessage("§6§l========================================");
+            if (e.getAction() == Action.LEFT_CLICK_BLOCK) { p.sendMessage(v ? "§d§l[RƯƠNG BÍ ẨN] §fTỉ lệ: §c25% Key Rồng §7| §b25% Key Băng §7| §525% Key Thần Chết §7| §625% Key Bí Ngô" : "§d§l[MYSTERY CHEST] §fRates: §c25% Dragon §7| §b25% Frost §7| §525% Reaper §7| §625% Pumpkin"); return; }
+            if (e.getAction() == Action.RIGHT_CLICK_BLOCK) {
+                ItemStack hand = p.getInventory().getItemInMainHand();
+                if (!kType(hand).equals("mystery")) { p.sendMessage(v ? "§c§l[RƯƠNG BÍ ẨN] §fCầm §dChìa Khóa Bí Ẩn §fđể mở rương này!" : "§c§l[MYSTERY CHEST] §fHold a §dMystery Key §fto open!"); return; }
+                hand.setAmount(hand.getAmount() - 1);
+                String[] pool = {"rong", "bang", "thanchet", "bingo"};
+                ItemStack wk = mkBossKey(pool[(int) (Math.random() * 4)], 1, v);
+                for (ItemStack left : p.getInventory().addItem(wk).values()) p.getWorld().dropItemNaturally(p.getLocation(), left);
+                p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.4f);
+                p.sendMessage(v ? "§d§l[RƯƠNG BÍ ẨN] §aNhận được: " + wk.getItemMeta().getDisplayName() + " §7(Gõ §e/quayruong §7để mở đồ!)" : "§d§l[MYSTERY CHEST] §aGot: " + wk.getItemMeta().getDisplayName());
             }
-            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_YES, 1.0f, 1.1f);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onChatToWeb(AsyncPlayerChatEvent e) {
-        try {
-            java.nio.file.Files.writeString(
-                java.nio.file.Paths.get("/tmp/mc_web_chat.log"),
-                "[" + java.time.LocalTime.now().toString().substring(0, 8) + "] " + ChatColor.stripColor(getRankTag(e.getPlayer())) + e.getPlayer().getName() + ": " + e.getMessage() + "\n",
-                java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND
-            );
-        } catch (Exception ignored) {}
-    }
-
-    private void runWebCommand(String raw) {
-        String cmd = raw.startsWith("/") ? raw.substring(1).trim() : raw.trim();
-        String[] parts = cmd.split("\\s+");
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
-        if (parts.length >= 3 && java.util.Arrays.asList(parts).get(0).equalsIgnoreCase("give")) {
-            Player t = Bukkit.getPlayer(java.util.Arrays.asList(parts).get(1));
-            String item = java.util.Arrays.asList(parts).get(2).replace("minecraft:", "").replace("_", " ").toUpperCase();
-            String amt = parts.length >= 4 ? java.util.Arrays.asList(parts).get(3) : "1";
-            if (t != null) t.sendMessage("§6§l[CHILL MC] §aĐã cho bạn vật phẩm §e" + item + " §fx" + amt + "§a!");
-        } else if (parts.length >= 2 && (java.util.Arrays.asList(parts).get(0).equalsIgnoreCase("gamemode") || java.util.Arrays.asList(parts).get(0).equalsIgnoreCase("gm"))) {
-            String modeRaw = java.util.Arrays.asList(parts).get(1).toLowerCase();
-            String modeVn = (modeRaw.startsWith("c") || modeRaw.equals("1")) ? "Sáng Tạo" : (modeRaw.startsWith("s") || modeRaw.equals("0")) ? "Sinh Tồn" : (modeRaw.startsWith("a") || modeRaw.equals("2")) ? "Phiêu Lưu" : "Khán Giả";
-            Player t = parts.length >= 3 ? Bukkit.getPlayer(java.util.Arrays.asList(parts).get(1)) : null;
-            if (t != null) t.sendMessage("§6§l[CHILL MC] §aĐã cấp chế độ §e" + modeVn + " §acho bạn!");
-        } else if (parts.length >= 2 && java.util.Arrays.asList(parts).get(0).equalsIgnoreCase("op")) {
-            Player t = Bukkit.getPlayer(java.util.Arrays.asList(parts).get(1));
-            if (t != null) t.sendMessage("§6§l[CHILL MC] §aĐã cấp quyền §cQuản Trị Viên (OP) §acho bạn!");
-        }
-    }
-
-    @EventHandler
-    public void onBossHit(EntityDamageByEntityEvent e) {
-        if (isAnimating && (animLock.containsKey(e.getDamager().getUniqueId()) || animLock.containsKey(e.getEntity().getUniqueId()))) { e.setCancelled(true); return; }
-        if (bossEntity != null && e.getEntity().equals(bossEntity) && e.getDamager() instanceof Player) {
-            Player p = (Player) e.getDamager(); dmgMap.put(p.getUniqueId(), dmgMap.getOrDefault(p.getUniqueId(), 0.0) + e.getFinalDamage());
-        }
-        if ((e.getDamager() instanceof Zombie || e.getDamager() instanceof Giant) && e.getEntity() instanceof Player && e.getDamager().getLocation().distanceSquared(new Location(bossWorld, 5000.5, 220.0, 5000.5)) <= 1600) e.setDamage(1.0);
-    }
-
-    @EventHandler
-    public void onBossKill(EntityDeathEvent e) {
-        if (bossEntity != null && e.getEntity().equals(bossEntity)) {
-            battleLocked = false; participants.clear();
-            List<Map.Entry<UUID, Double>> top = new ArrayList<>(dmgMap.entrySet()); top.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
-            String[] slot = new String[]{"---", "---", "---", "---", "---"}; int[] order = new int[]{2, 1, 3, 4, 0};
-            for (int i = 0; i < Math.min(5, top.size()); i++) {
-                Player p = Bukkit.getPlayer(top.get(i).getKey()); String name = p != null ? p.getName() : "Unknown";
-                slot[order[i]] = "§e#" + (i+1) + " §f" + name + " : §c" + top.get(i).getValue().intValue();
-                if (i < 3 && p != null) spinCrate(p);
-            }
-            Bukkit.broadcastMessage("§6§l================ [ BẢNG XẾP HẠNG BOSS BÍ NGÔ ] ================");
-            Bukkit.broadcastMessage(slot[0] + "  |  " + slot[1] + "  |  " + slot[2] + "  |  " + slot[3] + "  |  " + slot[4]);
-            Bukkit.broadcastMessage("§6§l===============================================================");
-        }
-    }
-    private boolean isLobby(Location l) { return l != null && l.getWorld() != null && l.getWorld().getName().toLowerCase().contains("lobby"); }
-    private boolean isSpawn(Location l) { return l != null && l.getWorld() != null && !isLobby(l) && l.distanceSquared(l.getWorld().getSpawnLocation()) <= 2500; }
-
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
-    public void onPlace(BlockPlaceEvent e) {
-        ItemMeta m = e.getItemInHand().getItemMeta();
-        if (m != null && m.hasDisplayName() && (m.getDisplayName().contains("Bí Ngô") || m.getDisplayName().contains("Pumpkin Head"))) { e.setCancelled(true); return; }
-        Location l = e.getBlock().getLocation(); String pn = e.getPlayer().getName().toLowerCase();
-        if (isLobby(l) || isSpawn(l)) { if (spawnBuilders.contains(pn)) e.setCancelled(false); else { e.setCancelled(true); e.getPlayer().sendMessage("§cBạn chưa được cấp quyền sửa khu vực Spawn!"); } }
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
-    public void onBreak(BlockBreakEvent e) {
-        Location l = e.getBlock().getLocation(); String pn = e.getPlayer().getName().toLowerCase();
-        if (isLobby(l) || isSpawn(l)) { if (spawnBuilders.contains(pn)) e.setCancelled(false); else { e.setCancelled(true); e.getPlayer().sendMessage("§cBạn chưa được cấp quyền sửa khu vực Spawn!"); } }
-    }
-
-    @EventHandler
-    public void onInteract(PlayerInteractEvent e) {
-        Player p = e.getPlayer(); if (isAnimating && animLock.containsKey(p.getUniqueId())) { e.setCancelled(true); return; }
-        if (e.getClickedBlock() != null && statueLoc != null && e.getClickedBlock().getLocation().equals(statueLoc)) {
-            e.setCancelled(true); boolean vi = isVi(p);
-            if (e.getAction() == Action.LEFT_CLICK_BLOCK) {
-                p.sendMessage("§6§l=== TỈ LỆ QUAY THƯỞNG BÍ NGÔ ===");
-                p.sendMessage("§d• 1% §f- Đầu Bí Ngô Kĩ Năng | §b2% §f- Kiếm Săn Bí Ngô (Sắc 5, Lửa 2, Nhặt 3, Bật lùi 2, Mending)");
-                p.sendMessage("§a• 12% §f- Giấy 1000$ | §e15% §f- Giấy 600$ | §620% §f- Xẻng / 4 Táo Vàng");
-                p.sendMessage("§c• 25% §f- Thịt Thối / Đất | §725% §f- Chúc may mắn lần sau"); return;
-            }
-            ItemStack hand = p.getInventory().getItemInMainHand();
-            if (hand.hasItemMeta() && (hand.getItemMeta().getDisplayName().contains("Quay Thưởng") || hand.getItemMeta().getDisplayName().contains("Lucky Pumpkin"))) {
-                hand.setAmount(hand.getAmount() - 1); spinCrate(p);
-            } else p.sendMessage(vi ? "§e[TƯỢNG BÍ NGÔ] §fChuột phải cầm §6Đầu Bí Ngô Quay Thưởng §fđể quay | Chuột trái xem %" : "§e[STATUE] §fRight-click with §6Lucky Pumpkin Head §fto spin | Left-click for %");
             return;
         }
-        if (e.getItem() == null || !e.getItem().hasItemMeta()) return;
-        String dn = e.getItem().getItemMeta().getDisplayName();
-        if (dn.contains("Kĩ Năng") || dn.contains("Skill Pumpkin")) {
-            e.setCancelled(true); long now = System.currentTimeMillis(), left = (skillCd.getOrDefault(p.getUniqueId(), 0L) - now) / 1000;
-            if (left > 0) { p.sendMessage("§cHồi chiêu: §e" + left + "s"); return; }
-            skillCd.put(p.getUniqueId(), now + 30000L);
-            p.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, 400, 2)); p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 400, 1)); p.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, 400, 2));
-            p.setHealth(Math.min(p.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue(), p.getHealth() + 10.0)); p.sendMessage("§d§l[KĨ NĂNG BÍ NGÔ] §aĐã kích hoạt trong 20 giây!");
-        } else if (dn.contains("1000$") || dn.contains("600$") || dn.contains("500$")) {
-            e.setCancelled(true); String amt = dn.contains("1000$") ? "1000" : dn.contains("600$") ? "600" : "500";
-            e.getItem().setAmount(e.getItem().getAmount() - 1); Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "eco give " + p.getName() + " " + amt);
-            p.sendMessage("§a§l[CHILL MC] §fBạn đã đổi thành công §e" + amt + "$§f!");
-        }
-    }
-
-    private ArmorStand fixedAdminHitbox = null;
-
-    private void ensureAdminHitbox() {
-        World w = Bukkit.getWorlds().get(0);
-        Location loc = new Location(w, 0.5, 63.0, -18.5, 0.0f, 0.0f);
-        if (fixedAdminHitbox == null || fixedAdminHitbox.isDead() || !fixedAdminHitbox.isValid()) {
-            for (Entity e : w.getNearbyEntities(loc, 1.5, 2.5, 1.5)) {
-                if (e instanceof ArmorStand && !((ArmorStand) e).isVisible()) e.remove();
+        if (e.getAction() == Action.LEFT_CLICK_AIR || e.getAction() == Action.LEFT_CLICK_BLOCK) {
+            ItemStack h = p.getInventory().getItemInMainHand();
+            String kt = kType(h);
+            if (!kt.isEmpty() && !kt.equals("mystery")) {
+                e.setCancelled(true);
+                h.setAmount(h.getAmount() - 1);
+                ItemStack rw = rollCrateItem(kt, v);
+                for (ItemStack left : p.getInventory().addItem(rw).values()) p.getWorld().dropItemNaturally(p.getLocation(), left);
+                String wn = rw.hasItemMeta() && rw.getItemMeta().hasDisplayName() ? rw.getItemMeta().getDisplayName() : (rw.getAmount() + "x " + rw.getType().name());
+                p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
+                p.sendMessage(v ? "§6§l[RƯƠNG BOSS] §aTrúng thưởng: " + wn : "§6§l[BOSS CRATE] §aWon: " + wn);
             }
-            fixedAdminHitbox = (ArmorStand) w.spawnEntity(loc, EntityType.ARMOR_STAND);
-            fixedAdminHitbox.setVisible(false);
-            fixedAdminHitbox.setGravity(false);
-            fixedAdminHitbox.setInvulnerable(true);
-            fixedAdminHitbox.setBasePlate(false);
-            fixedAdminHitbox.setCustomName("§c§l[ADMIN] §fluong");
-            fixedAdminHitbox.setCustomNameVisible(false);
+            return;
+        }
+        if (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        ItemStack it = e.getItem(); if (it == null) return;
+        String rkt = kType(it); if (!rkt.isEmpty() && !rkt.equals("mystery")) { e.setCancelled(true); openQuickMenu(p); return; }
+        if (it.getType().name().contains("PUMPKIN")) { e.setCancelled(true); usePumpkinSkill(p); return; }
+        if (it.hasItemMeta() && it.getItemMeta().hasDisplayName() && (ChatColor.stripColor(it.getItemMeta().getDisplayName()).contains("SÁCH BÍ NGÔ") || ChatColor.stripColor(it.getItemMeta().getDisplayName()).contains("PUMPKIN BOOK"))) {
+            e.setCancelled(true); long now = System.currentTimeMillis(), rem = (bCd.getOrDefault(p.getUniqueId(), 0L) + 50000L - now) / 1000L;
+            if (rem > 0) { p.sendMessage(v ? "§c§l[SÁCH] §fĐang hồi chiêu! Chờ §e" + rem + "s§f." : "§c§l[BOOK] §fCooldown! Wait §e" + rem + "s§f."); return; }
+            bCd.put(p.getUniqueId(), now); boolean b2 = ChatColor.stripColor(it.getItemMeta().getDisplayName()).contains("II");
+            p.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, 400, b2 ? 0 : 1));
+            p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 400, b2 ? 0 : 1));
+            p.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(b2 ? 25.0 : 30.0);
+            p.sendMessage(v ? "§6§l[SÁCH BÍ NGÔ] §aKích hoạt 20s (Hồi chiêu 50s)!" : "§6§l[PUMPKIN BOOK] §aActive 20s (50s CD)!");
+            Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) { p.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(20.0); if (p.getHealth() > 20.0) p.setHealth(20.0); } }, 400L);
         }
     }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onClickFixedAdmin(org.bukkit.event.player.PlayerInteractAtEntityEvent e) {
-        if (fixedAdminHitbox != null && e.getRightClicked().getUniqueId().equals(fixedAdminHitbox.getUniqueId())) {
-            e.setCancelled(true);
-            Player pl = e.getPlayer();
-            pl.sendMessage(isVi(pl) ? "§c§l[ADMIN] §fluong§e: §fChào mừng bạn đến với máy chủ §6§lCHILL MC§f! Chúc bạn chơi game vui vẻ!" : "§c§l[ADMIN] §fluong§e: §fWelcome to §6§lCHILL MC§f! Have fun playing!");
-            pl.playSound(pl.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
+    @Override public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
+        String cmd = c.getName().toLowerCase(); List<String> ag = Arrays.asList(a);
+        if ((cmd.equals("tiengviet") || cmd.equals("tv")) && s instanceof Player) { en.remove(((Player) s).getUniqueId()); s.sendMessage("§aĐã chuyển sang Tiếng Việt!"); return true; }
+        if ((cmd.equals("tienganh") || cmd.equals("ta")) && s instanceof Player) { en.add(((Player) s).getUniqueId()); s.sendMessage("§aSwitched to English!"); return true; }
+        if (cmd.equals("helpchillmc") && s instanceof Player) {
+            s.sendMessage(vi((Player) s)
+                ? "§6§l=== HƯỚNG DẪN CHILL MC ===\n§e/tv | /tiengviet §f- Chuyển sang Tiếng Việt\n§e/ta | /tienganh §f- Switch to English\n§e/quai §f- Vào săn Boss Bí Ẩn (1000 HP - 1000s)\n§eChuột Trái Key Boss §f- Quay nhanh 1 lần\n§eChuột Phải Key Boss §f- Mở bảng Quay Nhanh (x1/x5/x10/All)\n§e/xemruongquai §f- Xem tỉ lệ rương Boss"
+                : "§6§l=== CHILL MC GUIDE ===\n§e/tv | /tiengviet §f- Switch to Vietnamese\n§e/ta | /tienganh §f- Switch to English\n§e/boss §f- Fight Mystery Boss (1000 HP - 1000s)\n§eLeft-Click Boss Key §f- Instant 1x spin\n§eRight-Click Boss Key §f- Open Quick Spin Menu (x1/x5/x10/All)\n§e/viewchestboss §f- View crate rates");
+            return true;
         }
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onLeftClickFixedAdmin(EntityDamageByEntityEvent e) {
-        if (fixedAdminHitbox != null && e.getEntity().getUniqueId().equals(fixedAdminHitbox.getUniqueId())) {
-            e.setCancelled(true);
-            if (e.getDamager() instanceof Player) {
-                Player pl = (Player) e.getDamager();
-                pl.sendMessage(isVi(pl) ? "§c§l[ADMIN] §fluong§e: §fChào mừng bạn đến với máy chủ §6§lCHILL MC§f! Chúc bạn chơi game vui vẻ!" : "§c§l[ADMIN] §fluong§e: §fWelcome to §6§lCHILL MC§f! Have fun playing!");
-                pl.playSound(pl.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
-            }
+        if ((cmd.equals("quai") || cmd.equals("boss")) && s instanceof Player) { World w = getArena(); if (w != null) ((Player) s).teleport(new Location(w, 0.5, 4.0, 25.0, 180f, 0f)); return true; }
+        if (cmd.equals("xemruongquai") || cmd.equals("viewchestboss")) { s.sendMessage("§6[Tỉ Lệ Rương Boss] §c2% Vũ Khí §7| §64% Sách I §7| §e8% Sách II §7| §b18% 4 Kim Cương §7| §618% 2 Táo Vàng §7| §a15% 16 XP §7| §735% Đồ Xui"); return true; }
+        if ((cmd.equals("quayruong") || cmd.equals("randomchest")) && s instanceof Player) {
+            Player pl = (Player) s; boolean isEn = cmd.equals("randomchest");
+            if (ag.isEmpty()) { pl.sendMessage(isEn ? "§cUsage: §e/randomchest <pumpkin|frost|dragon|reaper>" : "§cCú pháp: §e/quayruong <bingo|bang|rong|thanchet>"); return true; }
+            String a0 = ag.get(0).toLowerCase();
+            String norm = a0.equals("frost") ? "bang" : (a0.equals("dragon") ? "rong" : (a0.equals("reaper") ? "thanchet" : (a0.equals("pumpkin") ? "bingo" : a0)));
+            if (!Arrays.asList("bingo", "bang", "rong", "thanchet").contains(norm)) { pl.sendMessage("§cTên không hợp lệ!"); return true; }
+            ItemStack hand = pl.getInventory().getItemInMainHand();
+            if (!kType(hand).equals(norm)) { pl.sendMessage(isEn ? "§cHold matching Boss Key!" : "§cCầm đúng loại Key (" + norm.toUpperCase() + ") trên tay!"); return true; }
+            hand.setAmount(hand.getAmount() - 1);
+            ItemStack rw = rollCrateItem(norm, vi(pl));
+            for (ItemStack left : pl.getInventory().addItem(rw).values()) pl.getWorld().dropItemNaturally(pl.getLocation(), left);
+            String wn = rw.hasItemMeta() && rw.getItemMeta().hasDisplayName() ? rw.getItemMeta().getDisplayName() : (rw.getAmount() + "x " + rw.getType().name());
+            pl.playSound(pl.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
+            pl.sendMessage(isEn ? "§6§l[BOSS CRATE] §aWon: " + wn : "§6§l[RƯƠNG BOSS] §aTrúng thưởng: " + wn);
+            return true;
         }
-    }
-
-    private void spawnFixedAdminNPC(Player viewer) {
-        try {
-            ensureAdminHitbox();
-            World w = Bukkit.getWorlds().get(0);
-            Location loc = new Location(w, 0.5, 63.0, -18.5, 0.0f, 0.0f);
-            Object mcServer = Bukkit.getServer().getClass().getMethod("getServer").invoke(Bukkit.getServer());
-            Object serverLevel = w.getClass().getMethod("getHandle").invoke(w);
-            Class<?> gameProfileClass = Class.forName("com.mojang.authlib.GameProfile");
-            Object profile = gameProfileClass.getConstructor(UUID.class, String.class).newInstance(UUID.randomUUID(), "luong");
-
-            Class<?> propClass = Class.forName("com.mojang.authlib.properties.Property");
-            Object npcProps = gameProfileClass.getMethod("getProperties").invoke(profile);
-            boolean okSkin = false;
-            try {
-                if (viewer.getPlayerProfile().hasTextures()) {
-                    for (com.destroystokyo.paper.profile.ProfileProperty prop : viewer.getPlayerProfile().getProperties()) {
-                        Object ap = propClass.getConstructor(String.class, String.class, String.class).newInstance(prop.getName(), prop.getValue(), prop.getSignature());
-                        npcProps.getClass().getMethod("put", Object.class, Object.class).invoke(npcProps, prop.getName(), ap);
-                        if (prop.getName().equals("textures")) okSkin = true;
-                    }
-                }
-                if (!okSkin) {
-                    java.net.URL u = new java.net.URL("https://mojang.com");
-                    java.util.Scanner sc = new java.util.Scanner(u.openStream());
-                    String js = sc.useDelimiter("\\A").next(); sc.close();
-                    String uid = java.util.Arrays.asList(js.split("\"id\"\\s*:\\s*\"")).get(1).split("\"")[0];
-                    java.net.URL u2 = new java.net.URL("https://mojang.com" + uid + "?unsigned=false");
-                    java.util.Scanner sc2 = new java.util.Scanner(u2.openStream());
-                    String js2 = sc2.useDelimiter("\\A").next(); sc2.close();
-                    String val = java.util.Arrays.asList(js2.split("\"value\"\\s*:\\s*\"")).get(1).split("\"")[0];
-                    String sig = java.util.Arrays.asList(js2.split("\"signature\"\\s*:\\s*\"")).get(1).split("\"")[0];
-                    Object ap = propClass.getConstructor(String.class, String.class, String.class).newInstance("textures", val, sig);
-                    npcProps.getClass().getMethod("put", Object.class, Object.class).invoke(npcProps, "textures", ap);
-                }
-            } catch (Exception ignored) {}
-
-            org.bukkit.scoreboard.Scoreboard mainSb = Bukkit.getScoreboardManager().getMainScoreboard();
-            org.bukkit.scoreboard.Team npcTeam = mainSb.getTeam("chill_npc_clone");
-            if (npcTeam == null) npcTeam = mainSb.registerNewTeam("chill_npc_clone");
-            npcTeam.setPrefix("§c§l[ADMIN] §f");
-            npcTeam.setColor(ChatColor.WHITE);
-            if (!npcTeam.hasEntry("luong")) npcTeam.addEntry("luong");
-
-            Class<?> spClass = Class.forName("net.minecraft.server.level.EntityPlayer");
-            java.lang.reflect.Constructor<?> ctor = (java.lang.reflect.Constructor<?>) java.lang.reflect.Array.get(spClass.getConstructors(), 0);
-            Object[] args = new Object[ctor.getParameterCount()];
-            java.lang.reflect.Array.set(args, 0, mcServer); java.lang.reflect.Array.set(args, 1, serverLevel); java.lang.reflect.Array.set(args, 2, profile);
-            if (args.length == 4) {
-                Class<?> ci = (Class<?>) java.lang.reflect.Array.get(ctor.getParameterTypes(), 3);
-                java.lang.reflect.Array.set(args, 3, ci.getMethod("a").invoke(null));
-            }
-            Object npc = ctor.newInstance(args);
-            spClass.getMethod("b", double.class, double.class, double.class, float.class, float.class)
-                    .invoke(npc, loc.getX(), loc.getY(), loc.getZ(), 0.0f, 0.0f);
-
-            Class<?> infoPacketClass = Class.forName("net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket");
-            Class<?> actionEnum = Class.forName("net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket$a");
-            Object addAction = java.lang.reflect.Array.get(actionEnum.getEnumConstants(), 0);
-            Object infoPacket = infoPacketClass.getConstructor(actionEnum, spClass).newInstance(addAction, npc);
-
-            Class<?> spawnPacketClass = Class.forName("net.minecraft.network.protocol.game.PacketPlayOutNamedEntitySpawn");
-            Object spawnPacket = spawnPacketClass.getConstructor(Class.forName("net.minecraft.world.entity.player.EntityHuman")).newInstance(npc);
-
-            Class<?> rotPacketClass = Class.forName("net.minecraft.network.protocol.game.PacketPlayOutEntityHeadRotation");
-            Object rotPacket = rotPacketClass.getConstructor(Class.forName("net.minecraft.world.entity.Entity"), byte.class).newInstance(npc, (byte) 0);
-
-            Object handle = viewer.getClass().getMethod("getHandle").invoke(viewer);
-            Object conn = handle.getClass().getField("c").get(handle);
-            java.lang.reflect.Method send = conn.getClass().getMethod("a", Class.forName("net.minecraft.network.protocol.Packet"));
-            send.invoke(conn, infoPacket);
-            send.invoke(conn, spawnPacket);
-            send.invoke(conn, rotPacket);
-        } catch (Exception ignored) {}
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onJoin(PlayerJoinEvent e) {
-        Player p = e.getPlayer();
-        applyHeadTag(p);
-        Bukkit.getScheduler().runTaskLater(this, () -> spawnFixedAdminNPC(p), 25L);
-        String tag = getRankTag(p);
-        e.setJoinMessage("§e» " + tag + "§f" + p.getName() + " §ađã tham gia!");
-        Location l = p.getLocation();
-        if (isLobby(l)) p.teleport(new Location(l.getWorld(), l.getBlockX()+0.5, l.getY(), l.getBlockZ()+0.5, l.getYaw(), l.getPitch()));
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onQuit(PlayerQuitEvent e) {
-        Player p = e.getPlayer();
-        String tag = getRankTag(p);
-        e.setQuitMessage("§e« " + tag + "§f" + p.getName() + " §cđã thoát!");
-    }
-    @EventHandler public void onDeath(PlayerDeathEvent e) { lastLoc.put(e.getEntity().getUniqueId(), e.getEntity().getLocation().clone()); }
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onTp(PlayerTeleportEvent e) {
-        if (battleLocked && bossWorld != null && e.getTo() != null && e.getTo().getWorld().equals(bossWorld) && e.getTo().distanceSquared(new Location(bossWorld, 5000.5, 220.0, 5000.5)) <= 1600 && !participants.contains(e.getPlayer().getUniqueId()) && !e.getPlayer().isOp()) {
-            e.setCancelled(true); e.getPlayer().sendMessage("§c[BOSS BÍ NGÔ] Đấu trường đã khóa cửa! Không thể vào ké giữa trận."); return;
+        if (s instanceof Player && !((Player) s).isOp()) return true;
+        if (cmd.equals("setruongbian") && s instanceof Player) {
+            Player pl = (Player) s; org.bukkit.block.Block tb = pl.getTargetBlockExact(5);
+            if (tb == null || tb.getType() == Material.AIR) { pl.sendMessage("§cHãy nhìn thẳng vào Rương ở Spawn rồi gõ §e/setruongbian§c!"); return true; }
+            getConfig().set("chest.world", tb.getWorld().getName()); getConfig().set("chest.x", tb.getX()); getConfig().set("chest.y", tb.getY()); getConfig().set("chest.z", tb.getZ()); saveConfig();
+            pl.sendMessage("§6§l[CHILL MC] §aĐã lưu Rương Bí Ẩn tại §e" + tb.getX() + ", " + tb.getY() + ", " + tb.getZ()); return true;
         }
-        if (e.getFrom()!=null && e.getTo()!=null && (!e.getFrom().getWorld().equals(e.getTo().getWorld()) || e.getFrom().distanceSquared(e.getTo())>9)) lastLoc.put(e.getPlayer().getUniqueId(), e.getFrom().clone());
-        if (e.getTo()!=null && isLobby(e.getTo())) e.setTo(new Location(e.getTo().getWorld(), e.getTo().getBlockX()+0.5, e.getTo().getY(), e.getTo().getBlockZ()+0.5, e.getTo().getYaw(), e.getTo().getPitch()));
-    }
-
-    @Override
-    public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
-        if (c.getName().equalsIgnoreCase("givekiembingo") && s instanceof Player) {
-            Player pl = (Player) s;
-            if (pl.isOp()) {
-                ItemStack sw = new ItemStack(Material.GOLDEN_SWORD);
-                org.bukkit.inventory.meta.ItemMeta mt = sw.getItemMeta();
-                mt.setDisplayName("§6§l⚔ KIẾM BÍ NGÔ HUYỀN THOẠI ⚔");
-                mt.setLore(java.util.Arrays.asList("§7Vũ khí độc quyền từ Boss Bí Ngô", "§c+25 Sát thương Chí mạng", "§eThiêu đốt mục tiêu & Hút máu"));
-                mt.addEnchant(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 10, true);
-                mt.addEnchant(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 3, true);
-                mt.setUnbreakable(true);
-                sw.setItemMeta(mt);
-                pl.getInventory().addItem(sw);
-                pl.sendMessage("§6§l[CHILL MC] §aĐã trao cho bạn §6§lKiếm Bí Ngô Huyền Thoại§a!");
+        if (cmd.equals("taoboss") || cmd.equals("spawnboss")) { spawnMainBoss(); return true; }
+        if (cmd.equals("givevp") && !ag.isEmpty()) {
+            Player t = (s instanceof Player) ? (Player) s : null; String k = ag.get(0).toLowerCase(); int am = 1;
+            if (Bukkit.getPlayer(ag.get(0)) != null && ag.size() >= 2) { t = Bukkit.getPlayer(ag.get(0)); k = ag.get(1).toLowerCase(); if (ag.size() >= 3) try { am = Integer.parseInt(ag.get(2)); } catch (Exception x) {} }
+            else if (ag.size() >= 2) try { am = Integer.parseInt(ag.get(1)); } catch (Exception x) {}
+            if (t != null) {
+                boolean v = vi(t); am = Math.max(1, Math.min(64, am));
+                if (k.equals("cungadmin")) { t.getInventory().addItem(mkAdminBow()); final Player ft = t; Bukkit.getScheduler().runTaskLater(this, () -> syncAdminArrow(ft, ft.getInventory().getItemInMainHand()), 2L); }
+                else if (k.equals("kiemadminyeu")) { t.getInventory().addItem(mkAdminSword(true)); }
+                else if (k.equals("kiemadmin")) { t.getInventory().addItem(mkAdminSword(false)); }
+                else if (k.contains("yeu")) { giveWeakAdminArmor(t); t.setHealth(t.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue()); }
+                else if (k.contains("fullgiapadmin") || k.contains("giapadmin")) { giveFullAdminArmor(t); t.setHealth(t.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue()); }
+                                else if (k.contains("bian") || k.contains("mystery") || k.equals("key")) t.getInventory().addItem(mkMysteryKey(am, v));
+                else if (k.startsWith("key")) t.getInventory().addItem(mkBossKey(k.replace("key", ""), am, v));
+                else if (k.equals("sach1")) t.getInventory().addItem(mkBook(1, v));
+                else if (k.equals("sach2")) t.getInventory().addItem(mkBook(2, v));
+                else { ItemStack w = mkWeapon(k, v); w.setAmount(am); t.getInventory().addItem(w); }
+                s.sendMessage("§6§l[CHILL MC] §aĐã trao §e" + am + "x " + k + " §acho §f" + t.getName());
             }
             return true;
         }
-
-        String n = c.getName().toLowerCase();
-        if (!s.isOp() && Arrays.asList("taohoathan","xoahoathan","setbingo","xoasetbingo","xaytuonggame","xoatuonggame","givebingo","givekiembingo","capdcsuaspawn","xoadcsuaspawn").contains(n)) { s.sendMessage("§cUnknown command."); return true; }
-        if (n.equals("givebingo") && s.isOp()) {
-            if (a.length < 1) { s.sendMessage("§cDùng: §e/givebingo <tên> <số_lượng>"); return true; }
-            Player t = Bukkit.getPlayer(a[0]); if (t == null) { s.sendMessage("§cKhông tìm thấy người chơi!"); return true; }
-            int amt = 1; if (a.length >= 2) try { amt = Math.max(1, Integer.parseInt(a[1])); } catch (Exception ignored) {}
-            ItemStack k = getKeyItem(isVi(t)); k.setAmount(amt); t.getInventory().addItem(k);
-            s.sendMessage("§aĐã trao §e" + amt + " §6Đầu Bí Ngô Quay Thưởng §acho §e" + t.getName()); return true;
-        }
-        if (!(s instanceof Player)) return true;
-        Player p = (Player) s; boolean vi = isVi(p);
-                if (n.equals("xoaboss") && p.isOp()) {
-            String target = a.length > 0 ? String.join(" ", a).toLowerCase() : "bingo";
-            int count = 0;
-            for (Entity e : p.getWorld().getEntities()) {
-                String cName = e.getCustomName() != null ? ChatColor.stripColor(e.getCustomName()).toLowerCase() : "";
-                String tName = e.getType().name().toLowerCase();
-                boolean isBingo = target.contains("bingo") || target.contains("bí ngô");
-                if ((isBingo && (e instanceof Giant || e instanceof Zombie || cName.contains("bí ngô") || cName.contains("bingo")))
-                    || (!isBingo && (cName.contains(target) || tName.contains(target)))) {
-                    if (fixedAdminHitbox != null && e.getUniqueId().equals(fixedAdminHitbox.getUniqueId())) continue;
-                    e.remove();
-                    count++;
-                }
-            }
-            if (target.contains("bingo") || target.contains("bí ngô")) {
-                if (bossBar != null) { bossBar.removeAll(); bossBar = null; }
-                bossEntity = null;
-            }
-            p.sendMessage("§6§l[CHILL MC] §aĐã xóa sạch §e" + count + " §aquái/boss tên §f" + target + "§a!");
+        if ((cmd.equals("capdcsuaspawn") || cmd.equals("xoadcsuaspawn")) && !ag.isEmpty()) {
+            String tn = ag.get(0).toLowerCase();
+            if (cmd.equals("capdcsuaspawn")) { ed.add(tn); s.sendMessage("§6§l[CHILL MC] §aĐã CẤP quyền sửa sảnh cho §f" + tn); }
+            else { ed.remove(tn); s.sendMessage("§6§l[CHILL MC] §cĐã XÓA quyền sửa sảnh của §f" + tn); }
             return true;
         }
-        if (n.equals("taohoathan") && p.isOp()) {
-            try {
-                Location loc = p.getLocation();
-                Object mcServer = Bukkit.getServer().getClass().getMethod("getServer").invoke(Bukkit.getServer());
-                Object serverLevel = loc.getWorld().getClass().getMethod("getHandle").invoke(loc.getWorld());
-                Class<?> gameProfileClass = Class.forName("com.mojang.authlib.GameProfile");
-                Object profile = gameProfileClass.getConstructor(UUID.class, String.class).newInstance(UUID.randomUUID(), "luong");
-
-                // Tu dong hoan thien PlayerProfile cua nguoi go lenh de lay dung skin dang sai
-                com.destroystokyo.paper.profile.PlayerProfile pp = p.getPlayerProfile();
-                if (!pp.hasTextures()) pp.complete(true);
-                Object npcProps = gameProfileClass.getMethod("getProperties").invoke(profile);
-                Class<?> propClass = Class.forName("com.mojang.authlib.properties.Property");
-                for (com.destroystokyo.paper.profile.ProfileProperty prop : pp.getProperties()) {
-                    Object authProp = propClass.getConstructor(String.class, String.class, String.class).newInstance(prop.getName(), prop.getValue(), prop.getSignature());
-                    npcProps.getClass().getMethod("put", Object.class, Object.class).invoke(npcProps, prop.getName(), authProp);
-                }
-
-                // Gan co dinh tien to [ADMIN] do dam + luong trang tinh
-                org.bukkit.scoreboard.Scoreboard sb = Bukkit.getScoreboardManager().getMainScoreboard();
-                org.bukkit.scoreboard.Team npcTeam = sb.getTeam("chill_npc_clone");
-                if (npcTeam == null) npcTeam = sb.registerNewTeam("chill_npc_clone");
-                npcTeam.setPrefix("§c§l[ADMIN] §f");
-                npcTeam.setColor(ChatColor.WHITE);
-                if (!npcTeam.hasEntry("luong")) npcTeam.addEntry("luong");
-                p.setScoreboard(sb);
-
-                Class<?> spClass = Class.forName("net.minecraft.server.level.EntityPlayer");
-                java.lang.reflect.Constructor<?> ctor = spClass.getConstructors()[0];
-                Object[] args = new Object[ctor.getParameterCount()];
-                args[0] = mcServer; args[1] = serverLevel; args[2] = profile;
-                if (args.length == 4) {
-                    Class<?> ci = ctor.getParameterTypes()[3];
-                    args[3] = ci.getMethod("a").invoke(null);
-                }
-                Object npc = ctor.newInstance(args);
-                spClass.getMethod("b", double.class, double.class, double.class, float.class, float.class)
-                        .invoke(npc, loc.getX(), loc.getY(), loc.getZ(), loc.getYaw(), loc.getPitch());
-
-                Object pHandle = p.getClass().getMethod("getHandle").invoke(p);
-                Class<?> watcherClass = Class.forName("net.minecraft.network.syncher.DataWatcher");
-                Object pWatcher = null;
-                for (java.lang.reflect.Method m : pHandle.getClass().getMethods()) {
-                    if (m.getReturnType().equals(watcherClass) && m.getParameterCount() == 0) { pWatcher = m.invoke(pHandle); break; }
-                }
-                Object metaList = null;
-                if (pWatcher != null) {
-                    for (java.lang.reflect.Method m : watcherClass.getMethods()) {
-                        if (m.getReturnType().equals(List.class) && m.getParameterCount() == 0) { metaList = m.invoke(pWatcher); break; }
-                    }
-                }
-                int npcId = ((org.bukkit.entity.Entity) spClass.getMethod("getBukkitEntity").invoke(npc)).getEntityId();
-
-                Class<?> infoPacketClass = Class.forName("net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket");
-                Class<?> actionEnum = Class.forName("net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket$a");
-                Object addAction = actionEnum.getEnumConstants()[0];
-                Object infoPacket = infoPacketClass.getConstructor(actionEnum, spClass).newInstance(addAction, npc);
-
-                Class<?> spawnPacketClass = Class.forName("net.minecraft.network.protocol.game.PacketPlayOutNamedEntitySpawn");
-                Object spawnPacket = spawnPacketClass.getConstructor(Class.forName("net.minecraft.world.entity.player.EntityHuman")).newInstance(npc);
-
-                Class<?> metaPacketClass = Class.forName("net.minecraft.network.protocol.game.PacketPlayOutEntityMetadata");
-                Object metaPacket = metaList != null ? metaPacketClass.getConstructor(int.class, List.class).newInstance(npcId, metaList) : null;
-
-                Class<?> rotPacketClass = Class.forName("net.minecraft.network.protocol.game.PacketPlayOutEntityHeadRotation");
-                Object rotPacket = rotPacketClass.getConstructor(Class.forName("net.minecraft.world.entity.Entity"), byte.class).newInstance(npc, (byte) ((loc.getYaw() * 256.0F) / 360.0F));
-
-                for (Player online : Bukkit.getOnlinePlayers()) {
-                    Object handle = online.getClass().getMethod("getHandle").invoke(online);
-                    Object conn = handle.getClass().getField("c").get(handle);
-                    java.lang.reflect.Method send = conn.getClass().getMethod("a", Class.forName("net.minecraft.network.protocol.Packet"));
-                    send.invoke(conn, infoPacket);
-                    send.invoke(conn, spawnPacket);
-                    if (metaPacket != null) send.invoke(conn, metaPacket);
-                    send.invoke(conn, rotPacket);
-                }
-
-                ArmorStand hitbox = (ArmorStand) loc.getWorld().spawnEntity(loc, EntityType.ARMOR_STAND);
-                hitbox.setVisible(false); hitbox.setGravity(false); hitbox.setInvulnerable(true); hitbox.setBasePlate(false);
-                hitbox.setCustomName("§c§l[ADMIN] §fluong"); hitbox.setCustomNameVisible(false);
-                clones.add(hitbox);
-                p.sendMessage("§6§l[CHILL MC] §aĐã tạo Hóa Thân người thật §c§l[ADMIN] §fluong §avới đúng skin đang mặc!");
-            } catch (Exception ex) {
-                p.sendMessage("§cLỗi tạo Hóa Thân: " + ex.toString());
-            }
-            return true;
-        }
-        if (n.equals("xoahoathan") && p.isOp()) {
-            Location eye = p.getEyeLocation(); Vector dir = eye.getDirection().normalize();
-            boolean removed = false;
-            for (Entity ent : p.getNearbyEntities(8, 8, 8)) {
-                if ((ent.getCustomName() != null && ent.getCustomName().contains("luong")) || ent.getName().equals("luong")) {
-                    Vector to = ent.getLocation().add(0, 1.0, 0).toVector().subtract(eye.toVector());
-                    if (to.normalize().dot(dir) > 0.88) { ent.remove(); removed = true; }
-                }
-            }
-            p.sendMessage(removed ? "§c§l[CHILL MC] §fĐã xóa Hóa Thân trong tâm ngắm!" : "§e[CHILL MC] §cHãy nhìn thẳng vào Hóa Thân muốn xóa!");
-            return true;
-        }
-        if (n.equals("setbingo") && p.isOp()) { statueLoc = p.getLocation().getBlock().getLocation(); statueLoc.getBlock().setType(Material.JACK_O_LANTERN); getConfig().set("statue.world", statueLoc.getWorld().getName()); getConfig().set("statue.x", statueLoc.getBlockX()); getConfig().set("statue.y", statueLoc.getBlockY()); getConfig().set("statue.z", statueLoc.getBlockZ()); saveConfig(); p.sendMessage("§aĐã đặt tượng quay thưởng Bí Ngô!"); return true; }
-        if (n.equals("xoasetbingo") && p.isOp()) { if (statueLoc != null) { statueLoc.getBlock().setType(Material.AIR); statueLoc = null; } getConfig().set("statue", null); saveConfig(); p.sendMessage("§cĐã xóa tượng quay thưởng!"); return true; }
-        if (n.equals("back")) { UUID id = p.getUniqueId(); LocalDate td = LocalDate.now(); if (!td.equals(backDay.get(id))) { backDay.put(id, td); backUse.put(id, 0); } int u = backUse.getOrDefault(id, 0); if (u >= 5) { p.sendMessage("§cHết 5/5 lượt /back hôm nay!"); return true; } Location t = lastLoc.get(id); if (t == null) return true; backUse.put(id, u + 1); p.teleport(t); p.sendMessage("§aĐã quay lại! Còn §e" + (4 - u) + "/5 §alượt."); return true; }
-        if (n.equals("quaivat")) { if (!vi) { p.sendMessage("§cUse: §e/boss pumpkin"); return true; } if (battleLocked) { p.sendMessage("§cTrận chiến đã bắt đầu, không thể vào nữa!"); return true; } if (a.length == 1 && a[0].equalsIgnoreCase("bingo")) { p.teleport(new Location(bossWorld, 5000.5, 221.0, 4985.5)); p.sendMessage("§aĐã vào khu §6Boss Bí Ngô§a!"); return true; } p.sendMessage("§cDùng: §e/quaivat bingo"); return true; }
-        if (n.equals("boss")) { if (vi) { p.sendMessage("§cDùng: §e/quaivat bingo"); return true; } if (battleLocked) { p.sendMessage("§cBattle already started, entry is locked!"); return true; } if (a.length == 1 && a[0].equalsIgnoreCase("pumpkin")) { p.teleport(new Location(bossWorld, 5000.5, 221.0, 4985.5)); p.sendMessage("§aTeleported to §6Pumpkin Boss§a!"); return true; } p.sendMessage("§cUse: §e/boss pumpkin"); return true; }
         return true;
     }
 }

@@ -1,8 +1,10 @@
-count: 1
+count: 2
 seller:
   '0': luong
+  '1': luong
 price:
   '0': 1000
+  '1': 1
 item:
   '0':
     ==: org.bukkit.inventory.ItemStack
@@ -24,3 +26,18 @@ item:
         MENDING: 1
       ItemFlags:
       - HIDE_ENCHANTS
+  '1':
+    ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: ENCHANTED_BOOK
+    meta:
+      ==: ItemMeta
+      meta-type: ENCHANTED
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"SÁCH
+        BÍ NGÔ II"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"green","text":"Nhảy
+        I, Chạy I, +2.5 Tim (20s/50s)"}],"text":""}'
+      enchants:
+        MENDING: 1
+        DURABILITY: 1

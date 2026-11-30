@@ -1,132 +1,964 @@
-[06:04:15] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
-[06:04:18] [ServerMain/INFO]: Loaded 7 recipes
-[06:04:19] [Server thread/INFO]: Starting minecraft server version 1.20.1
-[06:04:19] [Server thread/INFO]: Loading properties
-[06:04:19] [Server thread/INFO]: This server is running Purpur version git-Purpur-2062 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: f6fd5f6 on HEAD)
-[06:04:20] [Server thread/INFO]: Using 4 threads for Netty based IO
-[06:04:20] [Server thread/INFO]: Server Ping Player Sample Count: 12
-[06:04:21] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
-[06:04:22] [Server thread/WARN]: [Pufferfish] Will not enable SIMD! These optimizations are only safely supported on Java 17, Java 18, and Java 19.
-[06:04:22] [Server thread/INFO]: Default game type: SURVIVAL
-[06:04:22] [Server thread/INFO]: Generating keypair
-[06:04:23] [Server thread/INFO]: Starting Minecraft server on *:25565
-[06:04:23] [Server thread/INFO]: Using epoll channel type
-[06:04:23] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[06:04:23] [Server thread/INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
-[06:04:24] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
-[06:04:24] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
-[06:04:27] [Server thread/INFO]: [ViaBackwards] Loading translations...
-[06:04:27] [Server thread/INFO]: [ViaBackwards] Registering protocols...
-[06:04:28] [Server thread/INFO]: [ViaRewind] Registering protocols...
-[06:04:28] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
-[06:04:28] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
-[06:04:28] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
-[06:04:30] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
-[06:04:30] [Server thread/INFO]: [floodgate] Took 1,339ms to boot Floodgate
-[06:04:30] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
-[06:04:30] [Server thread/INFO]: [spark] Loading server plugin spark v1.10.197
-[06:04:30] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.2.1
-[06:04:30] [Server thread/INFO]: [ChillBoss] Loading server plugin ChillBoss v5.0
-[06:04:30] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
-[06:04:30] [Server thread/WARN]: [Geyser-Spigot] *********************************************
-[06:04:30] [Server thread/WARN]: [Geyser-Spigot] 
-[06:04:30] [Server thread/WARN]: [Geyser-Spigot] This server appears to be running behind a BungeeCord proxy! Remove the Geyser plugin from this server and install Geyser only on your proxy.
-[06:04:30] [Server thread/WARN]: [Geyser-Spigot] Please visit the setup guide for help with configuring Geyser: https://geysermc.org/wiki/geyser/setup/
-[06:04:30] [Server thread/WARN]: [Geyser-Spigot] 
-[06:04:30] [Server thread/WARN]: [Geyser-Spigot] *********************************************
-[06:04:30] [Server thread/INFO]: [ChillCore] Loading server plugin ChillCore v1.0
-[06:04:30] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
-[06:04:30] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
-[06:04:30] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[06:04:30] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[06:04:30] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
-[06:04:30] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
-[06:04:30] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[06:04:30] [Server thread/INFO]: Preparing level "world"
-[06:04:32] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
-[06:04:33] [Server thread/INFO]: Time elapsed: 504 ms
-[06:04:33] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
-[06:04:33] [Server thread/INFO]: Time elapsed: 170 ms
-[06:04:33] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
-[06:04:33] [Server thread/INFO]: Time elapsed: 181 ms
-[06:04:33] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
-[06:04:34] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.20-1.20.1 (763)
-[06:04:34] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
-[06:04:34] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
-[06:04:34] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
-[06:04:35] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
-[06:04:35] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
-[06:04:36] [Server thread/INFO]: [spark] Enabling spark v1.10.197
-[06:04:37] [Server thread/INFO]: [spark] Using Paper ServerTickStartEvent for tick monitoring
-[06:04:37] [Server thread/INFO]: [spark] Starting background profiler...
-[06:04:38] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: spark [1.10.197]
-[06:04:38] [Server thread/INFO]: [spark] Registered PlaceholderAPI placeholders
-[06:04:38] [Server thread/INFO]: [TAB] Enabling TAB v6.2.1
-[06:04:38] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.v1_20_R1.NMSImplementationProvider
-[06:04:38] [Server thread/INFO]: [TAB] Enabled in 562ms
-[06:04:38] [Server thread/INFO]: [ChillBoss] Enabling ChillBoss v5.0
-[06:04:38] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
-[06:04:38] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
-[06:04:38] [Server thread/INFO]: [ChillCore] Enabling ChillCore v1.0
-[06:04:39] [Server thread/INFO]: Preparing start region for dimension minecraft:world_lobby
-[06:04:39] [Server thread/INFO]: Time elapsed: 749 ms
-[06:04:40] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
-[06:04:40] [Server thread/INFO]: Running delayed init tasks
-[06:04:40] [Craft Scheduler Thread - 3 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
-[06:04:40] [Server thread/INFO]: Done (21.136s)! For help, type "help"
-[06:04:40] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
-[06:04:40] [Server thread/INFO]: 1 placeholder hook(s) registered!
-[06:04:42] [User Authenticator #0/INFO]: UUID of player luong is b43a138e-149b-3a50-8da5-d801311e2f6f
-[06:04:42] [TAB Processing Thread/INFO]: [TAB] [WARN] Player luong's group (none) is not in sorting list! Sorting list: owner,admin,mod,helper,builder,vip,default. Player will be sorted on the bottom.
-[06:04:42] [Netty Epoll Server IO #1/WARN]: [ViaBackwards] (1.17->1.16.4) Increased world height is NOT SUPPORTED for 1.16 players and below. They will see a void below y 0 and above 256. You can enable the `bedrock-at-y-0` config option to replace the air with a bedrock layer.
-[06:04:42] [Server thread/INFO]: » [ADMIN] luong đã tham gia!
-[06:04:42] [Server thread/INFO]: luong[/[0:0:0:0:0:0:0:1]:37465] logged in with entity id 56 at ([world_lobby]0.5, 65.0, 0.5)
-[06:04:47] [Server thread/INFO]: luong issued server command: /login luong29
-[06:05:00] [Server thread/INFO]: luong issued server command: /givekiembingo
-[06:05:10] [Server thread/INFO]: luong issued server command: /givekiembingo
-[06:05:30] [Server thread/INFO]: luong issued server command: /givekiembingo
-[06:06:50] [Server thread/INFO]: Stopping the server
-[06:06:50] [Server thread/INFO]: Stopping server
-[06:06:50] [Server thread/INFO]: [ChillCore] Disabling ChillCore v1.0
-[06:06:50] [Server thread/INFO]: [ChillBoss] Disabling ChillBoss v5.0
-[06:06:50] [Server thread/INFO]: [TAB] Disabling TAB v6.2.1
-[06:06:50] [Server thread/INFO]: [TAB] Disabled in 7ms
-[06:06:50] [Server thread/INFO]: [spark] Disabling spark v1.10.197
-[06:06:50] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
-[06:06:50] [Server thread/INFO]: [floodgate] Disabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
-[06:06:50] [Server thread/INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
-[06:06:50] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.2
-[06:06:50] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.2
-[06:06:50] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
-[06:06:50] [Server thread/INFO]: Saving players
-[06:06:50] [Server thread/INFO]: luong lost connection: Server closed
-[06:06:51] [Server thread/INFO]: luong left the game
-[06:06:51] [Server thread/INFO]: Saving worlds
-[06:06:51] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[06:06:51] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
-[06:06:51] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
-[06:06:51] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
-[06:06:52] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 530 entity chunks, 0 poi chunks in world 'world' in 1.85s
-[06:06:53] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[06:06:53] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
-[06:06:53] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
-[06:06:53] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
-[06:06:53] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
-[06:06:54] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world_nether' in 1.56s
-[06:06:54] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[06:06:54] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
-[06:06:54] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
-[06:06:54] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
-[06:06:54] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
-[06:06:55] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world_the_end' in 0.32s
-[06:06:55] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[06:06:55] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_lobby]'/minecraft:world_lobby
-[06:06:55] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_lobby'
-[06:06:55] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_lobby'
-[06:06:55] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_lobby'
-[06:06:55] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world_lobby' in 0.41s
-[06:06:55] [Server thread/INFO]: ThreadedAnvilChunkStorage (world_lobby): All chunks are saved
-[06:06:55] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
-[06:06:55] [Server thread/INFO]: Flushing Chunk IO
-[06:06:55] [Server thread/INFO]: Closing Thread Pool
-[06:06:55] [Server thread/INFO]: Closing Server
+[14:06:44] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:06:47] [ServerMain/INFO]: Loaded 7 recipes
+[14:06:48] [Server thread/INFO]: Starting minecraft server version 1.20.1
+[14:06:48] [Server thread/INFO]: Loading properties
+[14:06:48] [Server thread/INFO]: This server is running Purpur version git-Purpur-2062 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: f6fd5f6 on HEAD)
+[14:06:49] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:06:49] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:06:49] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
+[14:06:50] [Server thread/WARN]: [Pufferfish] Will not enable SIMD! These optimizations are only safely supported on Java 17, Java 18, and Java 19.
+[14:06:50] [Server thread/INFO]: Default game type: SURVIVAL
+[14:06:50] [Server thread/INFO]: Generating keypair
+[14:06:51] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:06:51] [Server thread/INFO]: Using epoll channel type
+[14:06:51] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[14:06:51] [Server thread/INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
+[14:06:52] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:06:52] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss$1.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:06:52] [Server thread/ERROR]: Fatal error trying to convert ChillSell v1.0:me/chillmc/sell/ChillSell.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:06:52] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
+[14:06:52] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
+[14:06:53] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:06:53] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:06:54] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:06:54] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
+[14:06:54] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[14:06:55] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:06:55] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
+[14:06:55] [Server thread/INFO]: [floodgate] Took 845ms to boot Floodgate
+[14:06:55] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:06:55] [Server thread/INFO]: [spark] Loading server plugin spark v1.10.197
+[14:06:55] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.2.1
+[14:06:55] [Server thread/INFO]: [ChillBoss] Loading server plugin ChillBoss v5.0
+[14:06:55] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
+[14:06:55] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:06:55] [Server thread/WARN]: [Geyser-Spigot] 
+[14:06:55] [Server thread/WARN]: [Geyser-Spigot] This server appears to be running behind a BungeeCord proxy! Remove the Geyser plugin from this server and install Geyser only on your proxy.
+[14:06:55] [Server thread/WARN]: [Geyser-Spigot] Please visit the setup guide for help with configuring Geyser: https://geysermc.org/wiki/geyser/setup/
+[14:06:55] [Server thread/WARN]: [Geyser-Spigot] 
+[14:06:55] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:06:55] [Server thread/INFO]: [ChillSell] Loading server plugin ChillSell v1.0
+[14:06:55] [Server thread/INFO]: [ChillCore] Loading server plugin ChillCore v1.0
+[14:06:55] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:06:56] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:06:56] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:06:56] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:06:56] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[14:06:56] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[14:06:56] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:06:56] [Server thread/INFO]: Preparing level "world"
+[14:06:57] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:06:57] [Server thread/INFO]: Time elapsed: 385 ms
+[14:06:57] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[14:06:57] [Server thread/INFO]: Time elapsed: 82 ms
+[14:06:57] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[14:06:57] [Server thread/INFO]: Time elapsed: 95 ms
+[14:06:57] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
+[14:06:58] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.20-1.20.1 (763)
+[14:06:58] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[14:06:58] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
+[14:06:58] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[14:06:58] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[14:06:58] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:07:00] [Server thread/INFO]: [spark] Enabling spark v1.10.197
+[14:07:00] [Server thread/INFO]: [spark] Using Paper ServerTickStartEvent for tick monitoring
+[14:07:00] [Server thread/INFO]: [spark] Starting background profiler...
+[14:07:01] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: spark [1.10.197]
+[14:07:01] [Server thread/INFO]: [spark] Registered PlaceholderAPI placeholders
+[14:07:01] [Server thread/INFO]: [TAB] Enabling TAB v6.2.1
+[14:07:01] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.v1_20_R1.NMSImplementationProvider
+[14:07:01] [Server thread/INFO]: [TAB] Enabled in 586ms
+[14:07:01] [Server thread/INFO]: [ChillBoss] Enabling ChillBoss v5.0
+[14:07:02] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:07:02] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:07:02] [Server thread/INFO]: [ChillSell] Enabling ChillSell v1.0
+[14:07:02] [Server thread/INFO]: [ChillCore] Enabling ChillCore v1.0
+[14:07:02] [Server thread/INFO]: Preparing start region for dimension minecraft:world_lobby
+[14:07:03] [Server thread/INFO]: Time elapsed: 888 ms
+[14:07:03] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[14:07:03] [Server thread/INFO]: Running delayed init tasks
+[14:07:03] [Craft Scheduler Thread - 3 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:07:03] [Server thread/INFO]: Done (15.728s)! For help, type "help"
+[14:07:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[14:07:03] [Server thread/INFO]: 1 placeholder hook(s) registered!
+[14:07:04] [User Authenticator #0/INFO]: UUID of player luong is b43a138e-149b-3a50-8da5-d801311e2f6f
+[14:07:04] [TAB Processing Thread/INFO]: [TAB] [WARN] Player luong's group (none) is not in sorting list! Sorting list: owner,admin,mod,helper,builder,vip,default. Player will be sorted on the bottom.
+[14:07:04] [Netty Epoll Server IO #1/WARN]: [ViaBackwards] (1.17->1.16.4) Increased world height is NOT SUPPORTED for 1.16 players and below. They will see a void below y 0 and above 256. You can enable the `bedrock-at-y-0` config option to replace the air with a bedrock layer.
+[14:07:05] [Server thread/INFO]: luong lost connection: Disconnected
+[14:07:05] [Server thread/INFO]: luong [| ADMIN |] left the game
+[14:07:06] [User Authenticator #0/INFO]: UUID of player luong is b43a138e-149b-3a50-8da5-d801311e2f6f
+[14:07:07] [Server thread/INFO]: Preparing start region for dimension minecraft:world_boss
+[14:07:07] [Server thread/INFO]: Time elapsed: 102 ms
+[14:07:08] [TAB Processing Thread/INFO]: [TAB] [WARN] Player luong's group (none) is not in sorting list! Sorting list: owner,admin,mod,helper,builder,vip,default. Player will be sorted on the bottom.
+[14:07:08] [Server thread/INFO]: luong [| ADMIN |] joined the game
+[14:07:08] [Server thread/INFO]: luong[/[0:0:0:0:0:0:0:1]:43797] logged in with entity id 103 at ([world_lobby]0.0, 65.0, 0.0)
+[14:07:17] [Server thread/INFO]: luong issued server command: /login luong29
+[14:07:29] [Server thread/INFO]: luong issued server command: /givevp cungadmin
+[14:09:26] [Server thread/INFO]: luong issued server command: /gamemode creative
+[14:09:26] [Server thread/INFO]: [luong [| ADMIN |]: Set own game mode to Creative Mode]
+[14:10:04] [Server thread/INFO]: luong issued server command: /givevp fullgiapadmin
+[14:10:43] [Server thread/INFO]: Stopping server
+[14:10:43] [Server thread/INFO]: [ChillCore] Disabling ChillCore v1.0
+[14:10:43] [Server thread/INFO]: [ChillSell] Disabling ChillSell v1.0
+[14:10:43] [Server thread/INFO]: [ChillBoss] Disabling ChillBoss v5.0
+[14:10:43] [Server thread/INFO]: [TAB] Disabling TAB v6.2.1
+[14:10:43] [Server thread/INFO]: [TAB] Disabled in 4ms
+[14:10:43] [Server thread/INFO]: [spark] Disabling spark v1.10.197
+[14:10:43] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+[14:10:43] [Server thread/INFO]: [floodgate] Disabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:10:43] [Server thread/INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+[14:10:43] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.2
+[14:10:43] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.2
+[14:10:43] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[14:10:43] [Server thread/INFO]: Saving players
+[14:10:43] [Server thread/INFO]: luong lost connection: Server closed
+[14:10:43] [Server thread/INFO]: luong left the game
+[14:10:43] [Server thread/INFO]: Saving worlds
+[14:10:43] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:10:43] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[14:10:43] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[14:10:43] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[14:10:46] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world' in 2.85s
+[14:10:47] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:10:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[14:10:47] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[14:10:47] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[14:10:47] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[14:10:49] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world_nether' in 2.95s
+[14:10:50] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:10:50] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[14:10:50] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[14:10:50] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[14:10:50] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[14:11:04] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:11:06] [ServerMain/INFO]: Loaded 7 recipes
+[14:11:07] [Server thread/INFO]: Starting minecraft server version 1.20.1
+[14:11:07] [Server thread/INFO]: Loading properties
+[14:11:07] [Server thread/INFO]: This server is running Purpur version git-Purpur-2062 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: f6fd5f6 on HEAD)
+[14:11:08] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:11:08] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:11:08] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
+[14:11:10] [Server thread/WARN]: [Pufferfish] Will not enable SIMD! These optimizations are only safely supported on Java 17, Java 18, and Java 19.
+[14:11:10] [Server thread/INFO]: Default game type: SURVIVAL
+[14:11:10] [Server thread/INFO]: Generating keypair
+[14:11:11] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:11:11] [Server thread/INFO]: Using epoll channel type
+[14:11:11] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[14:11:11] [Server thread/INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
+[14:11:11] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:11:11] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss$1.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:11:11] [Server thread/ERROR]: Fatal error trying to convert ChillSell v1.0:me/chillmc/sell/ChillSell.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:11:12] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
+[14:11:12] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
+[14:11:13] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:11:13] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:11:14] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:11:14] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
+[14:11:14] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[14:11:14] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:11:15] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
+[14:11:15] [Server thread/INFO]: [floodgate] Took 926ms to boot Floodgate
+[14:11:15] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:11:15] [Server thread/INFO]: [spark] Loading server plugin spark v1.10.197
+[14:11:15] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.2.1
+[14:11:15] [Server thread/INFO]: [ChillBoss] Loading server plugin ChillBoss v5.0
+[14:11:15] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
+[14:11:15] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:11:15] [Server thread/WARN]: [Geyser-Spigot] 
+[14:11:15] [Server thread/WARN]: [Geyser-Spigot] This server appears to be running behind a BungeeCord proxy! Remove the Geyser plugin from this server and install Geyser only on your proxy.
+[14:11:15] [Server thread/WARN]: [Geyser-Spigot] Please visit the setup guide for help with configuring Geyser: https://geysermc.org/wiki/geyser/setup/
+[14:11:15] [Server thread/WARN]: [Geyser-Spigot] 
+[14:11:15] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:11:15] [Server thread/INFO]: [ChillSell] Loading server plugin ChillSell v1.0
+[14:11:15] [Server thread/INFO]: [ChillCore] Loading server plugin ChillCore v1.0
+[14:11:15] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:11:15] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:11:15] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:11:15] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:11:15] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[14:11:15] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[14:11:15] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:11:15] [Server thread/INFO]: Preparing level "world"
+[14:11:16] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:11:17] [Server thread/INFO]: Time elapsed: 698 ms
+[14:11:17] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[14:11:17] [Server thread/INFO]: Time elapsed: 205 ms
+[14:11:17] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[14:11:17] [Server thread/INFO]: Time elapsed: 146 ms
+[14:11:17] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
+[14:11:18] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.20-1.20.1 (763)
+[14:11:18] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[14:11:18] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
+[14:11:18] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[14:11:19] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[14:11:19] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:11:20] [Server thread/INFO]: [spark] Enabling spark v1.10.197
+[14:11:20] [Server thread/INFO]: [spark] Using Paper ServerTickStartEvent for tick monitoring
+[14:11:21] [Server thread/INFO]: [spark] Starting background profiler...
+[14:11:21] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: spark [1.10.197]
+[14:11:21] [Server thread/INFO]: [spark] Registered PlaceholderAPI placeholders
+[14:11:21] [Server thread/INFO]: [TAB] Enabling TAB v6.2.1
+[14:11:21] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.v1_20_R1.NMSImplementationProvider
+[14:11:22] [Server thread/INFO]: [TAB] Enabled in 486ms
+[14:11:22] [Server thread/INFO]: [ChillBoss] Enabling ChillBoss v5.0
+[14:11:22] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:11:22] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:11:22] [Server thread/INFO]: [ChillSell] Enabling ChillSell v1.0
+[14:11:22] [Server thread/INFO]: [ChillCore] Enabling ChillCore v1.0
+[14:11:22] [Server thread/INFO]: Preparing start region for dimension minecraft:world_lobby
+[14:11:23] [Server thread/INFO]: Time elapsed: 957 ms
+[14:11:23] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[14:11:24] [Server thread/INFO]: Running delayed init tasks
+[14:11:24] [Server thread/INFO]: Done (16.783s)! For help, type "help"
+[14:11:24] [Craft Scheduler Thread - 3 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:11:24] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[14:11:24] [Server thread/INFO]: 1 placeholder hook(s) registered!
+[14:11:25] [User Authenticator #0/INFO]: UUID of player luong is b43a138e-149b-3a50-8da5-d801311e2f6f
+[14:11:26] [TAB Processing Thread/INFO]: [TAB] [WARN] Player luong's group (none) is not in sorting list! Sorting list: owner,admin,mod,helper,builder,vip,default. Player will be sorted on the bottom.
+[14:11:26] [Netty Epoll Server IO #1/WARN]: [ViaBackwards] (1.17->1.16.4) Increased world height is NOT SUPPORTED for 1.16 players and below. They will see a void below y 0 and above 256. You can enable the `bedrock-at-y-0` config option to replace the air with a bedrock layer.
+[14:11:26] [Server thread/INFO]: luong [| ADMIN |] joined the game
+[14:11:26] [Server thread/INFO]: luong[/[0:0:0:0:0:0:0:1]:40899] logged in with entity id 77 at ([world_lobby]0.0, 65.0, 0.0)
+[14:11:28] [Server thread/INFO]: Preparing start region for dimension minecraft:world_boss
+[14:11:28] [Server thread/INFO]: Time elapsed: 208 ms
+[14:11:34] [Server thread/INFO]: luong issued server command: /login luong29
+[14:11:44] [Server thread/INFO]: luong issued server command: /boss
+[14:12:18] [Server thread/INFO]: luong issued server command: /gamemode survival
+[14:12:18] [Server thread/INFO]: [luong [| ADMIN |]: Set own game mode to Survival Mode]
+[14:12:21] [Server thread/INFO]: ====== [ TOP SÁT THƯƠNG BOSS BÍ ẨN ] ======
+[14:12:21] [Server thread/INFO]: #1 luong - 93599 dame (+10 Chìa Khóa Bí Ẩn)
+[14:12:21] [Server thread/INFO]: ==========================================
+[14:12:21] [Server thread/INFO]: Named entity EntitySkeletonWither['[BOSS] BÍ ẨN'/116, uuid='5320e0e8-8366-4dd2-aeed-3b3f147d125d', l='ServerLevel[world_boss]', x=-4.18, y=4.00, z=3.31, cpos=[-1, 0], tl=1050, v=true] died: [BOSS] BÍ ẨN was slain by luong [| ADMIN |] using [[ADMIN] KIẾM GỖ MẠNH NHẤT LỊCH SỬ]
+[14:12:41] [Server thread/INFO]: luong issued server command: /givevp cungadmin
+[14:13:50] [Server thread/INFO]: luong issued server command: /spawn
+[14:14:28] [Server thread/INFO]: Stopping server
+[14:14:28] [Server thread/INFO]: [ChillCore] Disabling ChillCore v1.0
+[14:14:28] [Server thread/INFO]: [ChillSell] Disabling ChillSell v1.0
+[14:14:28] [Server thread/INFO]: [ChillBoss] Disabling ChillBoss v5.0
+[14:14:28] [Server thread/INFO]: [TAB] Disabling TAB v6.2.1
+[14:14:28] [Server thread/INFO]: [TAB] Disabled in 9ms
+[14:14:28] [Server thread/INFO]: [spark] Disabling spark v1.10.197
+[14:14:28] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+[14:14:28] [Server thread/INFO]: [floodgate] Disabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:14:28] [Server thread/INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+[14:14:28] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.2
+[14:14:28] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.2
+[14:14:28] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[14:14:28] [Server thread/INFO]: Saving players
+[14:14:28] [Server thread/INFO]: luong lost connection: Server closed
+[14:14:28] [Server thread/INFO]: luong left the game
+[14:14:28] [Server thread/INFO]: Saving worlds
+[14:14:28] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:14:28] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[14:14:28] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[14:14:28] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[14:14:32] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world' in 3.86s
+[14:14:33] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:14:33] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[14:14:33] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[14:14:33] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[14:14:33] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[14:14:49] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:14:52] [ServerMain/INFO]: Loaded 7 recipes
+[14:14:53] [Server thread/INFO]: Starting minecraft server version 1.20.1
+[14:14:53] [Server thread/INFO]: Loading properties
+[14:14:53] [Server thread/INFO]: This server is running Purpur version git-Purpur-2062 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: f6fd5f6 on HEAD)
+[14:14:54] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:14:54] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:14:54] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
+[14:14:55] [Server thread/WARN]: [Pufferfish] Will not enable SIMD! These optimizations are only safely supported on Java 17, Java 18, and Java 19.
+[14:14:55] [Server thread/INFO]: Default game type: SURVIVAL
+[14:14:55] [Server thread/INFO]: Generating keypair
+[14:14:56] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:14:56] [Server thread/INFO]: Using epoll channel type
+[14:14:56] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[14:14:56] [Server thread/INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
+[14:14:57] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:14:57] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss$1.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:14:57] [Server thread/ERROR]: Fatal error trying to convert ChillSell v1.0:me/chillmc/sell/ChillSell.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:14:57] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
+[14:14:57] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
+[14:14:58] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:14:59] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:15:00] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:15:00] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
+[14:15:00] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[14:15:00] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:15:00] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
+[14:15:00] [Server thread/INFO]: [floodgate] Took 569ms to boot Floodgate
+[14:15:00] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:15:00] [Server thread/INFO]: [spark] Loading server plugin spark v1.10.197
+[14:15:00] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.2.1
+[14:15:00] [Server thread/INFO]: [ChillBoss] Loading server plugin ChillBoss v5.0
+[14:15:00] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
+[14:15:01] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:15:01] [Server thread/WARN]: [Geyser-Spigot] 
+[14:15:01] [Server thread/WARN]: [Geyser-Spigot] This server appears to be running behind a BungeeCord proxy! Remove the Geyser plugin from this server and install Geyser only on your proxy.
+[14:15:01] [Server thread/WARN]: [Geyser-Spigot] Please visit the setup guide for help with configuring Geyser: https://geysermc.org/wiki/geyser/setup/
+[14:15:01] [Server thread/WARN]: [Geyser-Spigot] 
+[14:15:01] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:15:01] [Server thread/INFO]: [ChillSell] Loading server plugin ChillSell v1.0
+[14:15:01] [Server thread/INFO]: [ChillCore] Loading server plugin ChillCore v1.0
+[14:15:01] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:15:01] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:15:01] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:15:01] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:15:01] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[14:15:01] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[14:15:01] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:15:01] [Server thread/INFO]: Preparing level "world"
+[14:15:02] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:15:02] [Server thread/INFO]: Time elapsed: 375 ms
+[14:15:02] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[14:15:02] [Server thread/INFO]: Time elapsed: 137 ms
+[14:15:02] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[14:15:02] [Server thread/INFO]: Time elapsed: 112 ms
+[14:15:02] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
+[14:15:03] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.20-1.20.1 (763)
+[14:15:03] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[14:15:03] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
+[14:15:03] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[14:15:04] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[14:15:04] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:15:05] [Server thread/INFO]: [spark] Enabling spark v1.10.197
+[14:15:05] [Server thread/INFO]: [spark] Using Paper ServerTickStartEvent for tick monitoring
+[14:15:05] [Server thread/INFO]: [spark] Starting background profiler...
+[14:15:06] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: spark [1.10.197]
+[14:15:06] [Server thread/INFO]: [spark] Registered PlaceholderAPI placeholders
+[14:15:06] [Server thread/INFO]: [TAB] Enabling TAB v6.2.1
+[14:15:06] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.v1_20_R1.NMSImplementationProvider
+[14:15:07] [Server thread/INFO]: [TAB] Enabled in 595ms
+[14:15:07] [Server thread/INFO]: [ChillBoss] Enabling ChillBoss v5.0
+[14:15:07] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:15:07] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:15:07] [Server thread/INFO]: [ChillSell] Enabling ChillSell v1.0
+[14:15:07] [Server thread/INFO]: [ChillCore] Enabling ChillCore v1.0
+[14:15:07] [Server thread/INFO]: Preparing start region for dimension minecraft:world_lobby
+[14:15:08] [Server thread/INFO]: Time elapsed: 689 ms
+[14:15:08] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[14:15:08] [Server thread/INFO]: Running delayed init tasks
+[14:15:08] [Server thread/INFO]: Done (15.389s)! For help, type "help"
+[14:15:08] [Craft Scheduler Thread - 3 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:15:08] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[14:15:08] [Server thread/INFO]: 1 placeholder hook(s) registered!
+[14:15:11] [Server thread/INFO]: Preparing start region for dimension minecraft:world_boss
+[14:15:11] [Server thread/INFO]: Time elapsed: 113 ms
+[14:15:42] [User Authenticator #0/INFO]: UUID of player luong is b43a138e-149b-3a50-8da5-d801311e2f6f
+[14:15:43] [TAB Processing Thread/INFO]: [TAB] [WARN] Player luong's group (none) is not in sorting list! Sorting list: owner,admin,mod,helper,builder,vip,default. Player will be sorted on the bottom.
+[14:15:43] [Netty Epoll Server IO #1/WARN]: [ViaBackwards] (1.17->1.16.4) Increased world height is NOT SUPPORTED for 1.16 players and below. They will see a void below y 0 and above 256. You can enable the `bedrock-at-y-0` config option to replace the air with a bedrock layer.
+[14:15:43] [Server thread/INFO]: luong [| ADMIN |] joined the game
+[14:15:43] [Server thread/INFO]: luong[/[0:0:0:0:0:0:0:1]:51573] logged in with entity id 269 at ([world_lobby]0.0, 65.0, 0.0)
+[14:15:47] [Server thread/INFO]: luong issued server command: /login luong29
+[14:16:10] [Server thread/INFO]: luong [| ADMIN |] has made the advancement [Surge Protector]
+[14:16:39] [Server thread/INFO]: luong issued server command: /sellgui
+[14:16:42] [Server thread/INFO]: Unknown command. Type "/help" for help.
+[14:16:45] [Server thread/INFO]: luong issued server command: /a
+[14:16:51] [Server thread/INFO]: luong issued server command: /ah sell 1
+[14:18:59] [Server thread/INFO]: Stopping server
+[14:18:59] [Server thread/INFO]: [ChillCore] Disabling ChillCore v1.0
+[14:18:59] [Server thread/INFO]: [ChillSell] Disabling ChillSell v1.0
+[14:18:59] [Server thread/INFO]: [ChillBoss] Disabling ChillBoss v5.0
+[14:18:59] [Server thread/INFO]: [TAB] Disabling TAB v6.2.1
+[14:18:59] [Server thread/INFO]: [TAB] Disabled in 7ms
+[14:18:59] [Server thread/INFO]: [spark] Disabling spark v1.10.197
+[14:18:59] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+[14:18:59] [Server thread/INFO]: [floodgate] Disabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:18:59] [Server thread/INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+[14:18:59] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.2
+[14:18:59] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.2
+[14:18:59] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[14:18:59] [Server thread/INFO]: Saving players
+[14:18:59] [Server thread/INFO]: luong lost connection: Server closed
+[14:18:59] [Server thread/INFO]: luong left the game
+[14:18:59] [Server thread/INFO]: Saving worlds
+[14:18:59] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:18:59] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[14:18:59] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[14:18:59] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[14:19:02] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world' in 3.42s
+[14:19:03] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:19:03] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[14:19:03] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[14:19:03] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[14:19:03] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[14:19:06] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world_nether' in 2.97s
+[14:19:19] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:19:22] [ServerMain/INFO]: Loaded 7 recipes
+[14:19:23] [Server thread/INFO]: Starting minecraft server version 1.20.1
+[14:19:23] [Server thread/INFO]: Loading properties
+[14:19:23] [Server thread/INFO]: This server is running Purpur version git-Purpur-2062 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: f6fd5f6 on HEAD)
+[14:19:24] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:19:24] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:19:24] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
+[14:19:26] [Server thread/WARN]: [Pufferfish] Will not enable SIMD! These optimizations are only safely supported on Java 17, Java 18, and Java 19.
+[14:19:26] [Server thread/INFO]: Default game type: SURVIVAL
+[14:19:26] [Server thread/INFO]: Generating keypair
+[14:19:26] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:19:26] [Server thread/INFO]: Using epoll channel type
+[14:19:26] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[14:19:26] [Server thread/INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
+[14:19:27] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:19:27] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss$1.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:19:27] [Server thread/ERROR]: Fatal error trying to convert ChillSell v1.0:me/chillmc/sell/ChillSell.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:19:27] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
+[14:19:27] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
+[14:19:28] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:19:29] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:19:29] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:19:29] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
+[14:19:29] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[14:19:30] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:19:30] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
+[14:19:30] [Server thread/INFO]: [floodgate] Took 603ms to boot Floodgate
+[14:19:30] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:19:30] [Server thread/INFO]: [spark] Loading server plugin spark v1.10.197
+[14:19:30] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.2.1
+[14:19:30] [Server thread/INFO]: [ChillBoss] Loading server plugin ChillBoss v5.0
+[14:19:30] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
+[14:19:30] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:19:30] [Server thread/WARN]: [Geyser-Spigot] 
+[14:19:30] [Server thread/WARN]: [Geyser-Spigot] This server appears to be running behind a BungeeCord proxy! Remove the Geyser plugin from this server and install Geyser only on your proxy.
+[14:19:30] [Server thread/WARN]: [Geyser-Spigot] Please visit the setup guide for help with configuring Geyser: https://geysermc.org/wiki/geyser/setup/
+[14:19:30] [Server thread/WARN]: [Geyser-Spigot] 
+[14:19:30] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:19:30] [Server thread/INFO]: [ChillSell] Loading server plugin ChillSell v1.0
+[14:19:30] [Server thread/INFO]: [ChillCore] Loading server plugin ChillCore v1.0
+[14:19:30] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:19:30] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:19:30] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:19:30] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:19:30] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[14:19:30] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[14:19:30] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:19:30] [Server thread/INFO]: Preparing level "world"
+[14:19:31] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:19:32] [Server thread/INFO]: Time elapsed: 392 ms
+[14:19:32] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[14:19:32] [Server thread/INFO]: Time elapsed: 116 ms
+[14:19:32] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[14:19:32] [Server thread/INFO]: Time elapsed: 148 ms
+[14:19:32] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
+[14:19:33] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.20-1.20.1 (763)
+[14:19:33] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[14:19:33] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
+[14:19:33] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[14:19:33] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[14:19:33] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:19:34] [Server thread/INFO]: [spark] Enabling spark v1.10.197
+[14:19:35] [Server thread/INFO]: [spark] Using Paper ServerTickStartEvent for tick monitoring
+[14:19:35] [Server thread/INFO]: [spark] Starting background profiler...
+[14:19:36] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: spark [1.10.197]
+[14:19:36] [Server thread/INFO]: [spark] Registered PlaceholderAPI placeholders
+[14:19:36] [Server thread/INFO]: [TAB] Enabling TAB v6.2.1
+[14:19:36] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.v1_20_R1.NMSImplementationProvider
+[14:19:37] [Server thread/INFO]: [TAB] Enabled in 693ms
+[14:19:37] [Server thread/INFO]: [ChillBoss] Enabling ChillBoss v5.0
+[14:19:37] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:19:37] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:19:37] [Server thread/INFO]: [ChillSell] Enabling ChillSell v1.0
+[14:19:37] [Server thread/INFO]: [ChillCore] Enabling ChillCore v1.0
+[14:19:37] [Server thread/INFO]: Preparing start region for dimension minecraft:world_lobby
+[14:19:38] [Server thread/INFO]: Time elapsed: 860 ms
+[14:19:38] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[14:19:38] [Server thread/INFO]: Running delayed init tasks
+[14:19:38] [Server thread/INFO]: Done (15.808s)! For help, type "help"
+[14:19:38] [Craft Scheduler Thread - 3 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:19:38] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[14:19:38] [Server thread/INFO]: 1 placeholder hook(s) registered!
+[14:19:42] [Server thread/INFO]: Preparing start region for dimension minecraft:world_boss
+[14:19:42] [Server thread/INFO]: Time elapsed: 92 ms
+[14:20:05] [Server thread/INFO]: Stopping server
+[14:20:05] [Server thread/INFO]: [ChillCore] Disabling ChillCore v1.0
+[14:20:05] [Server thread/INFO]: [ChillSell] Disabling ChillSell v1.0
+[14:20:05] [Server thread/INFO]: [ChillBoss] Disabling ChillBoss v5.0
+[14:20:05] [Server thread/INFO]: [TAB] Disabling TAB v6.2.1
+[14:20:05] [Server thread/INFO]: [TAB] Disabled in 2ms
+[14:20:05] [Server thread/INFO]: [spark] Disabling spark v1.10.197
+[14:20:05] [Server thread/INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+[14:20:05] [Server thread/INFO]: [floodgate] Disabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:20:05] [Server thread/INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+[14:20:05] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.2
+[14:20:05] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.2
+[14:20:05] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[14:20:05] [Server thread/INFO]: Saving players
+[14:20:05] [Server thread/INFO]: Saving worlds
+[14:20:05] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:20:05] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[14:20:05] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[14:20:05] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[14:20:11] [Server thread/INFO]: [ChunkHolderManager] Saved 529 block chunks, 529 entity chunks, 0 poi chunks in world 'world' in 6.06s
+[14:20:11] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:20:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[14:20:11] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[14:20:11] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[14:20:11] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[14:20:30] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:20:32] [ServerMain/INFO]: Loaded 7 recipes
+[14:20:33] [Server thread/INFO]: Starting minecraft server version 1.20.1
+[14:20:33] [Server thread/INFO]: Loading properties
+[14:20:33] [Server thread/INFO]: This server is running Purpur version git-Purpur-2062 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: f6fd5f6 on HEAD)
+[14:20:34] [Server thread/INFO]: Using 4 threads for Netty based IO
+[14:20:35] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[14:20:35] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
+[14:20:36] [Server thread/WARN]: [Pufferfish] Will not enable SIMD! These optimizations are only safely supported on Java 17, Java 18, and Java 19.
+[14:20:36] [Server thread/INFO]: Default game type: SURVIVAL
+[14:20:36] [Server thread/INFO]: Generating keypair
+[14:20:36] [Server thread/INFO]: Starting Minecraft server on *:25565
+[14:20:36] [Server thread/INFO]: Using epoll channel type
+[14:20:36] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[14:20:36] [Server thread/INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
+[14:20:37] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:20:37] [Server thread/ERROR]: Fatal error trying to convert ChillBoss v5.0:me/chillmc/boss/ChillBoss$1.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:20:37] [Server thread/ERROR]: Fatal error trying to convert ChillSell v1.0:me/chillmc/sell/ChillSell.class
+java.lang.IllegalArgumentException: Unsupported class file major version 69
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:199) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:180) ~[asm-9.5.jar:9.5]
+	at org.objectweb.asm.ClassReader.<init>(ClassReader.java:166) ~[asm-9.5.jar:9.5]
+	at org.bukkit.craftbukkit.v1_20_R1.util.Commodore.convert(Commodore.java:171) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.util.CraftMagicNumbers.processClass(CraftMagicNumbers.java:403) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.plugin.java.PluginClassLoader.findClass(PluginClassLoader.java:209) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:557) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass0(PluginClassLoader.java:157) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at org.bukkit.plugin.java.PluginClassLoader.loadClass(PluginClassLoader.java:152) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:490) ~[?:?]
+	at java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.lang.Class.forName(Class.java:547) ~[?:?]
+	at org.bukkit.plugin.java.PluginClassLoader.<init>(PluginClassLoader.java:78) ~[purpur-api-1.20.1-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:123) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProvider.createInstance(SpigotPluginProvider.java:35) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.strategy.modern.ModernPluginLoadingStrategy.loadProviders(ModernPluginLoadingStrategy.java:116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.storage.SimpleProviderStorage.enter(SimpleProviderStorage.java:39) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at io.papermc.paper.plugin.entrypoint.LaunchEntryPointHandler.enter(LaunchEntryPointHandler.java:36) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at org.bukkit.craftbukkit.v1_20_R1.CraftServer.loadPlugins(CraftServer.java:524) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:310) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1116) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:322) ~[purpur-1.20.1.jar:git-Purpur-2062]
+	at java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[14:20:37] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
+[14:20:37] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
+[14:20:38] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[14:20:38] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[14:20:39] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[14:20:39] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
+[14:20:39] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[14:20:39] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:20:40] [Server thread/WARN]: [floodgate] en_ is not a supported Floodgate language.
+[14:20:40] [Server thread/INFO]: [floodgate] Took 581ms to boot Floodgate
+[14:20:40] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[14:20:40] [Server thread/INFO]: [spark] Loading server plugin spark v1.10.197
+[14:20:40] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.2.1
+[14:20:40] [Server thread/INFO]: [ChillBoss] Loading server plugin ChillBoss v5.0
+[14:20:40] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
+[14:20:40] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:20:40] [Server thread/WARN]: [Geyser-Spigot] 
+[14:20:40] [Server thread/WARN]: [Geyser-Spigot] This server appears to be running behind a BungeeCord proxy! Remove the Geyser plugin from this server and install Geyser only on your proxy.
+[14:20:40] [Server thread/WARN]: [Geyser-Spigot] Please visit the setup guide for help with configuring Geyser: https://geysermc.org/wiki/geyser/setup/
+[14:20:40] [Server thread/WARN]: [Geyser-Spigot] 
+[14:20:40] [Server thread/WARN]: [Geyser-Spigot] *********************************************
+[14:20:40] [Server thread/INFO]: [ChillSell] Loading server plugin ChillSell v1.0
+[14:20:40] [Server thread/INFO]: [ChillCore] Loading server plugin ChillCore v1.0
+[14:20:40] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[14:20:40] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[14:20:40] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:20:40] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[14:20:40] [Server thread/WARN]: Whilst this makes it possible to use BungeeCord, unless access to your server is properly restricted, it also opens up the ability for hackers to connect with any username they choose.
+[14:20:40] [Server thread/WARN]: Please see http://www.spigotmc.org/wiki/firewall-guide/ for further information.
+[14:20:40] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[14:20:40] [Server thread/INFO]: Preparing level "world"
+[14:20:41] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:20:42] [Server thread/INFO]: Time elapsed: 342 ms
+[14:20:42] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[14:20:42] [Server thread/INFO]: Time elapsed: 90 ms
+[14:20:42] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[14:20:42] [Server thread/INFO]: Time elapsed: 89 ms
+[14:20:42] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
+[14:20:42] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.20-1.20.1 (763)
+[14:20:43] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[14:20:43] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
+[14:20:43] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[14:20:43] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[14:20:43] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[14:20:44] [Server thread/INFO]: [spark] Enabling spark v1.10.197
+[14:20:44] [Server thread/INFO]: [spark] Using Paper ServerTickStartEvent for tick monitoring
+[14:20:45] [Server thread/INFO]: [spark] Starting background profiler...
+[14:20:46] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: spark [1.10.197]
+[14:20:46] [Server thread/INFO]: [spark] Registered PlaceholderAPI placeholders
+[14:20:46] [Server thread/INFO]: [TAB] Enabling TAB v6.2.1
+[14:20:46] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.v1_20_R1.NMSImplementationProvider
+[14:20:47] [Server thread/INFO]: [TAB] Enabled in 864ms
+[14:20:47] [Server thread/INFO]: [ChillBoss] Enabling ChillBoss v5.0
+[14:20:47] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:20:47] [Server thread/INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
+[14:20:47] [Server thread/INFO]: [ChillSell] Enabling ChillSell v1.0
+[14:20:47] [Server thread/INFO]: [ChillCore] Enabling ChillCore v1.0
+[14:20:47] [Server thread/INFO]: Preparing start region for dimension minecraft:world_lobby
+[14:20:48] [Server thread/INFO]: Time elapsed: 759 ms
+[14:20:48] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[14:20:48] [Server thread/INFO]: Running delayed init tasks
+[14:20:48] [Server thread/INFO]: Done (15.042s)! For help, type "help"
+[14:20:48] [Craft Scheduler Thread - 3 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[14:20:48] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[14:20:48] [Server thread/INFO]: 1 placeholder hook(s) registered!
+[14:20:49] [User Authenticator #0/INFO]: UUID of player luong is b43a138e-149b-3a50-8da5-d801311e2f6f
+[14:20:50] [Netty Epoll Server IO #1/WARN]: [ViaBackwards] (1.17->1.16.4) Increased world height is NOT SUPPORTED for 1.16 players and below. They will see a void below y 0 and above 256. You can enable the `bedrock-at-y-0` config option to replace the air with a bedrock layer.
+[14:20:50] [TAB Processing Thread/INFO]: [TAB] [WARN] Player luong's group (none) is not in sorting list! Sorting list: owner,admin,mod,helper,builder,vip,default. Player will be sorted on the bottom.
+[14:20:50] [Server thread/INFO]: luong [| ADMIN |] joined the game
+[14:20:50] [Server thread/INFO]: luong[/[0:0:0:0:0:0:0:1]:36837] logged in with entity id 70 at ([world_lobby]0.0, 65.0, 0.0)
+[14:20:52] [Server thread/INFO]: Preparing start region for dimension minecraft:world_boss
+[14:20:52] [Server thread/INFO]: Time elapsed: 84 ms
+[14:22:58] [Server thread/INFO]: luong issued server command: /login luong29
+[14:23:06] [Server thread/INFO]: luong issued server command: /quai
+[14:23:19] [Server thread/INFO]: luong issued server command: /thoatsinhton
+[14:23:43] [Server thread/INFO]: luong issued server command: /gamemode creation
+[14:23:52] [Server thread/INFO]: luong issued server command: /gamemode creative
+[14:23:52] [Server thread/INFO]: [luong [| ADMIN |]: Set own game mode to Creative Mode]
+[14:24:08] [Server thread/INFO]: luong issued server command: /givevp fullgiapadmin
+[14:24:24] [Server thread/INFO]: luong issued server command: /givevp kiemadmin
+[14:24:32] [Server thread/INFO]: luong issued server command: /givevp cungadmin
+[14:25:06] [Server thread/INFO]: luong issued server command: /gamemode survival
+[14:25:06] [Server thread/INFO]: [luong [| ADMIN |]: Set own game mode to Survival Mode]
+[14:25:49] [Server thread/INFO]: luong issued server command: /xoacapdcsuaspawn
+[14:26:47] [Server thread/INFO]: luong issued server command: /xp 100000
+[14:26:56] [Server thread/INFO]: luong issued server command: /xp 10
+[14:27:05] [Server thread/INFO]: luong issued server command: /xp @p
+[14:29:02] [Server thread/INFO]: luong issued server command: /spawn
+[14:29:09] [Server thread/INFO]: luong issued server command: /spawn
+[14:29:26] [Server thread/INFO]: Villager EntityVillager['Đồ Ăn'/189, uuid='1dc0edad-dfed-4dab-b3ae-bd8d9342244e', l='ServerLevel[world]', x=-196.66, y=63.00, z=41.36, cpos=[-13, 2], tl=2202564, v=true] was struck by lightning EntityLightning['Lightning Bolt'/2299, uuid='1346fdc3-2c1b-4ea7-8489-0a3b896663f5', l='ServerLevel[world]', x=-194.48, y=64.77, z=40.00, cpos=[-13, 2], tl=1, v=true].
+[14:29:26] [Server thread/INFO]: Villager EntityVillager['Quà Tân Thủ'/190, uuid='0a3192d2-50a4-475f-b440-2e5c901efe16', l='ServerLevel[world]', x=-194.51, y=63.00, z=41.31, cpos=[-13, 2], tl=2136972, v=true] was struck by lightning EntityLightning['Lightning Bolt'/2299, uuid='1346fdc3-2c1b-4ea7-8489-0a3b896663f5', l='ServerLevel[world]', x=-194.48, y=64.77, z=40.00, cpos=[-13, 2], tl=1, v=true].
+[14:30:17] [Server thread/INFO]: luong issued server command: /gamemode creative
+[14:30:17] [Server thread/INFO]: [luong [| ADMIN |]: Set own game mode to Creative Mode]

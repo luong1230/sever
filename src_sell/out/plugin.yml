@@ -1,0 +1,8 @@
+name: ChillSell
+version: 1.0
+main: me.chillmc.sell.ChillSell
+api-version: 1.20
+softdepend: [Vault]
+commands:
+  sellgui:
+    description: Mo giao dien ban do nhanh

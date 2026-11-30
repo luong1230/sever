@@ -3,33 +3,39 @@ version: 5.0
 main: me.chillmc.boss.ChillBoss
 api-version: 1.20
 commands:
-  quaivat:
-    description: Vao khu quai vat
+  tiengviet:
+    description: tiengviet
+  tienganh:
+    description: tienganh
+  helpchillmc:
+    description: helpchillmc
+  quai:
+    description: quai
   boss:
-    description: Join boss arena
-  back:
-    description: Quay lai
-  setbingo:
-    description: Dat tuong bi ngo
-  xoasetbingo:
-    description: Xoa tuong bi ngo
-  givebingo:
-    description: Trao chia khoa bi ngo
+    description: boss
+  quayruong:
+    description: quayruong
+  randomchest:
+    description: randomchest
+  xemruongquai:
+    description: xemruongquai
+  viewchestboss:
+    description: viewchestboss
+  setruongbian:
+    description: setruongbian
+  taoboss:
+    description: taoboss
+  spawnboss:
+    description: spawnboss
+  givevp:
+    description: givevp
   capdcsuaspawn:
-    description: Cap quyen sua spawn
+    description: capdcsuaspawn
   xoadcsuaspawn:
-    description: Xoa quyen sua spawn
-  xaytuonggame:
-    description: Xay tuong game tren cao
-  xoatuonggame:
-    description: Xoa tuong game
-  taohoathan:
-    description: Tao hoa than Admin
-  xoahoathan:
-    description: Xoa hoa than Admin
+    description: xoadcsuaspawn
 
-  xoaboss:
-    description: Xoa boss theo ten
+  tv:
+    description: tv
 
-  givekiembingo:
-    description: Nhan Kiem Bi Ngo
+  ta:
+    description: ta
