@@ -23,3 +23,10 @@ commands:
     description: Xay tuong game tren cao
   xoatuonggame:
     description: Xoa tuong game
+  taohoathan:
+    description: Tao hoa than Admin
+  xoahoathan:
+    description: Xoa hoa than Admin
+
+  xoaboss:
+    description: Xoa boss theo ten

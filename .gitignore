@@ -1,1 +1,6 @@
 chillmc_backup.zip
+
+node_modules/
+web_clone/node_modules/
+src_boss/out/
+*.log
