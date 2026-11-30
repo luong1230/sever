@@ -1739,5 +1739,11 @@
     },
     "done": true
   },
+  "minecraft:recipes/combat/arrow": {
+    "criteria": {
+      "has_feather": "2026-11-30 06:02:15 +0000"
+    },
+    "done": true
+  },
   "DataVersion": 3465
 }

@@ -30,3 +30,6 @@ commands:
 
   xoaboss:
     description: Xoa boss theo ten
+
+  givekiembingo:
+    description: Nhan Kiem Bi Ngo

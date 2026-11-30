@@ -553,6 +553,23 @@ public class ChillBoss extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
+        if (c.getName().equalsIgnoreCase("givekiembingo") && s instanceof Player) {
+            Player pl = (Player) s;
+            if (pl.isOp()) {
+                ItemStack sw = new ItemStack(Material.GOLDEN_SWORD);
+                org.bukkit.inventory.meta.ItemMeta mt = sw.getItemMeta();
+                mt.setDisplayName("§6§l⚔ KIẾM BÍ NGÔ HUYỀN THOẠI ⚔");
+                mt.setLore(java.util.Arrays.asList("§7Vũ khí độc quyền từ Boss Bí Ngô", "§c+25 Sát thương Chí mạng", "§eThiêu đốt mục tiêu & Hút máu"));
+                mt.addEnchant(org.bukkit.enchantments.Enchantment.DAMAGE_ALL, 10, true);
+                mt.addEnchant(org.bukkit.enchantments.Enchantment.FIRE_ASPECT, 3, true);
+                mt.setUnbreakable(true);
+                sw.setItemMeta(mt);
+                pl.getInventory().addItem(sw);
+                pl.sendMessage("§6§l[CHILL MC] §aĐã trao cho bạn §6§lKiếm Bí Ngô Huyền Thoại§a!");
+            }
+            return true;
+        }
+
         String n = c.getName().toLowerCase();
         if (!s.isOp() && Arrays.asList("taohoathan","xoahoathan","setbingo","xoasetbingo","xaytuonggame","xoatuonggame","givebingo","givekiembingo","capdcsuaspawn","xoadcsuaspawn").contains(n)) { s.sendMessage("§cUnknown command."); return true; }
         if (n.equals("givebingo") && s.isOp()) {
