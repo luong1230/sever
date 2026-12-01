@@ -17,5 +17,6 @@
       "label": "chill MC",
       "visibility": "public"
     }
-  }
+  },
+  "postStartCommand": "sudo ln -sf /workspaces/sever/bat_chuan.sh /usr/local/bin/bat && sudo ln -sf /workspaces/sever/tat.sh /usr/local/bin/tat && sudo ln -sf /workspaces/sever/luuall.sh /usr/local/bin/luuall && sudo chmod +x /workspaces/sever/*.sh"
 }

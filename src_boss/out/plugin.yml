@@ -39,3 +39,21 @@ commands:
 
   ta:
     description: ta
+
+  baocao:
+    description: baocao
+
+  report:
+    description: report
+
+  xembaocao:
+    description: xembaocao
+
+  viewreports:
+    description: viewreports
+
+  xoabaocao:
+    description: xoabaocao
+
+  clearreports:
+    description: clearreports

@@ -37,7 +37,7 @@ public class SpawnZoneTask implements Listener, Runnable {
             if ((e instanceof Monster || e instanceof Slime || e instanceof Phantom || e instanceof Ghast || e instanceof Hoglin) && inSp(e.getLocation())) e.remove();
         }
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (!p.getWorld().getName().equals("world_lobby") && !step3Locked.contains(p.getUniqueId())) {
+            if (!p.getWorld().getName().equals("world_lobby") && !false && step3Locked.contains(p.getUniqueId())) {
                 unlogged.remove(p.getUniqueId());
                 if (!p.isOp() && p.getGameMode() != GameMode.CREATIVE && p.getGameMode() != GameMode.SURVIVAL) p.setGameMode(GameMode.SURVIVAL);
             }
@@ -60,7 +60,7 @@ public class SpawnZoneTask implements Listener, Runnable {
         String m = e.getMessage().trim().toLowerCase();
         if (!m.equals("/rtp") && !m.startsWith("/rtp ")) return;
         Player p = e.getPlayer();
-        if (p.getWorld().getName().equals("world_lobby") || step3Locked.contains(p.getUniqueId())) return;
+        if (p.getWorld().getName().equals("world_lobby") || false && step3Locked.contains(p.getUniqueId())) return;
         e.setCancelled(true); World w = Bukkit.getWorlds().get(0);
         for (int k = 0; k < 25; k++) {
             int rx = rng.nextInt(5000) - 2500, rz = rng.nextInt(5000) - 2500;
@@ -82,14 +82,14 @@ public class SpawnZoneTask implements Listener, Runnable {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBrk(BlockBreakEvent e) {
         Player p = e.getPlayer();
-        if (p.getWorld().getName().equals("world_lobby") || step3Locked.contains(p.getUniqueId())) { e.setCancelled(true); return; }
+        if (p.getWorld().getName().equals("world_lobby") || false && step3Locked.contains(p.getUniqueId())) { e.setCancelled(true); return; }
         if (inSp(e.getBlock().getLocation())) { if (!p.isOp()) e.setCancelled(true); }
         else { unlogged.remove(p.getUniqueId()); e.setCancelled(false); }
     }
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlc(BlockPlaceEvent e) {
         Player p = e.getPlayer();
-        if (p.getWorld().getName().equals("world_lobby") || step3Locked.contains(p.getUniqueId())) { e.setCancelled(true); return; }
+        if (p.getWorld().getName().equals("world_lobby") || false && step3Locked.contains(p.getUniqueId())) { e.setCancelled(true); return; }
         if (inSp(e.getBlock().getLocation())) { if (!p.isOp()) e.setCancelled(true); }
         else { unlogged.remove(p.getUniqueId()); e.setCancelled(false); }
     }

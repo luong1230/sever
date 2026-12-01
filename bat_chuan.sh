@@ -1,4 +1,5 @@
 #!/bin/bash
+mkdir -p ~/.config/ngrok && cp /workspaces/sever/.ngrok/ngrok.yml ~/.config/ngrok/ngrok.yml 2>/dev/null
 pkill -f server.jar 2>/dev/null
 pkill -f bungee.jar 2>/dev/null
 pkill -f ngrok 2>/dev/null
@@ -17,10 +18,13 @@ fi
 setsid python3 -m http.server 8081 --bind 127.0.0.1 >/dev/null 2>&1 < /dev/null &
 
 sleep 4
-gh codespace ports visibility 8081:public -c "$CODESPACE_NAME" >/dev/null 2>&1
-gh codespace ports visibility 4040:public -c "$CODESPACE_NAME" >/dev/null 2>&1
-gh codespace ports visibility 8082:public -c "$CODESPACE_NAME" >/dev/null 2>&1
 
 echo "=== DA BAT FULL SERVER & HIEN DU CONG 8081, 4040, 8082 ==="
 echo "Eaglercraft: wss://angles-irk-richness.ngrok-free.dev"
 grep -rhoE "[a-zA-Z0-9.-]+\.ply\.gg:[0-9]+|[0-9]+\.tcp\.[a-z0-9.-]+:[0-9]+" /tmp/playit.log 2>/dev/null | tail -n 1 | awk '{print "MCPE (Playit): " $1}'
+
+if [ -n "$CODESPACE_NAME" ] && command -v gh >/dev/null 2>&1; then
+  nohup gh codespace ports forward 8081:8081 4040:4040 8082:8082 -c "$CODESPACE_NAME" >/tmp/gh_ports.log 2>&1 &
+  sleep 2
+  gh codespace ports visibility 8081:public 4040:public 8082:public -c "$CODESPACE_NAME" >/dev/null 2>&1 &
+fi

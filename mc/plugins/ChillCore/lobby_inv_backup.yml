@@ -105,3 +105,533 @@ e54a8377-5c25-30ec-92b6-5d9ae458824d:
   - null
   - null
   - null
+b43a138e-149b-3a50-8da5-d801311e2f6f:
+  saved: true
+  inv:
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: WOODEN_SWORD
+    meta:
+      ==: ItemMeta
+      meta-type: UNSPECIFIC
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"[ADMIN]
+        "},{"bold":true,"italic":false,"color":"red","text":"KIẾM GỖ MẠNH NHẤT LỊCH
+        SỬ"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Tuyệt
+        tác tối thượng của "},{"bold":true,"italic":false,"color":"red","text":"ADMIN
+        HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"✦
+        Phù phép: "},{"italic":false,"color":"red","text":"Sắc Bén 1000 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"red","text":"Hại Thây Ma 1000 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"red","text":"Hại Chân Đốt 1000"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"✦
+        Uy lực: "},{"italic":false,"color":"gold","text":"Lửa 100 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"aqua","text":"Bật Lùi 50 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"green","text":"Nhặt 100 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"light_purple","text":"Quét Cạnh 100"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"✦
+        Thuộc tính: "},{"italic":false,"color":"red","text":"+1000 Sức Mạnh "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"aqua","text":"Chém Liên Thanh Không Độ Trễ"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"✦
+        Tuyệt kỹ: "},{"italic":false,"color":"yellow","text":"Giáng Sét Thiên Lôi
+        mỗi đòn đánh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"✦
+        Độ bền: "},{"italic":false,"color":"green","text":"Không Thể Phá Hủy (Vĩnh
+        Viễn)"}],"text":""}'
+      enchants:
+        DAMAGE_ARTHROPODS: 1000
+        FIRE_ASPECT: 100
+        KNOCKBACK: 50
+        LOOT_BONUS_MOBS: 100
+        MENDING: 1
+        DAMAGE_ALL: 1000
+        DAMAGE_UNDEAD: 1000
+        SWEEPING_EDGE: 100
+        DURABILITY: 100
+      attribute-modifiers:
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 1000.0
+          name: god_atk
+          slot: HAND
+          uuid: 97216bd4-5bc7-4cb0-885b-35dc106479eb
+          operation: 0
+        GENERIC_ATTACK_SPEED:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 4.0
+          name: god_spd
+          slot: HAND
+          uuid: 92cbb3b9-98be-4569-bdb7-d80a0308eb5e
+          operation: 0
+      Unbreakable: true
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: BOW
+    meta:
+      ==: ItemMeta
+      meta-type: UNSPECIFIC
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"[ADMIN]
+        "},{"bold":true,"italic":false,"color":"yellow","text":"THẦN CUNG THIÊN LÔI
+        HỎA NGỤC"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Thần
+        binh tối thượng của "},{"bold":true,"italic":false,"color":"red","text":"ADMIN
+        HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"✦
+        Phù phép: "},{"italic":false,"color":"red","text":"Sức Mạnh 1000 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"gold","text":"Lửa 100 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"aqua","text":"Bật Lùi 50 "},{"italic":false,"color":"gray","text":"|
+        "},{"italic":false,"color":"green","text":"Vô Hạn"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"yellow","text":"✦
+        Tuyệt kỹ: "},{"italic":false,"color":"yellow","text":"Giáng 3 Tia Sét "},{"italic":false,"color":"gray","text":"+
+        "},{"italic":false,"color":"red","text":"Thiêu Đốt Lửa Địa Ngục"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"✦
+        Độ bền: "},{"italic":false,"color":"green","text":"Không Thể Phá Hủy (Vĩnh
+        Viễn)"}],"text":""}'
+      enchants:
+        ARROW_FIRE: 100
+        ARROW_INFINITE: 1
+        MENDING: 1
+        ARROW_DAMAGE: 1000
+        ARROW_KNOCKBACK: 50
+        DURABILITY: 100
+      Unbreakable: true
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: TORCH
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_BOOTS
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"dark_gray","text":"[ADMIN]
+        GIÀY VEST HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        5 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: FEET
+          uuid: b2c93e7b-e311-474a-9e96-d846c80a007f
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 5.0
+          name: adm_atk
+          slot: FEET
+          uuid: 88604639-f940-443c-961c-09b9820e6bd6
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 4.0
+          name: adm_arm
+          slot: FEET
+          uuid: a553e566-3c0b-4b20-a2fa-56ae43516b01
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 12
+        BLUE: 15
+        GREEN: 12
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_LEGGINGS
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"dark_gray","text":"[ADMIN]
+        QUẦN VEST HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        10 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: LEGS
+          uuid: b1ea08ee-eb47-41a8-8932-7c7730d6c746
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 10.0
+          name: adm_atk
+          slot: LEGS
+          uuid: 45ae65ef-94a6-4e0a-b73f-dd022916b7eb
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 6.0
+          name: adm_arm
+          slot: LEGS
+          uuid: dab32d75-2e2c-43ca-b4d3-aa36a9cca663
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 12
+        BLUE: 15
+        GREEN: 12
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_CHESTPLATE
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"dark_gray","text":"[ADMIN]
+        ÁO VEST HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        20 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: CHEST
+          uuid: 4d95c96b-19fa-4f53-b670-23103ee78ede
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 20.0
+          name: adm_atk
+          slot: CHEST
+          uuid: 0e825f4d-1c76-4a34-93c3-3f6ec0206653
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 8.0
+          name: adm_arm
+          slot: CHEST
+          uuid: 677f6c41-196f-48f9-963d-9e2921fa3e91
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 12
+        BLUE: 15
+        GREEN: 12
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_HELMET
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"[ADMIN]
+        MŨ MẶT NẠ HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        15 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: HEAD
+          uuid: 6730a8ba-3676-4fa7-af1b-62f0f6cf035b
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 15.0
+          name: adm_atk
+          slot: HEAD
+          uuid: d96ce1df-e617-4378-b365-0cc3822ad393
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 5.0
+          name: adm_arm
+          slot: HEAD
+          uuid: ed2962ff-9ba0-43c8-9f5a-e2c5bdb044dd
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 255
+        BLUE: 255
+        GREEN: 255
+  - null
+  armor:
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_BOOTS
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"dark_gray","text":"[ADMIN]
+        GIÀY VEST HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        5 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: FEET
+          uuid: b2c93e7b-e311-474a-9e96-d846c80a007f
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 5.0
+          name: adm_atk
+          slot: FEET
+          uuid: 88604639-f940-443c-961c-09b9820e6bd6
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 4.0
+          name: adm_arm
+          slot: FEET
+          uuid: a553e566-3c0b-4b20-a2fa-56ae43516b01
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 12
+        BLUE: 15
+        GREEN: 12
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_LEGGINGS
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"dark_gray","text":"[ADMIN]
+        QUẦN VEST HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        10 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: LEGS
+          uuid: b1ea08ee-eb47-41a8-8932-7c7730d6c746
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 10.0
+          name: adm_atk
+          slot: LEGS
+          uuid: 45ae65ef-94a6-4e0a-b73f-dd022916b7eb
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 6.0
+          name: adm_arm
+          slot: LEGS
+          uuid: dab32d75-2e2c-43ca-b4d3-aa36a9cca663
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 12
+        BLUE: 15
+        GREEN: 12
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_CHESTPLATE
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"dark_gray","text":"[ADMIN]
+        ÁO VEST HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        20 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: CHEST
+          uuid: 4d95c96b-19fa-4f53-b670-23103ee78ede
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 20.0
+          name: adm_atk
+          slot: CHEST
+          uuid: 0e825f4d-1c76-4a34-93c3-3f6ec0206653
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 8.0
+          name: adm_arm
+          slot: CHEST
+          uuid: 677f6c41-196f-48f9-963d-9e2921fa3e91
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 12
+        BLUE: 15
+        GREEN: 12
+  - ==: org.bukkit.inventory.ItemStack
+    v: 3465
+    type: LEATHER_HELMET
+    meta:
+      ==: ItemMeta
+      meta-type: COLORABLE_ARMOR
+      display-name: '{"extra":[{"bold":true,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"[ADMIN]
+        MŨ MẶT NẠ HACKER"}],"text":""}'
+      lore:
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"white","text":"Trang
+        bị độc quyền "},{"bold":true,"italic":false,"color":"red","text":"ADMIN HACKER"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"red","text":"+
+        50 Máu tối đa "},{"italic":false,"color":"gray","text":"| "},{"italic":false,"color":"yellow","text":"+
+        15 Sức mạnh"}],"text":""}'
+      - '{"extra":[{"bold":false,"italic":false,"underlined":false,"strikethrough":false,"obfuscated":false,"color":"gold","text":"Kháng
+        Lửa 100% "},{"italic":false,"color":"gray","text":"(Không chắn tầm nhìn)"}],"text":""}'
+      enchants:
+        PROTECTION_ENVIRONMENTAL: 10
+        THORNS: 100
+      attribute-modifiers:
+        GENERIC_MAX_HEALTH:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 50.0
+          name: adm_hp
+          slot: HEAD
+          uuid: 6730a8ba-3676-4fa7-af1b-62f0f6cf035b
+          operation: 0
+        GENERIC_ATTACK_DAMAGE:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 15.0
+          name: adm_atk
+          slot: HEAD
+          uuid: d96ce1df-e617-4378-b365-0cc3822ad393
+          operation: 0
+        GENERIC_ARMOR:
+        - ==: org.bukkit.attribute.AttributeModifier
+          amount: 5.0
+          name: adm_arm
+          slot: HEAD
+          uuid: ed2962ff-9ba0-43c8-9f5a-e2c5bdb044dd
+          operation: 0
+      ItemFlags:
+      - HIDE_UNBREAKABLE
+      Unbreakable: true
+      color:
+        ==: Color
+        ALPHA: 255
+        RED: 255
+        BLUE: 255
+        GREEN: 255

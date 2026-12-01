@@ -17,31 +17,12 @@ import org.bukkit.scoreboard.*;
 import java.io.File;
 import java.util.*;
 
-public class Main extends JavaPlugin implements Listener {
-    private final Map<UUID, Material> buyMat = new HashMap<>();
-    private final Map<UUID, Integer> buyAmt = new HashMap<>();
+public class Main extends org.bukkit.plugin.java.JavaPlugin implements org.bukkit.event.Listener {
+    private final Map<UUID, Material> buyMat = new HashMap();
+    private final Map<UUID, Integer> buyAmt = new HashMap();
     private final Map<UUID, String> lastPage = new HashMap<>();
-    private final List<String> ahSellers = new ArrayList<>();
-python3 -c '
-p = "/tmp/cb/src/me/chillmc/boss/ChillBoss.java"
-s = open(p, encoding="utf-8").read()
-hook = """    @EventHandler
-    public void onJoinCenter(PlayerJoinEvent e) {
-        Location l = e.getPlayer().getLocation();
-        if (l.getWorld() != null && l.getWorld().getName().toLowerCase().contains("lobby")) {
-            e.getPlayer().teleport(new Location(l.getWorld(), l.getBlockX() + 0.5, l.getY(), l.getBlockZ() + 0.5, l.getYaw(), l.getPitch()));
-        }
-    }
-
-    @EventHandler
-    public void onDeath(PlayerDeathEvent e)"""
-s = s.replace("    @EventHandler public void onDeath(PlayerDeathEvent e)", hook)
-s = s.replace("        if (e.getFrom()!=null && e.getTo()!=null && (!e.getFrom().getWorld().equals(e.getTo().getWorld()) || e.getFrom().distanceSquared(e.getTo())>9)) lastLoc.put(e.getPlayer().getUniqueId(), e.getFrom().clone());",
-              "        if (e.getFrom()!=null && e.getTo()!=null) { if (!e.getFrom().getWorld().equals(e.getTo().getWorld()) || e.getFrom().distanceSquared(e.getTo())>9) lastLoc.put(e.getPlayer().getUniqueId(), e.getFrom().clone()); if (e.getTo().getWorld()!=null && e.getTo().getWorld().getName().toLowerCase().contains(\"lobby\")) e.setTo(new Location(e.getTo().getWorld(), e.getTo().getBlockX()+0.5, e.getTo().getY(), e.getTo().getBlockZ()+0.5, e.getTo().getYaw(), e.getTo().getPitch())); }")
-open(p, "w", encoding="utf-8").write(s)
-print("=== BUOC 1 CAN GIUA LOBBY XONG ===")
-'
-a    private final List<Integer> ahPrices = new ArrayList<>();
+    private final List<String> ahSellers = new ArrayList();
+    private final List<Integer> ahPrices = new ArrayList<>();
     private final List<ItemStack> ahItems = new ArrayList<>();
     private File ahFile;
     private final Set<UUID> unlogged = new HashSet<>();
@@ -60,7 +41,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
         UltimateChillSystems.init(this);
         MotdAnimator.start(this);
         ChatShowEcFeature.init(this);
-        SpawnZoneTask.start(this, step3Locked, unlogged);
+        //SpawnZoneTask.start(this, step3Locked, unlogged);
         
         
         Bukkit.getPluginManager().registerEvents(this, this);
@@ -142,7 +123,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             if (lw != null) {
                 saveSurvivalInvIfNeeded(tp);
                 tp.teleport(new org.bukkit.Location(lw, 0.5, 65.0, 0.5));
-                tp.removePotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS);
+                tp.removePotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION);
                 giveLobbyCompass(tp);
                 openModeSelectorGui(tp);
                 sendCompactMsg(tp, "§a§l[Sảnh Chờ] §fBạn đã thoát Sinh Tồn và quay về Sảnh Chờ!");
@@ -269,8 +250,8 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             Random r = new Random();
             org.bukkit.Location target = null;
             for (int i = 0; i < 15; i++) {
-                int rx = p.getLocation().getBlockX() + r.nextInt(5000) - 2500;
-                int rz = p.getLocation().getBlockZ() + r.nextInt(5000) - 2500;
+                int rx = p.getLocation().getBlockX() + r.nextInt(5000) - 350;
+                int rz = p.getLocation().getBlockZ() + r.nextInt(5000) - 350;
                 int ry = p.getWorld().getHighestBlockYAt(rx, rz);
                 Material g = p.getWorld().getBlockAt(rx, ry, rz).getType();
                 if (g.isSolid() && g != Material.LAVA && g != Material.MAGMA_BLOCK) {
@@ -449,8 +430,8 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             sendCompactMsg(p, "§b§l[Clan " + cur + "] §fChủ: §e" + cfg.getString("clan." + cur + ".owner") + " §f| Thành viên: §a" + String.join(", ", cfg.getStringList("clan." + cur + ".members")) + " §7(/clan leave để rời)"); return true;
         }
 
-                if (cmd.getName().equalsIgnoreCase("register")) { String k = p.getName().toLowerCase(); YamlConfiguration cfg = getPassCfg(); if (cfg.contains(k)) { sendCompactMsg(p, "§c§l[Bảo Mật] §fĐã đăng ký rồi! Gõ §a/login <mật_khẩu>"); return true; } if (args.length < 2 || !args[0].equals(args[1])) { sendCompactMsg(p, "§c§l[Bảo Mật] §fGõ: §e/register <mk> <nhập_lại>"); return true; } cfg.set(k, args[0]); savePassCfg(cfg); unlogged.remove(p.getUniqueId()); p.sendTitle("§a§lTHÀNH CÔNG!", "§fChào mừng bạn đến với §6§lChill MC", 5, 40, 10); p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f); sendCompactMsg(p, "§a§l[Bảo Mật] §fĐăng ký thành công! Đã mở khóa di chuyển."); return true; }
-        if (cmd.getName().equalsIgnoreCase("login")) { String k = p.getName().toLowerCase(); YamlConfiguration cfg = getPassCfg(); String sp = cfg.getString("server_global_pass", ""); if (args.length < 1 || (!cfg.getString(k, "").equals(args[0]) && (sp.isEmpty() || !sp.equals(args[0])))) { sendCompactMsg(p, "§c§l[Bảo Mật] §fSai mật khẩu hoặc chưa đăng ký!"); return true; } unlogged.remove(p.getUniqueId()); p.sendTitle("§a§lTHÀNH CÔNG!", "§fChào mừng bạn đến với §6§lChill MC", 5, 40, 10); p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f); sendCompactMsg(p, "§a§l[Bảo Mật] §fĐăng nhập thành công! Đã mở khóa di chuyển."); return true; }
+                if (cmd.getName().equalsIgnoreCase("register")) { String k = p.getName().toLowerCase(); YamlConfiguration cfg = getPassCfg(); if (cfg.contains(k)) { sendCompactMsg(p, "§c§l[Bảo Mật] §fĐã đăng ký rồi! Gõ §a/login <mật_khẩu>"); return true; } if (args.length < 2 || !args[0].equals(args[1])) { sendCompactMsg(p, "§c§l[Bảo Mật] §fGõ: §e/register <mk> <nhập_lại>"); return true; } cfg.set(k, args[0]); savePassCfg(cfg); unlogged.remove(p.getUniqueId()); step3Locked.remove(p.getUniqueId()); p.removePotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS); p.sendTitle("§a§lTHÀNH CÔNG!", "§fChào mừng bạn đến với §6§lChill MC", 5, 40, 10); p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f); sendCompactMsg(p, "§a§l[Bảo Mật] §fĐăng ký thành công! Đã mở khóa di chuyển."); return true; }
+        if (cmd.getName().equalsIgnoreCase("login")) { String k = p.getName().toLowerCase(); YamlConfiguration cfg = getPassCfg(); String sp = cfg.getString("server_global_pass", ""); if (args.length < 1 || (!cfg.getString(k, "").equals(args[0]) && (sp.isEmpty() || !sp.equals(args[0])))) { sendCompactMsg(p, "§c§l[Bảo Mật] §fSai mật khẩu hoặc chưa đăng ký!"); return true; } unlogged.remove(p.getUniqueId()); step3Locked.remove(p.getUniqueId()); p.removePotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS); p.sendTitle("§a§lTHÀNH CÔNG!", "§fChào mừng bạn đến với §6§lChill MC", 5, 40, 10); p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.2f); sendCompactMsg(p, "§a§l[Bảo Mật] §fĐăng nhập thành công! Đã mở khóa di chuyển."); return true; }
         
         if (cmd.getName().equalsIgnoreCase("viewclan")) { if (sender instanceof Player && args.length != 0) { openClanHierarchyGui((Player) sender, java.util.Arrays.asList(args).get(0)); return true; }
             YamlConfiguration cfg = getClanCfg(); String me = p.getName().toLowerCase(); String cur = cfg.getString("player." + me, "");
@@ -569,9 +550,35 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
     private void openMainShop(Player p) {
         Inventory inv = Bukkit.createInventory(null, 27, "§2§lCửa Hàng Chill MC");
         inv.setItem(10, menuIcon(Material.GRASS_BLOCK, "§a§lKhối Xây Dựng (Nhiều Trang)", "§7Đầy đủ tất cả các loại block xây dựng"));
-        inv.setItem(12, menuIcon(Material.ENDER_PEARL, "§d§lĐá Đỏ & Chế Thuốc", "§7Piston, đá đỏ, pha thuốc & Ender"));
-        inv.setItem(14, menuIcon(Material.DIAMOND_SWORD, "§b§lTrang Bị & Bộ Giáp", "§7Trọn bộ giáp Sắt/KC & vũ khí"));
+        inv.setItem(11, menuIcon(Material.COOKED_BEEF, "§6§lĐồ Ăn & Hồi Phục", "§7Bít tết, Cà rốt vàng, Táo vàng & Táo phù phép"));
+        inv.setItem(13, menuIcon(Material.ENDER_PEARL, "§d§lĐá Đỏ & Chế Thuốc", "§7Piston, đá đỏ, pha thuốc & Ender"));
+        inv.setItem(15, menuIcon(Material.DIAMOND_SWORD, "§b§lTrang Bị & Bộ Giáp", "§7Trọn bộ giáp Sắt/KC & vũ khí"));
         inv.setItem(16, menuIcon(Material.DIAMOND_PICKAXE, "§e§lDụng Cụ (Cúp, Rìu, Xẻng)", "§7Đủ bộ dụng cụ Đá, Sắt, KC"));
+        p.openInventory(inv);
+    }
+
+    private void openFoodShop(Player p) {
+        Inventory inv = Bukkit.createInventory(null, 36, "§6§lShop: Đồ Ăn & Hồi Phục");
+        inv.setItem(0, shopItem(Material.APPLE, 1, "§cTáo Đỏ", 5));
+        inv.setItem(1, shopItem(Material.BREAD, 1, "§eBánh Mì", 6));
+        inv.setItem(2, shopItem(Material.BAKED_POTATO, 1, "§6Khoai Tây Nướng", 6));
+        inv.setItem(3, shopItem(Material.MELON_SLICE, 1, "§aDưa Hấu", 4));
+        inv.setItem(4, shopItem(Material.SWEET_BERRIES, 1, "§cQuả Mọng Ngọt", 4));
+        inv.setItem(5, shopItem(Material.COOKED_BEEF, 1, "§6Bít Tết", 15));
+        inv.setItem(6, shopItem(Material.COOKED_PORKCHOP, 1, "§dThịt Heo Nướng", 14));
+        inv.setItem(7, shopItem(Material.COOKED_MUTTON, 1, "§cThịt Cừu Nướng", 13));
+        inv.setItem(8, shopItem(Material.COOKED_CHICKEN, 1, "§eGà Nướng", 10));
+        inv.setItem(9, shopItem(Material.COOKED_RABBIT, 1, "§6Thịt Thỏ Nướng", 10));
+        inv.setItem(10, shopItem(Material.COOKED_COD, 1, "§bCá Tuyết Nướng", 8));
+        inv.setItem(11, shopItem(Material.COOKED_SALMON, 1, "§cCá Hồi Nướng", 10));
+        inv.setItem(12, shopItem(Material.PUMPKIN_PIE, 1, "§6Bánh Bí Ngô", 12));
+        inv.setItem(13, shopItem(Material.CAKE, 1, "§fBánh Kem", 25));
+        inv.setItem(14, shopItem(Material.MUSHROOM_STEW, 1, "§dSúp Nấm", 15));
+        inv.setItem(15, shopItem(Material.RABBIT_STEW, 1, "§6Súp Thỏ", 25));
+        inv.setItem(16, shopItem(Material.GOLDEN_CARROT, 1, "§e§lCà Rốt Vàng", 50));
+        inv.setItem(17, shopItem(Material.GOLDEN_APPLE, 1, "§6§lTáo Vàng", 50));
+        inv.setItem(18, shopItem(Material.ENCHANTED_GOLDEN_APPLE, 1, "§d§l✦ Táo Vàng Phù Phép ✦", 350));
+        inv.setItem(31, menuIcon(Material.ARROW, "§c§lQuay Lại", "§7Về menu chính"));
         p.openInventory(inv);
     }
 
@@ -616,7 +623,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
     private void openGearShop(Player p) {
         Inventory inv = Bukkit.createInventory(null, 27, "§b§lShop: Trang Bị & Bộ Giáp");
         inv.setItem(10, shopItem(Material.IRON_CHESTPLATE, 1, "§f§lTrọn Bộ Giáp Sắt (4 Món)", 400));
-        inv.setItem(11, shopItem(Material.DIAMOND_CHESTPLATE, 1, "§b§lTrọn Bộ Giáp Kim Cương (4 Món)", 1500));
+        inv.setItem(11, shopItem(Material.DIAMOND_CHESTPLATE, 1, "§b§lTrọn Bộ Giáp Kim Cương (4 Món)", 500));
         inv.setItem(12, shopItem(Material.IRON_SWORD, 1, "§fKiếm Sắt", 120));
         inv.setItem(13, shopItem(Material.DIAMOND_SWORD, 1, "§bKiếm Kim Cương", 450));
         inv.setItem(14, shopItem(Material.IRON_INGOT, 1, "§fPhôi Sắt", 20));
@@ -675,7 +682,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
     @EventHandler
     public void onShopClick(InventoryClickEvent e) {
         String title = e.getView().getTitle();
-        if (!title.startsWith("§2§lCửa Hàng") && !title.startsWith("§2§lShop Khối") && !title.startsWith("§5§lShop:") && !title.startsWith("§b§lShop:") && !title.startsWith("§e§lShop:") && !title.equals("§1§lChọn Số Lượng Mua") && !title.equals("§4§lChợ Đen Chill MC (/ah)") && !title.startsWith("§3§lThành Viên Clan:") && !title.equals("§5§lPhần Thưởng & Tỷ Lệ Rương")) return;
+        if (!title.startsWith("§2§lCửa Hàng") && !title.startsWith("§2§lShop Khối") && !title.startsWith("§6§lShop:") && !title.startsWith("§5§lShop:") && !title.startsWith("§b§lShop:") && !title.startsWith("§e§lShop:") && !title.equals("§1§lChọn Số Lượng Mua") && !title.equals("§4§lChợ Đen Chill MC (/ah)") && !title.startsWith("§3§lThành Viên Clan:") && !title.equals("§5§lPhần Thưởng & Tỷ Lệ Rương")) return;
         e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player)) return;
         Player p = (Player) e.getWhoClicked();
@@ -706,6 +713,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
 
         if (title.equals("§2§lCửa Hàng Chill MC")) {
             if (clicked.getType() == Material.GRASS_BLOCK) openBlocksPage(p, 1);
+            else if (clicked.getType() == Material.COOKED_BEEF) openFoodShop(p);
             else if (clicked.getType() == Material.ENDER_PEARL) openRedstoneBrewShop(p);
             else if (clicked.getType() == Material.DIAMOND_SWORD) openGearShop(p);
             else if (clicked.getType() == Material.DIAMOND_PICKAXE) openToolsShop(p);
@@ -732,7 +740,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             if (e.getSlot() == 45) openBlocksPage(p, curPage - 1); else if (e.getSlot() == 53) openBlocksPage(p, curPage + 1); return;
         }
         if (title.equals("§b§lShop: Trang Bị & Bộ Giáp") && (clicked.getType() == Material.IRON_CHESTPLATE || clicked.getType() == Material.DIAMOND_CHESTPLATE)) {
-            int price = clicked.getType() == Material.IRON_CHESTPLATE ? 400 : 1500;
+            int price = clicked.getType() == Material.IRON_CHESTPLATE ? 400 : 500;
             if (getMoney(p) < price) { sendCompactMsg(p, "§c§l[Chill MC] §fKhông đủ tiền!"); return; }
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "scoreboard players remove " + p.getName() + " tien " + price);
             if (clicked.getType() == Material.IRON_CHESTPLATE) giveItems(p, new ItemStack(Material.IRON_HELMET), new ItemStack(Material.IRON_CHESTPLATE), new ItemStack(Material.IRON_LEGGINGS), new ItemStack(Material.IRON_BOOTS));
@@ -817,7 +825,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             case WHEAT, CARROT, POTATO, BEETROOT, SUGAR_CANE, MELON_SLICE, PUMPKIN -> 3; case ROTTEN_FLESH, STRING, SPIDER_EYE -> 2;
             case BONE, ARROW, FEATHER, LEATHER -> 4; case COAL, CHARCOAL -> 5; case GUNPOWDER, SLIME_BALL, ENDER_PEARL -> 8;
             case RAW_COPPER, COPPER_INGOT -> 6; case RAW_IRON -> 12; case IRON_INGOT -> 15; case RAW_GOLD -> 20; case GOLD_INGOT -> 25;
-            case LAPIS_LAZULI, REDSTONE -> 5; case QUARTZ, AMETHYST_SHARD -> 8; case DIAMOND -> 100; case EMERALD -> 150;
+            case LAPIS_LAZULI, REDSTONE -> 5; case QUARTZ, AMETHYST_SHARD -> 8; case DIAMOND -> 100; case EMERALD -> 50;
             case ANCIENT_DEBRIS -> 300; case NETHERITE_INGOT -> 1200; default -> 0;
         };
     }
@@ -835,7 +843,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
     }
     @EventHandler
     public void onMove(org.bukkit.event.player.PlayerMoveEvent e) {
-        if (unlogged.contains(e.getPlayer().getUniqueId()) && (e.getFrom().getBlockX() != e.getTo().getBlockX() || e.getFrom().getBlockZ() != e.getTo().getBlockZ())) e.setTo(e.getFrom());
+        if (unlogged.contains(e.getPlayer().getUniqueId())) { if (e.getFrom().getBlockX() != e.getTo().getBlockX() || e.getFrom().getBlockZ() != e.getTo().getBlockZ()) e.setTo(e.getFrom()); }
     }
     @EventHandler
     public void onPreCmd(org.bukkit.event.player.PlayerCommandPreprocessEvent e) {
@@ -864,8 +872,8 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
         } catch (Exception ignored) {}
     }
 
-    private final int[] PRIZE_VAL = {250, 500, 1000, 2000, 3500, 5000, 7500, 10000, 15000, 20000, 30000, 50000, 100000, 250000, 500000};
-    private final int[] PRIZE_W = {200, 180, 150, 120, 90, 70, 50, 40, 30, 22, 16, 12, 10, 6, 4};
+    private final int[] PRIZE_VAL = {250, 500, 1000, 2000, 3500, 5000, 7500, 10000, 5000, 20000, 30000, 50000, 100000, 35000, 500000};
+    private final int[] PRIZE_W = {200, 180, 50, 120, 90, 70, 50, 40, 30, 22, 16, 12, 10, 6, 4};
 
     private ItemStack makeKey(int amt) {
         ItemStack it = new ItemStack(Material.SUNFLOWER, amt);
@@ -1016,10 +1024,10 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
                 Object setObj = f.get(this);
                 if (setObj instanceof java.util.Set) ((java.util.Set) setObj).add(p.getUniqueId());
             } catch (Exception ignored) {}
-            p.removePotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS);
+            p.removePotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION);
             
         } else {
-            p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS, 999999, 2, false, false));
+            p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION, 999999, 2, false, false));
         }
     }
 
@@ -1031,7 +1039,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             Bukkit.getScheduler().runTaskLater(this, new Runnable() {
                 public void run() {
                     if (!p.isOnline()) return;
-                    p.removePotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS);
+                    p.removePotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION);
                     String ip = (p.getAddress() != null && p.getAddress().getAddress() != null) ? p.getAddress().getAddress().getHostAddress() : "";
                     if (!ip.isEmpty()) {
                         authIp.put(p.getName().toLowerCase(), ip);
@@ -1148,7 +1156,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             org.bukkit.Location sp = lw.getSpawnLocation(); jp.teleport((sp.getY() > 0) ? sp : new org.bukkit.Location(lw, 0.5, 65.0, 0.5));
         }
         giveLobbyCompass(jp);
-        jp.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS, 999999, 2, false, false));
+        jp.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION, 999999, 2, false, false));
     }
     @EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
     public void onTwoMapLoginIntercept(org.bukkit.event.player.PlayerCommandPreprocessEvent e) {
@@ -1159,9 +1167,9 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             Bukkit.getScheduler().runTaskLater(this, new Runnable() {
                 public void run() {
                     if (!lp.isOnline()) return;
-                    if (step3Locked.contains(lp.getUniqueId()) && !lp.getWorld().getName().equals("world_lobby")) { step3Locked.remove(lp.getUniqueId()); try { java.lang.reflect.Field f2 = getClass().getDeclaredField("unlogged"); f2.setAccessible(true); ((java.util.Set) f2.get(this)).remove(lp.getUniqueId()); } catch (Exception ignored) {} if (!lp.isOp() && lp.getGameMode() != org.bukkit.GameMode.CREATIVE) { Bukkit.getScheduler().runTaskLater(Main.this, () -> { if (lp.isOnline() && !lp.getWorld().getName().equals("world_lobby") && !lp.isOp() && lp.getGameMode() != org.bukkit.GameMode.CREATIVE) lp.setGameMode(org.bukkit.GameMode.SURVIVAL); }, 2L); } if (unlogged.contains(lp.getUniqueId()) || lp.hasPotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS)) return; sendCompactMsg(lp, "§a§l[Bảo Mật] §fXác thực Bước 3 thành công! Chúc bạn chơi vui vẻ."); return; }
+                    if (false && step3Locked.contains(lp.getUniqueId()) && !lp.getWorld().getName().equals("world_lobby")) { step3Locked.remove(lp.getUniqueId()); try { java.lang.reflect.Field f2 = getClass().getDeclaredField("unlogged"); f2.setAccessible(true); ((java.util.Set) f2.get(this)).remove(lp.getUniqueId()); } catch (Exception ignored) {} if (!lp.isOp() && lp.getGameMode() != org.bukkit.GameMode.CREATIVE) { Bukkit.getScheduler().runTaskLater(Main.this, () -> { if (lp.isOnline() && !lp.getWorld().getName().equals("world_lobby") && !lp.isOp() && lp.getGameMode() != org.bukkit.GameMode.CREATIVE) lp.setGameMode(org.bukkit.GameMode.SURVIVAL); }, 2L); } if (unlogged.contains(lp.getUniqueId()) || lp.hasPotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION)) return; sendCompactMsg(lp, "§a§l[Bảo Mật] §fXác thực Bước 3 thành công! Chúc bạn chơi vui vẻ."); return; }
                     if (!lobbyAuthed.contains(lp.getUniqueId()) && lp.getWorld().getName().equals("world_lobby")) {
-                        if (!lp.hasPotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS)) {
+                        if (!lp.hasPotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION)) {
                             lobbyAuthed.add(lp.getUniqueId());
                             giveLobbyCompass(lp);
                             openModeSelectorGui(lp);
@@ -1192,7 +1200,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
                     org.bukkit.inventory.ItemStack it = p.getInventory().getItem(s);
                     if (it != null && it.getType() == org.bukkit.Material.COMPASS) p.getInventory().setItem(s, null);
                 }
-                p.closeInventory(); step3Locked.add(p.getUniqueId());
+                p.closeInventory(); ////step3Locked.add(p.getUniqueId());
                 try {
                     java.io.File invF = new java.io.File(getDataFolder(), "lobby_inv_" + p.getUniqueId() + ".yml");
                     if (invF.exists()) {
@@ -1208,7 +1216,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
                 } catch (Exception ex) { restoreLobbySlot4(p); }
             org.bukkit.World mainW = Bukkit.getWorlds().get(0);
             p.teleport(new org.bukkit.Location(mainW, -196.5, 64.5, 34.5)); Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) p.teleport(new org.bukkit.Location(mainW, -196.5, 64.5, 34.5)); }, 2L);
-            p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS, 999999, 2, false, false));
+            p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION, 999999, 2, false, false));
             sendCompactMsg(p, "§6§l[Bảo Mật Bước 3] §fĐã về Spawn Sinh Tồn! Gõ §e/login <mật_khẩu> §fđể mở khóa di chuyển.");
         }
     }
@@ -1248,7 +1256,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
         Player victim = (Player) e.getEntity();
         if (victim.getWorld().getName().equals("world_lobby")) { e.setCancelled(true); return; }
         double dx = victim.getLocation().getX() + 196.5, dz = victim.getLocation().getZ() - 34.5;
-        if (!(dx * dx + dz * dz >= 2500.0)) e.setCancelled(true);
+        if (!(dx * dx + dz * dz >= 350.0)) e.setCancelled(true);
     }
     private int clearTimer = 2000;
     private boolean clearStarted = false;
@@ -1295,7 +1303,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
             if (e.getFrom().getX() != e.getTo().getX() || e.getFrom().getZ() != e.getTo().getZ()) e.setTo(e.getFrom());
             return;
         }
-        if (step3Locked.contains(mp.getUniqueId())) {
+        if (false && step3Locked.contains(mp.getUniqueId())) {
             org.bukkit.World mainW = Bukkit.getWorlds().get(0);
             org.bukkit.Location spLoc = new org.bukkit.Location(mainW, -196.5, 64.5, 34.5);
             if (!mp.getWorld().equals(mainW) || mp.getLocation().distanceSquared(spLoc) > 0.25) {
@@ -1323,7 +1331,7 @@ a    private final List<Integer> ahPrices = new ArrayList<>();
     public void onBlockUnauthedModeGui(org.bukkit.event.inventory.InventoryOpenEvent e) {
         if (e.getView().getTitle().contains("CHỌN CHẾ ĐỘ CHƠI")) {
             java.util.UUID id = e.getPlayer().getUniqueId();
-            if (!lobbyAuthed.contains(id) || unlogged.contains(id) || e.getPlayer().hasPotionEffect(org.bukkit.potion.PotionEffectType.BLINDNESS)) {
+            if (!lobbyAuthed.contains(id) || unlogged.contains(id) || e.getPlayer().hasPotionEffect(org.bukkit.potion.PotionEffectType.NIGHT_VISION)) {
                 e.setCancelled(true);
             }
         }

@@ -8,7 +8,7 @@ import org.bukkit.plugin.java.JavaPlugin; import org.bukkit.potion.*; import jav
 
 public class ChillBoss extends JavaPlugin implements Listener {
     Set<UUID> en = new HashSet<>(); Set<String> ed = new HashSet<>(Arrays.asList("luong"));
-    Map<UUID, Long> bCd = new HashMap<>(), pCd = new HashMap<>(); Map<UUID, Double> dmgMap = new HashMap<>();
+    Map<UUID, Long> bCd = new HashMap<>(), rCd = new HashMap<>(), pCd = new HashMap<>(); Map<UUID, Double> dmgMap = new HashMap<>();
     BossBar bar; LivingEntity mainBoss; int cd = 1000;
     boolean vi(Player p) { return p == null || !en.contains(p.getUniqueId()); }
 
@@ -524,10 +524,91 @@ public class ChillBoss extends JavaPlugin implements Listener {
             Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isOnline()) { p.getAttribute(Attribute.GENERIC_MAX_HEALTH).setBaseValue(20.0); if (p.getHealth() > 20.0) p.setHealth(20.0); } }, 400L);
         }
     }
+    ItemStack mkYellowLeather(Material mat, boolean v) {
+        ItemStack it = new ItemStack(mat);
+        LeatherArmorMeta mt = (LeatherArmorMeta) it.getItemMeta();
+        mt.setDisplayName(v ? "§e§lCHILL MC §7(Tân Thủ)" : "§e§lCHILL MC §7(Starter)");
+        mt.setColor(Color.fromRGB(255, 215, 0));
+        it.setItemMeta(mt);
+        return it;
+    }
+
+    void giveTanThuKit(Player pl) {
+        boolean v = vi(pl);
+        String path = "claimed." + pl.getUniqueId();
+        if (getConfig().getBoolean(path, false)) {
+            pl.sendMessage(v ? "§c§l[GIFTCODE] §fBạn đã nhận gói quà Tân Thủ rồi!"
+                             : "§c§l[GIFTCODE] §fYou have already claimed the Starter Kit!");
+            return;
+        }
+        getConfig().set(path, true); saveConfig();
+        ItemStack[] kit = {
+            mkYellowLeather(Material.LEATHER_HELMET, v), mkYellowLeather(Material.LEATHER_CHESTPLATE, v),
+            mkYellowLeather(Material.LEATHER_LEGGINGS, v), mkYellowLeather(Material.LEATHER_BOOTS, v),
+            new ItemStack(Material.IRON_SWORD), new ItemStack(Material.IRON_PICKAXE),
+            new ItemStack(Material.IRON_AXE), new ItemStack(Material.IRON_SHOVEL),
+            new ItemStack(Material.COOKED_BEEF, 32)
+        };
+        for (ItemStack it : kit) for (ItemStack left : pl.getInventory().addItem(it).values()) pl.getWorld().dropItemNaturally(pl.getLocation(), left);
+        pl.playSound(pl.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
+        pl.sendMessage(v ? "§a§l[GIFTCODE] §fNhập mã thành công! Nhận bộ §eGiáp Da CHILL MC§f, §fCông Cụ Sắt §fvà §632 Bít Tết§f!"
+                         : "§a§l[GIFTCODE] §fCode redeemed! Received §eCHILL MC Leather Armor§f, §fIron Tools §fand §632 Steak§f!");
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST) public void onCodeTanThu(PlayerCommandPreprocessEvent e) {
+        String msg = e.getMessage().trim().toLowerCase();
+        if (msg.equals("/code tanthu") || msg.equals("/code starter") || msg.equals("/giftcode tanthu") || msg.equals("/giftcode starter")) {
+            e.setCancelled(true);
+            giveTanThuKit(e.getPlayer());
+        }
+    }
+
     @Override public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         String cmd = c.getName().toLowerCase(); List<String> ag = Arrays.asList(a);
         if ((cmd.equals("tiengviet") || cmd.equals("tv")) && s instanceof Player) { en.remove(((Player) s).getUniqueId()); s.sendMessage("§aĐã chuyển sang Tiếng Việt!"); return true; }
         if ((cmd.equals("tienganh") || cmd.equals("ta")) && s instanceof Player) { en.add(((Player) s).getUniqueId()); s.sendMessage("§aSwitched to English!"); return true; }
+                if ((cmd.equals("baocao") || cmd.equals("report")) && s instanceof Player) {
+            Player pl = (Player) s; boolean v = vi(pl);
+            if (ag.size() < 2) {
+                pl.sendMessage(v ? "§cCú pháp: §e/baocao <tên_người_chơi> <lý_do>" : "§cUsage: §e/report <player> <reason>");
+                return true;
+            }
+            long now = System.currentTimeMillis(), rem = (rCd.getOrDefault(pl.getUniqueId(), 0L) + 30000L - now) / 1000L;
+            if (rem > 0 && !pl.isOp()) {
+                pl.sendMessage(v ? "§cVui lòng chờ §e" + rem + "s §cđể gửi báo cáo tiếp theo!" : "§cPlease wait §e" + rem + "s §cbefore reporting again!");
+                return true;
+            }
+            rCd.put(pl.getUniqueId(), now);
+            String target = ag.get(0);
+            String reason = String.join(" ", ag.subList(1, ag.size()));
+            List<String> list = getConfig().getStringList("reports");
+            list.add("§e" + pl.getName() + " §7-> §c" + target + "§7: §f" + reason);
+            getConfig().set("reports", list); saveConfig();
+            pl.playSound(pl.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
+            pl.sendMessage(v ? "§a§l[BÁO CÁO] §fĐã gửi tố cáo §c" + target + " §fvới lý do: §e" + reason : "§a§l[REPORT] §fReported §c" + target + " §ffor: §e" + reason);
+            for (Player op : Bukkit.getOnlinePlayers()) {
+                if (op.isOp()) {
+                    op.playSound(op.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1.5f, 1.5f);
+                    op.sendMessage(vi(op) ? "§c§l[TỐ CÁO MỚI] §e" + pl.getName() + " §fbáo cáo §c" + target + "§f: §e" + reason
+                                          : "§c§l[NEW REPORT] §e" + pl.getName() + " §freported §c" + target + "§f: §e" + reason);
+                }
+            }
+            return true;
+        }
+        if (cmd.equals("xembaocao") || cmd.equals("viewreports")) {
+            if (s instanceof Player && !((Player) s).isOp()) return true;
+            List<String> list = getConfig().getStringList("reports");
+            s.sendMessage("§6§l=== DANH SÁCH BÁO CÁO (" + list.size() + ") ===");
+            if (list.isEmpty()) s.sendMessage("§7Chưa có báo cáo nào.");
+            else for (int i = 0; i < list.size(); i++) s.sendMessage("§f#" + (i + 1) + " " + list.get(i));
+            return true;
+        }
+        if (cmd.equals("xoabaocao") || cmd.equals("clearreports")) {
+            if (s instanceof Player && !((Player) s).isOp()) return true;
+            getConfig().set("reports", new ArrayList<String>()); saveConfig();
+            s.sendMessage("§a§l[CHILL MC] §fĐã xóa sạch toàn bộ lịch sử báo cáo!");
+            return true;
+        }
         if (cmd.equals("helpchillmc") && s instanceof Player) {
             s.sendMessage(vi((Player) s)
                 ? "§6§l=== HƯỚNG DẪN CHILL MC ===\n§e/tv | /tiengviet §f- Chuyển sang Tiếng Việt\n§e/ta | /tienganh §f- Switch to English\n§e/quai §f- Vào săn Boss Bí Ẩn (1000 HP - 1000s)\n§eChuột Trái Key Boss §f- Quay nhanh 1 lần\n§eChuột Phải Key Boss §f- Mở bảng Quay Nhanh (x1/x5/x10/All)\n§e/xemruongquai §f- Xem tỉ lệ rương Boss"
