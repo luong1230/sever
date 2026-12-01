@@ -1,0 +1,21 @@
+{
+  "forwardPorts": [
+    4040,
+    8081,
+    8082
+  ],
+  "portsAttributes": {
+    "4040": {
+      "label": "chill MC",
+      "visibility": "public"
+    },
+    "8081": {
+      "label": "chill MC",
+      "visibility": "public"
+    },
+    "8082": {
+      "label": "chill MC",
+      "visibility": "public"
+    }
+  }
+}
